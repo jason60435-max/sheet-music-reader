@@ -18,7 +18,8 @@
 :root{--st:env(safe-area-inset-top,0px);color-scheme:light dark;--bg:light-dark(#ffffff,#121418);--ink:light-dark(#15171c,#eceef2);--mut:light-dark(#5d6470,#9aa2ae);--line:light-dark(#d4d7de,#363b45);--panel:light-dark(#f1f2f5,#1e2128);--acc:#e5482c;--sup:light-dark(#13707a,#4fb7c2);--stage:light-dark(#d9dbe0,#0b0c0f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
+html{overflow:hidden}html,body{height:100%}
+@media (display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh}:root{--fl:calc(100% - 100vh)}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans TC",system-ui,-apple-system,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button,select,input,textarea{font:inherit;color:inherit}
 button{background:var(--panel);border:1px solid var(--line);cursor:pointer;border-radius:12px;min-height:44px;min-width:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
@@ -80,7 +81,7 @@ svg.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-wid
 #bar .pg{font-variant-numeric:tabular-nums;color:var(--mut);font-size:15px;padding:0 4px;white-space:nowrap}
 body.viewing #bar{transform:translateY(-110%);transition:transform .2s}body.viewing.chrome #bar{transform:none;box-shadow:0 2px 12px #0003}body:not(.viewing) .vw,body.viewing .lv{display:none!important}
 @media(max-width:820px){#bar .lb{display:none}#bar button{padding:0 10px}}
-#banner{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);font-size:15px;padding:10px 16px;border-radius:12px;box-shadow:0 4px 16px #0005;z-index:45;pointer-events:none}
+#banner{position:fixed;bottom:calc(max(20px,env(safe-area-inset-bottom)) + var(--fl,0px));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);font-size:15px;padding:10px 16px;border-radius:12px;box-shadow:0 4px 16px #0005;z-index:45;pointer-events:none}
 </style>
 <header id="bar">
   <button id="bLib" class="vw"><svg class="ic"><use href="#i-lib"/></svg><span class="lb">樂譜庫</span></button>
@@ -98,12 +99,12 @@ body.viewing #bar{transform:translateY(-110%);transition:transform .2s}body.view
 <div id="banner" class="hide"></div>
 
 <style>
-#lib{position:fixed;inset:calc(60px + var(--st)) 0 0 0;overflow-y:auto;padding:20px 16px 120px}
+#lib{position:fixed;inset:calc(60px + var(--st)) 0 var(--fl,0px) 0;overflow-y:auto;padding:20px 16px 120px}
 #lib .top{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #lib h2{font-size:40px;line-height:1.05;margin:0;flex:1 1 260px}
-#q{flex:1 1 220px;max-width:360px}
+#q{flex:1 1 180px;max-width:360px}#dirS{max-width:220px}.card.away .th{background:var(--panel);box-shadow:none;border-style:dashed}.card.away .th svg{opacity:.7}
 #grid{max-width:1240px;margin:20px auto 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
-.card{background:none;border:0;padding:0;text-align:start;display:flex;flex-direction:column;align-items:stretch;gap:6px;border-radius:12px}
+.card{content-visibility:auto;contain-intrinsic-size:auto 160px auto 260px;background:none;border:0;padding:0;text-align:start;display:flex;flex-direction:column;align-items:stretch;gap:6px;border-radius:12px}
 .card .th{aspect-ratio:1/1.3;width:100%;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:grid;place-items:center;box-shadow:0 1px 3px #0002}
 .card .th img{width:100%;height:100%;object-fit:cover;object-position:top}
 .card b{font-weight:500;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
@@ -121,6 +122,7 @@ body.viewing #bar{transform:translateY(-110%);transition:transform .2s}body.view
 <main id="lib">
   <div class="top">
     <div class="seg" id="libT"><button data-v="s">樂譜</button><button data-v="l">曲目單</button></div><span style="flex:1"></span>
+    <select id="dirS" class="hide" aria-label="資料夾"></select>
     <select id="sortS" aria-label="排列順序"></select>
     <input id="q" type="search" placeholder="搜尋曲名" aria-label="搜尋曲名">
     <button class="btn" id="bImp"><svg class="ic"><use href="#i-import"/></svg>匯入 PDF</button>
@@ -142,9 +144,9 @@ body.viewing #bar{transform:translateY(-110%);transition:transform .2s}body.view
 </main>
 
 <style>
-#view{position:fixed;inset:0;background:var(--stage)}
+#view{position:fixed;inset:0 0 var(--fl,0px) 0;background:#15171b}body.fillp #view{background:var(--paper)}body.viewing{background:#15171b}body.viewing.fillp{background:var(--paper)}body.tgap #stage{top:var(--st)}
 #stage{position:absolute;inset:0;overflow:hidden;touch-action:none}
-#paper{position:absolute;left:0;top:0;background:#fff;transform-origin:0 0;will-change:transform}
+#paper{position:absolute;left:0;top:0;background:var(--paper,#fff);transform-origin:0 0;will-change:transform}
 #paper canvas{position:absolute;left:0;top:0}
 #ov,#live{pointer-events:none}
 #stage *{touch-action:none}
@@ -267,7 +269,7 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
 </div>
 
 <style>
-#dr{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -4px 20px #0003;padding:0 12px 12px;padding-bottom:max(12px,env(safe-area-inset-bottom));max-height:64vh;overflow-y:auto}
+#dr{position:fixed;left:0;right:0;bottom:var(--fl,0px);z-index:25;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -4px 20px #0003;padding:0 12px 12px;padding-bottom:max(12px,env(safe-area-inset-bottom));max-height:64vh;overflow-y:auto}
 #dr .tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:3}
 #dr .tabs span{flex:1}
 .pane{max-width:1100px;margin:0 auto}
@@ -352,13 +354,14 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
 </section>
 
 <style>
-.dlg{position:fixed;inset:0;z-index:40;background:#0007;display:grid;place-items:center;padding:16px}
+.dlg{position:fixed;inset:0 0 var(--fl,0px) 0;z-index:40;background:#0007;display:grid;place-items:center;padding:16px}
 .dlg>div{background:var(--bg);border-radius:18px;padding:18px;width:min(480px,100%);max-height:90vh;overflow-y:auto}
 .dlg h3{margin:0 0 10px;font-size:22px}
 .dlg .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
 .dlg .opt{display:flex;flex-direction:column;gap:6px;margin:14px 0}
 .dlg .opt>span{font-size:14px;color:var(--mut)}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
+#sPaper button,#sPaper button.on{background:var(--c)!important;color:#222!important;border:1px solid var(--line)!important}#sPaper button.on{outline:3px solid var(--acc);outline-offset:1px;font-weight:700}
 #tTxt{width:100%;min-height:90px;padding:10px;resize:vertical;-webkit-user-select:text;user-select:text}
 </style>
 <div id="dSet" class="dlg hide"><div>
@@ -370,10 +373,13 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
   <div class="opt"><span>打開樂譜或曲目單時</span><div class="seg" id="sOpen"><button data-v="last">回到上次的位置</button><button data-v="start">從頭開始</button></div></div>
   <div class="opt"><span>點一下就翻頁的範圍（紅色區域），其他地方會叫出選單</span><div class="seg" id="sZone"><button data-v="side">左右整側</button><button data-v="low">只有左下角和右下角</button></div>
    <div class="zs"><div id="zPv" aria-hidden="true"></div><div><label>寬度 <b id="zwV"></b><input type="range" id="zw" min="5" max="35" step="1"></label><label id="zhL">高度 <b id="zhV"></b><input type="range" id="zh" min="10" max="80" step="1"></label><button id="zTry">在樂譜上看實際大小</button></div></div></div>
+  <div class="opt"><span>紙張顏色</span><div class="seg" id="sPaper"></div></div>
+  <div class="opt"><span>譜面四周</span><div class="seg" id="sAround"><button data-v="paper">跟紙張同色（填滿）</button><button data-v="dark">深色</button></div></div>
+  <div class="opt" id="topBox"><span>最上面的時間和電量</span><div class="seg" id="sTop"><button data-v="avoid">不要蓋到樂譜</button><button data-v="under">樂譜延伸到最上面</button></div><p class="note" style="margin:0">iPad 不允許網頁 App 把這一列關掉。</p></div>
   <div class="opt"><span>頁面顯示</span><div class="seg" id="sFit"><button data-v="page">整頁</button><button data-v="width">符合寬度（踏板翻半頁）</button></div></div>
   <div class="opt"><span>管理者模式（可編輯共用層）</span><div class="seg" id="sAdm"><button data-v="1">開啟</button><button data-v="0">關閉</button></div></div>
   <div class="opt"><span>筆觸資訊（回報筆觸問題時可以截圖這裡）</span><p class="note" id="pnI" style="margin:0">還沒有寫過字</p></div>
-  <div class="opt"><span>同步</span><p class="note" id="syDet" style="margin:0;font-size:14px"></p><p class="note" id="syUse" style="margin:0"></p><div id="cloudBox" class="seg"></div><p class="note" id="offI" style="margin:0"></p></div>
+  <div class="opt"><span>同步</span><p class="note" id="syDet" style="margin:0;font-size:14px"></p><p class="note" id="syUse" style="margin:0"></p><div id="dlBox" class="hide"><p class="note" style="margin:4px 0">存到這台裝置、可以離線看的樂譜：</p><div class="seg" id="sDl"><button data-v="all">全部</button><button data-v="used">只有打開過的，和曲目單裡的</button></div><p class="note" id="dlI" style="margin:4px 0 0"></p></div><div id="cloudBox" class="seg"></div><p class="note" id="offI" style="margin:0"></p></div>
   <div class="opt" id="shBox"><span>分享這個 App</span><p class="note" style="margin:0">分享的是「樂譜閱讀器」這個工具，不會附上你的樂譜和標註。對方打開後是空的樂譜庫，要自己匯入，資料只存在他的裝置。</p><div><claude-share style="--claude-height:44px;--claude-radius:12px"></claude-share></div></div>
   <div class="opt"><span>備份（所有樂譜、標註和曲目單）</span><div class="seg"><button id="bkOut">匯出備份</button><button id="bkIn">從備份還原</button><input type="file" id="fBk" accept=".zip,application/zip" class="hide"></div></div>
   <p class="note">翻頁：左右滑動、點上面設定的翻頁範圍，或用藍牙踏板（設成方向鍵或 Page Up / Page Down 模式）。點中間叫出選單，兩指放大縮小。</p>
@@ -397,7 +403,7 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
   <div class="row"><button id="seDel" style="color:var(--acc);margin-inline-end:auto">刪除</button><button data-x>取消</button><button class="btn" id="seOk">儲存</button></div>
 </div></div>
 <style>
-#pe{position:fixed;inset:0;padding-top:var(--st);z-index:38;background:var(--bg);display:flex;flex-direction:column}
+#pe{position:fixed;inset:0 0 var(--fl,0px) 0;padding-top:var(--st);z-index:38;background:var(--bg);display:flex;flex-direction:column}
 #pe .top,#pe .bot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;max-width:1100px;width:100%;margin:0 auto}
 #pe .bot{justify-content:center;padding-bottom:max(10px,env(safe-area-inset-bottom))}
 #peS{flex:1;min-height:0;position:relative;overflow:hidden;background:var(--stage);touch-action:none}
@@ -453,6 +459,7 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
   <h3 id="mT"></h3>
   <div class="row" style="flex-direction:column;align-items:stretch">
     <button id="mOpen">開啟</button>
+    <button id="mDl"></button>
     <button id="mAdd">加入曲目單</button>
     <button id="mLay">調整頁面（裁邊、旋轉）</button>
     <button id="mRen">重新命名</button>
@@ -491,10 +498,15 @@ const all=st=>hadDB?tx(st,'readonly',s=>s.getAll()):Promise.resolve([...mem[st].
 const ls={get(k,d){try{const v=localStorage.getItem('sp_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sp_'+k,JSON.stringify(v))}catch(e){}}};
 
 /* ---------- settings ---------- */
-const S=Object.assign({finger:'erase',pen:'1',fit:'page',adm:'1',auto:'1',start:'pen',open:'last',zone:'side',zw:15,zh:35},ls.get('set',{}));
+const S=Object.assign({finger:'erase',pen:'1',fit:'page',adm:'1',auto:'1',start:'pen',open:'last',zone:'side',zw:15,zh:35,paper:'#faf4e6',around:'paper',top:'avoid'},ls.get('set',{}));
+/* paper colour: multiplied into the page, so print stays black. White ink takes the paper's colour, like correction tape */
+const PAPERS=[['#ffffff','白色'],['#faf4e6','米白'],['#f3e6c8','淺黃'],['#e2edd8','淺綠'],['#e3e3e0','淺灰']];
+const tint=c=>{if(S.paper!=='#ffffff'){const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='multiply';x.fillStyle=S.paper;x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation='source-over'}return c};
+function look(){const b=document.body;b.style.setProperty('--paper',S.paper);b.classList.toggle('fillp',S.around==='paper');b.classList.toggle('tgap',S.top==='avoid')}
 function segInit(id,key,after){const el=$(id);const sync=()=>el.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===S[key]));el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.v;ls.set('set',S);sync();after&&after()};sync()}
 segInit('sFinger','finger',applyMode);segInit('sPen','pen');segInit('sFit','fit',()=>cur&&render());segInit('sAdm','adm',()=>{fixLayer();drawLayRows();drawLayers()});segInit('sAuto','auto');segInit('sStart','start');segInit('sOpen','open',()=>drawLib());
 document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.classList.add('hide')}));
+const relook=()=>{look();thB.clear();if(cur)render().then(drawZones)};$('sPaper').innerHTML=PAPERS.map(([c,n])=>`<button data-v="${c}" style="--c:${c}">${n}</button>`).join('');segInit('sPaper','paper',relook);segInit('sAround','around',relook);segInit('sTop','top',relook);look();
 segInit('sZone','zone',()=>drawZones());for(const k of['zw','zh'])$(k).oninput=e=>{S[k]=+e.target.value;ls.set('set',S);drawZones()};$('zTry').onclick=()=>{$('dSet').classList.add('hide');chrome(false);flashZones('點這裡：叫出選單')};
 $('bSet').onclick=()=>{$('dSet').classList.remove('hide');drawZones();syUsage()};
 function confirmBox(t,m,withInput,val){return new Promise(res=>{$('cfT').textContent=t;$('cfM').textContent=m||'';const i=$('cfIn');i.classList.toggle('hide',!withInput);i.value=val||'';$('dCf').classList.remove('hide');if(withInput)setTimeout(()=>i.focus(),50);const done=v=>{$('dCf').classList.add('hide');$('cfOk').onclick=null;$('dCf').onclick=null;res(v)};$('cfOk').onclick=()=>done(withInput?i.value.trim():true);$('dCf').onclick=e=>{if(e.target===$('dCf')||e.target.closest('[data-x]'))done(null)}})}
@@ -507,16 +519,22 @@ async function loadLib(){[scores,sets]=await Promise.all([all('scores'),all('set
 const SORT={s:[['used','最近使用'],['az','名稱 A→Z'],['za','名稱 Z→A'],['new','最近加入'],['old','最早加入']],l:[['used','最近使用'],['az','名稱 A→Z'],['za','名稱 Z→A'],['new','最近修改']]};
 const used=ls.get('used',{}),touch=id=>{used[id]=Date.now();ls.set('used',used)};
 function sorted(list,tab){const k=ls.get('sort_'+tab,'used'),nm=x=>x.title||x.name||'',at=x=>(tab==='s'?x.added:x.mt)||0,A=(a,b)=>nm(a).localeCompare(nm(b),'zh-Hant',{numeric:true});return list.sort(k==='az'?A:k==='za'?(a,b)=>A(b,a):k==='new'?(a,b)=>at(b)-at(a)||A(a,b):k==='old'?(a,b)=>at(a)-at(b)||A(a,b):(a,b)=>(used[b.id]||0)-(used[a.id]||0)||at(b)-at(a)||A(a,b))}
+/* which PDFs to keep on this device: every one, or those that were opened or are in a set list */
+const dlMode=()=>S.dl||(scores.filter(s=>s.nd).length>60?'used':'all');
+const dlSet=l=>{if(!S.dl&&l.filter(s=>s.nd).length>60){S.dl='used';ls.set('set',S)}return S.dl||'all'};
+const dirMatch=(s,d)=>!d||(s.dir||'')===d||(s.dir||'').startsWith(d+'/');
+function drawDirs(){const n=new Map();for(const s of scores){const p=(s.dir||'').split('/').filter(Boolean);for(let i=1;i<=p.length;i++){const d=p.slice(0,i).join('/');n.set(d,(n.get(d)||0)+1)}}const el=$('dirS'),v=ls.get('dir','');el.classList.toggle('hide',libTab!=='s'||!n.size);el.innerHTML=`<option value="">所有資料夾（${scores.length}）</option>`+[...n.keys()].sort((a,b)=>a.localeCompare(b,'zh-Hant',{numeric:true})).map(d=>`<option value="${esc(d)}">${'　'.repeat(d.split('/').length-1)}${esc(d.split('/').pop())}（${n.get(d)}）</option>`).join('');el.value=n.has(v)?v:'';return n.has(v)?v:''}
 const byTitle=(a,b)=>a.title.localeCompare(b.title,'zh-Hant',{numeric:true}),scoreOf=id=>scores.find(s=>s.id===id);
 function thumbOf(s){return typeof s.thumb==='string'&&s.thumb.startsWith('data:image/')?`<img src="${esc(s.thumb)}" alt="">`:'<svg class="ic" style="width:40px;height:40px;color:#999"><use href="#i-music"/></svg>'}
 function drawLib(){const q=$('q').value.trim().toLowerCase(),isS=libTab==='s';document.querySelectorAll('#libT button').forEach(b=>b.classList.toggle('on',b.dataset.v===libTab));
  $('bImp').classList.toggle('hide',!isS);$('bNewSet').classList.toggle('hide',isS);$('grid').classList.toggle('hide',!isS);$('sets').classList.toggle('hide',isS);$('libNote').classList.toggle('hide',!isS||!scores.length);
  $('sortS').innerHTML=SORT[libTab].map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');$('sortS').value=ls.get('sort_'+libTab,'used');
- $('empty').classList.toggle('hide',!isS||scores.length>0);$('q').placeholder=isS?'搜尋曲名':'搜尋曲目單';
- if(isS)$('grid').innerHTML=sorted(scores.filter(s=>s.title.toLowerCase().includes(q)),'s').map(s=>`<button class="card" data-id="${esc(s.id)}"><span class="th">${thumbOf(s)}</span><b>${esc(s.title)}</b><small>${s.nd?'等待下載':(s.pages||'?')+' 頁'+(window.SCORE_CLOUD?'・可離線':'')}</small></button>`).join('');
+ const dir=drawDirs();$('empty').classList.toggle('hide',!isS||scores.length>0);$('q').placeholder=isS?'搜尋曲名':'搜尋曲目單';
+ if(isS)$('grid').innerHTML=sorted(scores.filter(s=>(q||dirMatch(s,dir))&&s.title.toLowerCase().includes(q)),'s').map(s=>`<button class="card${s.nd?' away':''}" data-id="${esc(s.id)}"><span class="th">${thumbOf(s)}</span><b>${esc(s.title)}</b><small>${s.nd?(window.SCORE_CLOUD?'在 Dropbox':'等待下載'):(s.pages||'?')+' 頁'+(window.SCORE_CLOUD?'・可離線':'')}</small></button>`).join('')||(scores.length?'<p class="note" style="grid-column:1/-1;font-size:15px">找不到符合的樂譜。</p>':'');
  else $('sets').innerHTML=sorted(sets.filter(s=>s.name.toLowerCase().includes(q)),'l').map(s=>{const it=s.items.filter(scoreOf),l=lastIn(s);return`<div class="setc" data-id="${esc(s.id)}"><div class="ths">${it.slice(0,4).map(i=>`<span class="th">${thumbOf(scoreOf(i))}</span>`).join('')}</div><div class="tx"><b>${esc(s.name)}</b><small>${it.length} 首${it.length?'：'+esc(it.map(i=>scoreOf(i).title).join('、')):''}</small>${l?`<small class="lst1">上次停在：${esc(scoreOf(l.id).title)}，第 ${l.pg} 頁</small>`:''}</div><button class="btn" data-a="play" ${it.length?'':'disabled'}><svg class="ic"><use href="#i-play"/></svg>${l&&S.open==='last'?'繼續':'開始'}</button><button data-a="edit">編輯</button></div>`}).join('')||'<p class="note" style="font-size:15px">還沒有曲目單。把一場演出或一次排練的曲子排好順序，翻到最後一頁會直接接到下一首。</p>'}
 $('libT').onclick=e=>{const b=e.target.closest('button');if(b){libTab=b.dataset.v;ls.set('libTab',libTab);$('q').value='';drawLib()}};
 $('q').oninput=drawLib;
+$('dirS').onchange=e=>{ls.set('dir',e.target.value);drawLib()};
 $('sortS').onchange=e=>{ls.set('sort_'+libTab,e.target.value);drawLib()};
 $('bImp').onclick=()=>$('fImp').click();
 $('fImp').onchange=async e=>{const fs=[...e.target.files];e.target.value='';let i=0,bad=0;for(const f of fs){if(fs.length>1)banner(`匯入中 ${++i} / ${fs.length}`);try{await importPDF(await f.arrayBuffer(),f.name.replace(/\.pdf$/i,''))}catch(err){bad++;banner('無法匯入「'+f.name+'」：'+err.message)}}if(fs.length>1&&!bad)banner(`已匯入 ${fs.length} 份樂譜`);loadLib();syncSoon()};
@@ -529,10 +547,11 @@ $('grid').addEventListener('pointerdown',e=>{const c=e.target.closest('.card');i
 $('grid').addEventListener('pointerup',e=>{const c=e.target.closest('.card');if(pressT==='long'){pressT=null;return}clearTimeout(pressT);if(c&&pressT){curSet=null;openScore(c.dataset.id)}pressT=null});
 ['pointercancel','pointerleave'].forEach(n=>$('grid').addEventListener(n,()=>{clearTimeout(pressT);pressT=null}));
 $('grid').addEventListener('contextmenu',e=>e.preventDefault());
-function openMenu(id){menuId=id;const s=scoreOf(id);$('mT').textContent=s?s.title:'';$('dMenu').classList.remove('hide')}
+function openMenu(id){menuId=id;const s=scoreOf(id);$('mT').textContent=s?s.title:'';$('mDl').classList.toggle('hide',!Sy.cloud||!s||!s.asset||!s.nd&&dlMode()==='all');$('mDl').textContent=s&&s.nd?'下載到這台裝置':'從這台裝置移除（保留在 Dropbox）';$('dMenu').classList.remove('hide')}
 $('mOpen').onclick=()=>{$('dMenu').classList.add('hide');curSet=null;openScore(menuId)};
+$('mDl').onclick=async()=>{$('dMenu').classList.add('hide');const s=await get('scores',menuId);if(!s)return;if(s.nd){banner('下載中…',60000);try{await fetchPdf(s);banner('「'+s.title+'」已存到這台裝置')}catch(e){banner(e.big?e.message:'下載沒有成功，請確認網路後再試一次')}}else{await del('pdfs',s.id);s.nd=1;await put('scores',s)}loadLib()};
 $('mRen').onclick=async()=>{$('dMenu').classList.add('hide');const s=await get('scores',menuId);const n=await confirmBox('重新命名','',true,s.title);if(n){Object.assign(s,{title:n,mt:Date.now(),dirty:1});await put('scores',s);loadLib();syncSoon()}};
-$('mDel').onclick=async()=>{$('dMenu').classList.add('hide');const id=menuId,s=scoreOf(id);if(await confirmBox('刪除樂譜？','「'+(s?s.title:'')+'」和它的標註都會刪除'+(s&&s.synced?'，已同步的其他裝置也會一起刪除':'')+'，無法復原。')){await bury(id,s&&s.synced);await dropScore(id);loadLib();syncSoon()}};
+$('mDel').onclick=async()=>{$('dMenu').classList.add('hide');const id=menuId,s=scoreOf(id);if(await confirmBox('刪除樂譜？','「'+(s?s.title:'')+'」和它的標註都會刪除'+(s&&(s.synced||s.v)?'，已同步的其他裝置也會一起刪除':'')+(Sy.cloud?'。PDF 可以在 Dropbox 的「已刪除的檔案」救回，標註無法復原。':'，無法復原。'))){await bury(id,s&&(s.synced||s.v),s&&s.asset);await dropScore(id);loadLib();syncSoon()}};
 async function dropScore(id){await del('scores',id);await del('pdfs',id);await del('ann',id);}
 $('mAdd').onclick=()=>{$('dMenu').classList.add('hide');const id=menuId;$('pkL').innerHTML=sets.map(s=>`<button data-id="${esc(s.id)}" class="${s.items.includes(id)?'on':''}">${esc(s.name)}</button>`).join('')+'<button data-id="">＋ 新的曲目單</button>';$('dPick').classList.remove('hide');
  $('pkL').onclick=async e=>{const b=e.target.closest('button');if(!b)return;$('dPick').classList.add('hide');if(!b.dataset.id){editSet({id:newId('l'),name:'',items:[id]});return}const s=sets.find(x=>x.id===b.dataset.id);s.items=s.items.includes(id)?s.items.filter(x=>x!==id):[...s.items,id];await saveSet(s);banner(s.items.includes(id)?'已加入「'+s.name+'」':'已從「'+s.name+'」移除')}};
@@ -566,7 +585,7 @@ $('seDel').onclick=async()=>{const id=ed.id,n=ed.name,syn=ed.synced;$('dSetE').c
 const R=new Map();let syStep='',syFails=0;let Sy={on:false,uid:null,db:null,as:null},syBusy=false,syAgain=false,syT=0,syMsg='連線中…',syErr='';
 const J=x=>JSON.parse(JSON.stringify(x)),col=()=>Sy.db.collection('data/users/'+Sy.uid);
 function syShow(m,err=''){syMsg=m;syErr=err;$('syTx').textContent=m;$('syB').classList.toggle('bad',!!err);$('syDet').textContent=err||(Sy.on?(Sy.cloud?`已連接 ${Sy.cloud.name}。連接同一個帳號的裝置會自動同步。`:'登入同一個 Claude 帳號的裝置，打開這個頁面就會自動同步。'):'')}
-const bury=async(id,known)=>{if(!known&&!R.has(id))return;const m=(await get('meta','dels'))||{id:'dels',v:{}};m.v[id]=Date.now();await put('meta',m)};
+const bury=async(id,known,pdf)=>{if(!known&&!R.has(id))return;const m=(await get('meta','dels'))||{id:'dels',v:{}};m.v[id]=Date.now();if(pdf&&Sy.cloud)(m.pdf=m.pdf||{})[id]=pdf;await put('meta',m)};
 function syncSoon(ms=1500){if(!Sy.on)return;clearTimeout(syT);syT=setTimeout(syncRun,ms)}
 async function startSync(){const X=window.SCORE_CLOUD;let use=window.claude&&window.claude.use;if(X){const on=await X.start({get:k=>get('meta','c_'+k).then(r=>r&&r.v),set:(k,v)=>put('meta',{id:'c_'+k,v}),say:banner,ask:confirmBox,unlink:unlinkCloud,show:syShow});if(!on){syShow(X.ready?'未連接雲端':'只存在這台裝置',X.ready?`還沒連接 ${X.name}，樂譜和標註只存在這台裝置。`:'');return}}
  else if(!use){syShow('只存在這台裝置');return}
@@ -578,17 +597,25 @@ async function startSync(){const X=window.SCORE_CLOUD;let use=window.claude&&win
 const blobOf=id=>Sy.as&&Sy.as.fetch?Sy.as.fetch(id):fetch('/_blob/'+id);
 const sha=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');
 /* leaving a cloud account: keep everything here, and forget what had been sent so that the next account gets it all */
-async function unlinkCloud(){Sy={on:false};R.clear();for(const s of await all('scores')){if(s.nd){await dropScore(s.id);continue}delete s.asset;delete s.synced;s.dirty=1;await put('scores',s)}for(const l of await all('sets')){delete l.synced;l.dirty=1;await put('sets',l)}for(const a of await all('ann')){normAnn(a);a.mts={};a.dp={};for(const L of LAYERS)for(const p in a[L])if(a[L][p].length)a.dp[p]=1;await put('ann',a)}await del('meta','dels');await loadLib();syShow('未連接雲端','已中斷連接。樂譜和標註都還在這台裝置，雲端上的檔案也沒有刪除。')}
-/* PDFs that were put into the cloud folder by hand become scores */
-async function syNew(){const refs=new Set([...R.values()].map(d=>d.pdf)),have=await all('scores');for(const s of have)refs.add(s.asset);const dels=((await get('meta','dels'))||{v:{}}).v,skip=new Set(await get('meta','c_skip').then(r=>r&&r.v)||[]);let late=false,n=0;
- for(const f of Sy.cloud.pdfs()){if(refs.has(f.id)||skip.has(f.id))continue;if(Date.now()-f.at<120000){late=true;continue}const id='s'+[...new TextEncoder().encode(f.id)].reduce((h,b)=>(h*33n^BigInt(b))&0xffffffffffffffffn,5381n).toString(36);if(dels[id]||R.has(id)||await get('scores',id))continue;
-  syStep='匯入雲端的 PDF';syShow('匯入「'+f.name+'」…');const r=await Sy.as.fetch(f.id),b=await r.arrayBuffer(),h=await sha(b);if([...R.values()].some(d=>d.h===h&&!d.del)||have.some(s=>s.h===h)){skip.add(f.id);await put('meta',{id:'c_skip',v:[...skip]});continue}
-  try{await importPDF(b,f.name,id)}catch(e){skip.add(f.id);await put('meta',{id:'c_skip',v:[...skip]});banner('雲端上的「'+f.name+'」打不開：'+e.message);continue}const s=await get('scores',id);Object.assign(s,{asset:f.id,h});await put('scores',s);n++}
- if(late)setTimeout(()=>syncSoon(0),125000);if(n&&!cur)await loadLib()}
+async function unlinkCloud(){Sy={on:false};R.clear();for(const s of await all('scores')){if(s.nd){await dropScore(s.id);continue}delete s.asset;delete s.synced;delete s.v;s.dirty=1;await put('scores',s)}for(const l of await all('sets')){delete l.synced;l.dirty=1;await put('sets',l)}for(const a of await all('ann')){normAnn(a);a.mts={};a.dp={};for(const L of LAYERS)for(const p in a[L])if(a[L][p].length)a.dp[p]=1;await put('ann',a)}await del('meta','dels');await loadLib();syShow('未連接雲端','已中斷連接。樂譜和標註都還在這台裝置，雲端上的檔案也沒有刪除。')}
+/* PDFs that are in the cloud folder show up as scores at once, without fetching them. Every device gives them the same id, made from the file's own id.
+   s.v marks one that has nothing of its own to sync yet: its record is written on the first mark, rename or set list change. */
+const pdfScore=id=>'s'+[...new TextEncoder().encode(id)].reduce((h,b)=>(h*33n^BigInt(b))&0xffffffffffffffffn,5381n).toString(36);
+async function syNew(){const have=await all('scores'),files=Sy.cloud.pdfs(),dels=((await get('meta','dels'))||{v:{}}).v,byA=new Map();let late=false,ch=false,n=0;
+ for(const [id,d] of R)if(d.k==='s'&&!d.del&&d.pdf)byA.set(d.pdf,id);const fileOf=new Map(files.map(f=>[f.id,f]));
+ for(const s of have){if(!s.asset)continue;const o=byA.get(s.asset),f=fileOf.get(s.asset);
+  if(s.v&&!(cur&&cur.id===s.id)&&(!f||o&&o!==s.id)){if(o&&!s.nd){const t=await get('scores',o),p=await get('pdfs',s.id);if(t&&t.nd&&p){await put('pdfs',{id:o,data:p.data});Object.assign(t,{nd:0,thumb:s.thumb,pages:s.pages});await put('scores',t)}}await dropScore(s.id);s.gone=1;ch=true;continue}
+  if(!byA.has(s.asset))byA.set(s.asset,s.id);if(!f)continue;const u={};if((s.dir||'')!==f.dir)u.dir=f.dir;if(s.size!==f.size)u.size=f.size;if(s.fn!==f.name){u.fn=f.name;if(s.v||s.fn&&s.fn===s.title){u.title=f.name;if(!s.v){u.mt=Date.now();u.dirty=1}}}if(Object.keys(u).length){const t=await get('scores',s.id);if(t){await put('scores',Object.assign(t,u));ch=true}}}
+ const taken=new Set(files.filter(f=>byA.has(f.id)).map(f=>f.hash)),fresh=files.filter(f=>!byA.has(f.id)).sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1)),add=[];
+ for(const f of fresh){if(f.hash&&taken.has(f.hash))continue;if(Date.now()-f.at<120000){late=true;continue}const id=pdfScore(f.id);if(dels[id]||R.has(id)||add.some(s=>s.id===id))continue;const ex=have.find(s=>s.id===id);if(ex){if(!ex.asset){const t=await get('scores',id);t.asset=f.id;t.dir=f.dir;t.size=f.size;await put('scores',t);taken.add(f.hash);ch=true}continue}taken.add(f.hash);add.push({id,title:f.name,fn:f.name,dir:f.dir,size:f.size,pages:0,added:f.at,mt:f.at,asset:f.id,v:1,nd:1})}
+ if(add.length){await tx('scores','readwrite',st=>{for(const s of add)st.put(s)});n=add.length;ch=true}
+ if(late)setTimeout(()=>syncSoon(0),125000);if(ch){[scores,sets]=await Promise.all([all('scores'),all('sets')]);if(!cur)drawLib()}if(n>=5)banner(`在 Dropbox 找到 ${n} 份新的樂譜`)}
+/* give such a score its own record as soon as there is something to keep */
+async function syOwn(){for(const id of dirtyA){if(R.has(id))continue;const s=await get('scores',id);if(s&&s.v){delete s.v;s.dirty=1;await put('scores',s)}}}
 const dirtyA=new Set();
 addEventListener('online',()=>syncSoon(500));
 async function syncRun(){if(!Sy.ready)return;if(syBusy){syAgain=true;return}syBusy=true;
- try{do{syAgain=false;syStep='讀取';await syPull();if(Sy.cloud)await syNew();await syPush()}while(syAgain);syFails=0;const t=new Date();syShow('已同步 '+t.getHours()+':'+String(t.getMinutes()).padStart(2,'0'),skipped.length?'下列樂譜超過 '+Sy.cap+' MB，只存在這台裝置：'+skipped.join('、'):'')}
+ try{do{syAgain=false;syStep='讀取';await syPull();if(Sy.cloud){await syNew();await syOwn()}await syPush()}while(syAgain);syFails=0;const t=new Date();syShow('已同步 '+t.getHours()+':'+String(t.getMinutes()).padStart(2,'0'),skipped.length?'下列樂譜超過 '+Sy.cap+' MB，只存在這台裝置：'+skipped.join('、'):'')}
  catch(e){const c=e&&e.code,why=`（${syStep}：${c||e&&e.name||''} ${String(e&&e.message||e).slice(0,140)}）`;console.warn('sync',syStep,e);syFails++;syShow(c==='quota_or_state'||c==='quota_exceeded'?'雲端空間已滿':'尚未同步',c==='quota_or_state'||c==='quota_exceeded'?'雲端空間滿了，新的樂譜只會存在這台裝置。':'剛才沒有同步成功，稍後會再試。標註仍存在這台裝置。'+why);if(!/quota/.test(c||''))syncSoon(Math.min(600000,15000*2**syFails))}
  finally{syBusy=false}syDown()}
 const recOf=async id=>ann&&cur&&cur.id===id?ann:normAnn((await get('ann',id))||{id});
@@ -600,21 +627,21 @@ async function syPull(){const dels=((await get('meta','dels'))||{v:{}}).v;let ch
   if(d.k!=='s')continue;let s=await get('scores',id);
   if(d.del){if(s&&!(cur&&cur.id===id)){await dropScore(id);ch=true}continue}
   if(!s){s={id,title:d.title,pages:d.pages,added:d.added||d.mt,mt:d.mt,asset:d.pdf,h:d.h,bm:d.bm||[],lay:d.lay||null,synced:1,nd:1};await put('scores',s);ch=true}
-  else if(d.mt>(s.mt||0)||!s.synced){if(d.mt>(s.mt||0)){s.title=d.title;const nl=JSON.stringify(s.lay||null)!==JSON.stringify(d.lay||null);s.bm=d.bm||[];s.lay=d.lay||null;s.mt=d.mt;s.dirty=0;if(cur&&cur.id===id){cur.bm=s.bm;cur.title=s.title;if(nl){await calmDown();if(cur&&cur.id===id){cur.lay=s.lay;thB.clear();render()}}}}s.asset=s.asset||d.pdf;s.synced=1;await put('scores',s);ch=true}
+  else if(d.mt>(s.mt||0)||!s.synced){if(d.mt>(s.mt||0)){s.title=d.title;const nl=JSON.stringify(s.lay||null)!==JSON.stringify(d.lay||null);s.bm=d.bm||[];s.lay=d.lay||null;s.mt=d.mt;s.dirty=0;if(cur&&cur.id===id){cur.bm=s.bm;cur.title=s.title;if(nl){await calmDown();if(cur&&cur.id===id){cur.lay=s.lay;thB.clear();render()}}}}s.asset=s.asset||d.pdf;s.synced=1;delete s.v;await put('scores',s);ch=true}
   const am=d.am||{};let rec=null;for(const p in am){rec=rec||await recOf(id);if(rec.mts[p]===am[p])continue;const g=await col().doc(id).collection('p').doc(p).get();if(!g.exists)continue;let b=g.data();if(b.blob)b=await(await blobOf(b.blob)).json();
     await calmDown();rec=await recOf(id);const sh=JSON.parse(b.s||'[]'),pe=JSON.parse(b.p||'[]'),nv=JSON.parse(b.n||'[]');for(const a of[sh,pe])for(let i=a.length-1;i>=0;i--)if(a[i].t==='j')nv.push(...a.splice(i,1));if(rec.dp[p]){rec.nav[p]=union(nv,rec.nav[p]||[]);rec.shared[p]=union(sh,rec.shared[p]||[]);rec.personal[p]=union(pe,rec.personal[p]||[])}else{rec.shared[p]=sh;rec.personal[p]=pe;rec.nav[p]=nv}
     rec.mts[p]=am[p];await put('ann',rec);if(rec===ann&&+p===pg){sel=null;placeSel();undoS=undoS.filter(u=>u.p!==pg);redoS=[];drawLayers()}}}
  if(ch&&!cur)await loadLib();else if(ch){[scores,sets]=await Promise.all([all('scores'),all('sets')])}}
 let skipped=[];
 async function syPush(){const c=col(),m=await get('meta','dels');
- if(m)for(const id of Object.keys(m.v)){const d=R.get(id)||{};if(d.pdf)await Sy.as.delete(d.pdf).catch(()=>{});for(const p in d.am||{})await c.doc(id).collection('p').doc(p).delete();const t={k:d.k||(id[0]==='l'?'l':'s'),del:1,mt:m.v[id]};await c.doc(id).set(t);R.set(id,t);delete m.v[id];await put('meta',m)}
- const list=await all('scores'),todo=list.filter(s=>s.dirty||!s.synced);let n=0;skipped=[];
+ if(m)for(const id of Object.keys(m.v)){const d=R.get(id)||{};const pf=d.pdf||m.pdf&&m.pdf[id];if(pf)await Sy.as.delete(pf).catch(()=>{});if(m.pdf)delete m.pdf[id];for(const p in d.am||{})await c.doc(id).collection('p').doc(p).delete();const t={k:d.k||(id[0]==='l'?'l':'s'),del:1,mt:m.v[id]};await c.doc(id).set(t);R.set(id,t);delete m.v[id];await put('meta',m)}
+ const list=await all('scores'),todo=list.filter(s=>s.dirty||!s.synced&&!s.v);let n=0;skipped=[];
  let firstErr=null;for(let s of todo)try{if(!s.asset){syStep='上傳';syShow(`上傳中 ${++n} / ${todo.length}`);const f=await get('pdfs',s.id);if(!f)continue;if(f.data.byteLength>Sy.cap*1048576){skipped.push(s.title);continue}
    if(!s.h&&self.crypto&&crypto.subtle)s.h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',f.data))].map(x=>x.toString(16).padStart(2,'0')).join('');
    const twin=s.h&&[...R].find(([id,d])=>d.k==='s'&&!d.del&&d.h===s.h&&id!==s.id);if(twin){if(cur&&cur.id===s.id)continue;await adopt(s,twin[0],f);syAgain=true;continue}
    const aid=await already(s,f.data.byteLength)||(await Sy.as.upload(new Blob([f.data],{type:'application/pdf'}),...(Sy.cloud?[s.title]:[]))).id,h=s.h;syStep='記錄上傳';s=(await get('scores',s.id))||s;s.h=h;s.asset=aid;await put('scores',s)}syStep='寫入樂譜資料';
   const t={title:s.title,mt:s.mt||Date.now(),pdf:s.asset,h:s.h||'',bm:s.bm||[],lay:s.lay||null},r=R.get(s.id);if(r&&!r.del){await c.doc(s.id).update(t);Object.assign(r,t)}else{const b={k:'s',pages:s.pages||0,added:s.added||0,am:{},...t};await c.doc(s.id).set(b);R.set(s.id,J(b))}
-  const now=await get('scores',s.id);if(now){Object.assign(now,{synced:1,h:s.h,asset:s.asset,mt:now.mt||t.mt,dirty:now.mt&&now.mt!==t.mt?1:0});await put('scores',now)}}catch(e){firstErr=firstErr||[e,syStep];if(/quota|revoked|not_granted/.test(e&&e.code||''))throw e}
+  const now=await get('scores',s.id);if(now){delete now.v;Object.assign(now,{synced:1,h:s.h,asset:s.asset,mt:now.mt||t.mt,dirty:now.mt&&now.mt!==t.mt?1:0});await put('scores',now)}}catch(e){firstErr=firstErr||[e,syStep];if(/quota|revoked|not_granted/.test(e&&e.code||''))throw e}
  for(const id of [...dirtyA]){const r=R.get(id);if(!r||r.del){if(!await get('scores',id))dirtyA.delete(id);continue}let rec=await recOf(id);
   for(const p of Object.keys(rec.dp)){syStep='寫入標註';syShow('同步標註中…');const v=rec.dp[p],mt=Date.now();let b={mt,s:JSON.stringify(rec.shared[p]||[]),p:JSON.stringify(rec.personal[p]||[]),n:JSON.stringify(rec.nav[p]||[])};if(!Sy.cloud&&(b.s.length+b.p.length+b.n.length)*3>240e3&&new Blob([b.s,b.p,b.n]).size>240e3){const u=await Sy.as.upload(new Blob([JSON.stringify(b)],{type:'application/json'}));b={mt,blob:u.id}}
    const w=await c.doc(id).collection('p').doc(p).set(b),mg=w&&w.merged;if(mg)syAgain=true;await c.doc(id).update({am:{[p]:mt}});r.am=r.am||{};r.am[p]=mt;rec=await recOf(id);rec.mts[p]=mg?0:mt;if(rec.dp[p]===v)delete rec.dp[p];await put('ann',rec)}
@@ -626,10 +653,13 @@ let bad=new Set();async function already(s,size){if(!s.h)return null;const used=
 async function adopt(s,id,f){const t=(await get('scores',id))||{id,title:s.title,pages:s.pages,added:s.added,mt:1,synced:1};if(!await get('pdfs',id))await put('pdfs',{id,data:f.data});Object.assign(t,{nd:0,thumb:t.thumb||s.thumb,pages:s.pages});await put('scores',t);
  const a=normAnn((await get('ann',s.id))||{id:s.id}),b=await recOf(id);for(const L of LAYERS)for(const p in a[L])if(a[L][p].length){b[L][p]=union(b[L][p]||[],a[L][p]);b.dp[p]=(b.dp[p]||0)+1;dirtyA.add(id)}await put('ann',b);
  for(const l of await all('sets'))if(l.items.includes(s.id)){l.items=l.items.map(x=>x===s.id?id:x);l.dirty=1;l.mt=Date.now();await put('sets',l)}dirtyA.delete(s.id);await dropScore(s.id);if(!cur)loadLib()}
-async function fetchPdf(s){const r=await blobOf(s.asset);if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.arrayBuffer(),x=await readPdf(data);await put('pdfs',{id:s.id,data});const now=await get('scores',s.id);if(now){Object.assign(now,x,{nd:0});await put('scores',now)}return{id:s.id,data}}
-let downing=false;async function syDown(){if(downing)return;downing=true;try{const l=(await all('scores')).filter(s=>s.nd&&s.asset);let i=0;for(const s of l){const m=syMsg;$('syTx').textContent=`下載樂譜 ${++i} / ${l.length}`;await fetchPdf(s).catch(()=>{});$('syTx').textContent=m;if(!cur)await loadLib()}}finally{downing=false}}
+async function fetchPdf(s){if(s.size>250*1048576)throw Object.assign(new Error(`「${s.title}」有 ${Math.round(s.size/1048576)} MB，太大了，iPad 打不開。請先把它拆成幾個小檔`),{big:1});const r=await blobOf(s.asset);if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.arrayBuffer(),x=await readPdf(data);await put('pdfs',{id:s.id,data});const now=await get('scores',s.id);if(now){Object.assign(now,x,{nd:0});await put('scores',now)}return{id:s.id,data}}
+let downing=false,downAgain=false;async function syDown(){if(downing){downAgain=true;return}downing=true;try{do{downAgain=false;const now=await all('scores'),inSet=new Set((await all('sets')).flatMap(l=>l.items)),every=!Sy.cloud||dlSet(now)==='all',l=now.filter(s=>s.nd&&s.asset&&!(s.size>250*1048576)&&(every||inSet.has(s.id)));let i=0,drawn=Date.now();
+  for(const s of l){if(!Sy.on||downAgain&&Sy.cloud)break;const m=syMsg;$('syTx').textContent=`下載樂譜 ${++i} / ${l.length}`;const t=await get('scores',s.id);if(t&&t.nd)await fetchPdf(t).catch(()=>{});$('syTx').textContent=m;if(!cur&&(i===l.length||Date.now()-drawn>4000)){drawn=Date.now();await loadLib()}}}while(downAgain)}finally{downing=false}}
 $('syB').onclick=()=>{$('dSet').classList.remove('hide');drawZones();syUsage();syncSoon(0)};
-async function syUsage(){if(!Sy.on)return;try{const {usage:u}=await Sy.as.list();if(u)$('syUse').textContent=`${Sy.cloud?Sy.cloud.name+' ':'雲端'}空間：已用 ${(u.bytes/1048576).toFixed(0)} MB，共 ${(u.maxBytes/1048576).toFixed(0)} MB`}catch(e){}}
+$('sDl').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.dl=b.dataset.v;ls.set('set',S);drawDl();downAgain=true;syDown()};
+function drawDl(){$('dlBox').classList.toggle('hide',!Sy.cloud);if(!Sy.cloud)return;const m=dlMode(),here=scores.filter(s=>!s.nd),mb=l=>{const b=l.reduce((a,s)=>a+(s.size||0),0)/1048576;return b>1024?(b/1024).toFixed(1)+' GB':Math.round(b)+' MB'};document.querySelectorAll('#sDl button').forEach(b=>b.classList.toggle('on',b.dataset.v===m));$('dlI').textContent=`這台裝置已存 ${here.length} 份（${mb(here)}），全部共 ${scores.length} 份（${mb(scores)}）`}
+async function syUsage(){drawDl();if(!Sy.on)return;try{const {usage:u}=await Sy.as.list();if(u)$('syUse').textContent=`${Sy.cloud?Sy.cloud.name+' ':'雲端'}空間：已用 ${(u.bytes/1048576).toFixed(0)} MB，共 ${(u.maxBytes/1048576).toFixed(0)} MB`}catch(e){}}
 
 /* ---------- backup: a plain zip with the PDFs and one JSON of marks and set lists ---------- */
 const crcT=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^n>>>1:n>>>1;return n>>>0});
@@ -642,15 +672,15 @@ function zip(files){const te=new TextEncoder(),out=[],dir=[];let at=0;for(const 
 function unzip(buf){const v=new DataView(buf),td=new TextDecoder(),o=new Map();let i=buf.byteLength-22;while(i>=0&&v.getUint32(i,true)!==0x06054b50)i--;if(i<0)throw new Error('不是備份檔');let n=v.getUint16(i+10,true),p=v.getUint32(i+16,true);while(n--){const m=v.getUint16(p+10,true),s=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),x=v.getUint16(p+30,true),c=v.getUint16(p+32,true),l=v.getUint32(p+42,true);if(m)throw new Error('這個壓縮檔被重新壓縮過，請用原本的備份檔');const st=l+30+v.getUint16(l+26,true)+v.getUint16(l+28,true);o.set(td.decode(new Uint8Array(buf,p+46,nl)),buf.slice(st,st+s));p+=46+nl+x+c}return o}
 async function saveFile({filename,data}){const f=new File([data],filename,{type:'application/zip'});if(!await confirmBox('備份檔準備好了',`${filename}（${(data.size/1048576).toFixed(1)} MB）。按「確定」後選「儲存到檔案」，可以放進 iCloud 雲碟。`)){const e=new Error();e.code='declined';throw e}
  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError'){e.code='declined';throw e}}}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
-$('bkOut').onclick=async()=>{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):{save:saveFile};if(!dl){banner('這裡不能下載檔案，請改用瀏覽器打開');return}flushAnn();banner('整理備份中…');
+$('bkOut').onclick=async()=>{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):{save:saveFile};if(!dl){banner('這裡不能下載檔案，請改用瀏覽器打開');return}flushAnn();const heavy=(await all('scores')).filter(s=>!s.nd).reduce((a,s)=>a+(s.size||0),0)>300*1048576;let bare=0;banner('整理備份中…');
  try{const files=[],meta={app:'樂譜閱讀器',v:1,at:new Date().toISOString(),scores:[],sets:(await all('sets')).map(({id,name,items,mt})=>({id,name,items,mt}))},used=new Set();
-  for(const s of await all('scores')){const f=await get('pdfs',s.id);if(!f)continue;const b=s.title.replace(/[\\/:*?"<>|]/g,'_');let n=b+'.pdf',k=2;while(used.has(n.toLowerCase()))n=`${b} (${k++}).pdf`;used.add(n.toLowerCase());files.push([n,new Uint8Array(f.data)]);const a=(await get('ann',s.id))||{};meta.scores.push({id:s.id,title:s.title,mt:s.mt,file:n,shared:a.shared||{},personal:a.personal||{},nav:a.nav||{},bm:s.bm||[],lay:s.lay||null})}
-  files.push(['樂譜閱讀器備份.json',new TextEncoder().encode(JSON.stringify(meta))]);const d=new Date();await dl.save({filename:`樂譜閱讀器備份_${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.zip`,data:zip(files)});banner('備份檔已交給系統儲存')}
+  for(const s of await all('scores')){if(s.v)continue;const f=heavy&&Sy.cloud?null:await get('pdfs',s.id);if(!f){if(Sy.cloud){bare++;const a=(await get('ann',s.id))||{};meta.scores.push({id:s.id,title:s.title,mt:s.mt,file:'',asset:s.asset,h:s.h,pages:s.pages,shared:a.shared||{},personal:a.personal||{},nav:a.nav||{},bm:s.bm||[],lay:s.lay||null})}continue}const b=s.title.replace(/[\\/:*?"<>|]/g,'_');let n=b+'.pdf',k=2;while(used.has(n.toLowerCase()))n=`${b} (${k++}).pdf`;used.add(n.toLowerCase());files.push([n,new Uint8Array(f.data)]);const a=(await get('ann',s.id))||{};meta.scores.push({id:s.id,title:s.title,mt:s.mt,file:n,shared:a.shared||{},personal:a.personal||{},nav:a.nav||{},bm:s.bm||[],lay:s.lay||null})}
+  files.push(['樂譜閱讀器備份.json',new TextEncoder().encode(JSON.stringify(meta))]);const d=new Date();await dl.save({filename:`樂譜閱讀器備份_${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.zip`,data:zip(files)});banner(bare?`備份已儲存。其中 ${bare} 份只放標註，PDF 在 Dropbox 裡`:'備份檔已交給系統儲存')}
  catch(e){banner(e&&e.code==='declined'?'已取消備份':'備份沒有完成：'+(e&&e.message||e))}};
 $('bkIn').onclick=()=>$('fBk').click();
-$('fBk').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{banner('還原中…');const z=unzip(await f.arrayBuffer()),j=z.get('樂譜閱讀器備份.json')||z.get('樂譜本備份.json');if(!j)throw new Error('檔案裡沒有樂譜閱讀器的資料');const m=JSON.parse(new TextDecoder().decode(j));let n=0;
-  for(const s of m.scores){if(!await get('scores',s.id)){if(R.get(s.id)&&R.get(s.id).del)R.delete(s.id);await importPDF(z.get(s.file),s.title,s.id);if(s.lay||s.bm&&s.bm.length){const n=await get('scores',s.id);n.bm=s.bm||[];n.lay=s.lay||null;await put('scores',n)}}const a=normAnn((await get('ann',s.id))||{id:s.id});for(const L of LAYERS)for(const p in s[L]||{}){const u=union(a[L][p]||[],s[L][p]);if(u.length!==(a[L][p]||[]).length){a[L][p]=u;a.dp[p]=(a.dp[p]||0)+1;dirtyA.add(s.id)}}moveJumps(a);await put('ann',a);n++}
-  for(const l of m.sets||[])if(!await get('sets',l.id))await put('sets',{...l,dirty:1});await loadLib();syncSoon();banner(`已還原 ${n} 份樂譜`)}catch(err){banner('還原失敗：'+err.message)}};
+$('fBk').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{banner('還原中…');const z=unzip(await f.arrayBuffer()),j=z.get('樂譜閱讀器備份.json')||z.get('樂譜本備份.json');if(!j)throw new Error('檔案裡沒有樂譜閱讀器的資料');const m=JSON.parse(new TextDecoder().decode(j));let n=0,lost=0;
+  for(const s of m.scores){if(!await get('scores',s.id)){if(R.get(s.id)&&R.get(s.id).del)R.delete(s.id);if(s.file)await importPDF(z.get(s.file),s.title,s.id);else if(s.asset&&Sy.cloud)await put('scores',{id:s.id,title:s.title,asset:s.asset,h:s.h,pages:s.pages||0,added:Date.now(),mt:Date.now(),dirty:1,nd:1});else{lost++;continue}if(s.lay||s.bm&&s.bm.length){const n=await get('scores',s.id);n.bm=s.bm||[];n.lay=s.lay||null;await put('scores',n)}}const a=normAnn((await get('ann',s.id))||{id:s.id});for(const L of LAYERS)for(const p in s[L]||{}){const u=union(a[L][p]||[],s[L][p]);if(u.length!==(a[L][p]||[]).length){a[L][p]=u;a.dp[p]=(a.dp[p]||0)+1;dirtyA.add(s.id)}}moveJumps(a);await put('ann',a);n++}
+  for(const l of m.sets||[])if(!await get('sets',l.id))await put('sets',{...l,dirty:1});await loadLib();syncSoon();banner(`已還原 ${n} 份樂譜`+(lost?`。另外 ${lost} 份的 PDF 在 Dropbox，請先連接 Dropbox 再還原一次`:''))}catch(err){banner('還原失敗：'+err.message)}};
 
 /* ---------- viewer ---------- */
 let cur=null,doc=null,pg=1,ann=null,pageW=1,pageD=1,PW=1,PH=1,OX=0,OY=0,GW=1,GH=1,renderTok=0,pendingRender=false,curSet=null;
@@ -660,8 +690,8 @@ let zm=1,K=1,shown=1;const P={x:0,y:0};
 const drawing=()=>B.classList.contains('drawing');
 async function openScore(id,o={}){flushAnn();const s=await get('scores',id);if(!s){banner('找不到這份樂譜');return}
  const old=doc;doc=null;renderTok++;sel=null;cur=s;ann=null;showView(true);setTitle();$('ld').textContent='載入中…';$('ld').classList.remove('hide');if(old)old.destroy();
- let f=await get('pdfs',id);if(!f&&s.asset){$('ld').textContent='從雲端下載中…';f=await fetchPdf(s).catch(()=>null)}
- if(!cur||cur.id!==id)return;if(!f){banner('這份樂譜還沒下載到這台裝置，連上網路後再試一次');showView(false);return}
+ let big,f=await get('pdfs',id);if(!f&&s.asset){$('ld').textContent='從雲端下載中…';f=await fetchPdf(s).catch(e=>{big=e.big&&e.message;return null})}
+ if(!cur||cur.id!==id)return;if(!f){banner(big||'這份樂譜還沒下載到這台裝置，連上網路後再試一次');showView(false);return}
  let d;try{d=await pdfjsLib.getDocument({data:f.data.slice(0)}).promise}catch(e){banner('這份 PDF 打不開：'+e.message);showView(false);return}
  const a=normAnn((await get('ann',id))||{id});if(!cur||cur.id!==id){d.destroy();return}
  doc=d;ann=a;touch(id);thB.clear();const last=ls.get('last',{});pg=o.page==='last'?d.numPages:Math.min(o.page||(S.open==='last'?last[id]:1)||1,d.numPages);undoS=[];redoS=[];hideBack();
@@ -678,8 +708,8 @@ function flashZones(mid){$('hint')?.remove();const h=document.createElement('div
 function showHint(){const n=ls.get('hint3',0);if(n>=2)return;ls.set('hint3',n+1);flashZones('點這裡：叫出選單<br>左右滑：翻頁<br>兩指：放大縮小')}
 /* the same areas in Settings, on a small picture of this screen */
 function drawZones(){B.classList.toggle('low',S.zone==='low');$('zhL').classList.toggle('hide',S.zone!=='low');$('zw').value=S.zw;$('zh').value=S.zh;$('zwV').textContent=S.zw+'%';$('zhV').textContent=S.zh+'%';$('zTry').classList.toggle('hide',!doc);
- const k=Math.min(230/innerWidth,210/innerHeight),W=Math.round(innerWidth*k),H=Math.round(innerHeight*k),el=$('zPv');el.style.width=W+'px';el.style.height=H+'px';el.innerHTML='<canvas></canvas>'+zoneBoxes('‹','›');const c=el.firstChild,x=c.getContext('2d');c.width=W*2;c.height=H*2;x.scale(2*k,2*k);
- if(doc){x.drawImage(pdfC,P.x,P.y,PW*K,PH*K);x.drawImage(ovC,P.x,P.y,PW*K,PH*K)}else{x.fillStyle='#fff';x.fillRect(innerWidth*.08,0,innerWidth*.84,innerHeight);x.strokeStyle='#9aa2ae';x.lineWidth=1/k*.7;x.beginPath();for(let g=0;g<6;g++)for(let i=0;i<5;i++){const y=innerHeight*(.08+g*.15)+i*innerHeight*.013;x.moveTo(innerWidth*.14,y);x.lineTo(innerWidth*.86,y)}x.stroke()}}
+ const V=$('view'),iw=V.clientWidth||innerWidth,ih=V.clientHeight||innerHeight,k=Math.min(230/iw,210/ih),W=Math.round(iw*k),H=Math.round(ih*k),el=$('zPv');$('topBox').classList.toggle('hide',!topGap()&&!ls.get('st',0));if(topGap())ls.set('st',1);el.style.width=W+'px';el.style.height=H+'px';el.style.background=S.around==='paper'?S.paper:'';el.innerHTML='<canvas></canvas>'+zoneBoxes('‹','›');const c=el.firstChild,x=c.getContext('2d');c.width=W*2;c.height=H*2;x.scale(2*k,2*k);
+ if(doc){const y=P.y+stage.offsetTop;x.drawImage(pdfC,P.x,y,PW*K,PH*K);x.drawImage(ovC,P.x,y,PW*K,PH*K)}else{const innerWidth=iw,innerHeight=ih;x.fillStyle=S.paper;x.fillRect(innerWidth*.08,0,innerWidth*.84,innerHeight);x.strokeStyle='#9aa2ae';x.lineWidth=1/k*.7;x.beginPath();for(let g=0;g<6;g++)for(let i=0;i<5;i++){const y=innerHeight*(.08+g*.15)+i*innerHeight*.013;x.moveTo(innerWidth*.14,y);x.lineTo(innerWidth*.86,y)}x.stroke()}}
 /* the bar floats over a full-screen page and comes and goes with a tap in the middle */
 let chT=0;const IDLE=5000;function chrome(on){B.classList.toggle('chrome',on);clearTimeout(chT);if(on)chT=setTimeout(()=>chrome(!!document.querySelector('.dlg:not(.hide)')),IDLE)}
 addEventListener('pointerdown',e=>{if(cur&&B.classList.contains('chrome')&&e.target.closest('#bar,.edge,.dlg,#dr,#zp'))chrome(true)},true);
@@ -693,7 +723,7 @@ $('bFull').onclick=()=>{const r=fsEl()?(document.exitFullscreen||document.webkit
 async function render(){if(!doc)return;if(act){pendingRender=true;return}const tok=++renderTok,d=doc,z=zm;
  let page;try{page=await d.getPage(pg)}catch(e){return}if(tok!==renderTok)return;const g=layOf(pg),v1=turned(page,g),fw=(g.f[2]-g.f[0])*v1.width,fh=(g.f[3]-g.f[1])*v1.height;
  const aw=stage.clientWidth,ah=stage.clientHeight,sc=(S.fit==='width'?aw/fw:Math.min(aw/fw,ah/fh))*z,W=Math.round(fw*sc),H=Math.round(fh*sc),dpr=Math.min(window.devicePixelRatio||1,2.5,Math.sqrt(11e6/(W*H)));
- let off;try{off=await drawPage(page,g,sc*dpr)}catch(e){if(tok!==renderTok)return;off=document.createElement('canvas');off.width=Math.round(W*dpr);off.height=Math.round(H*dpr)}
+ let off;try{off=tint(await drawPage(page,g,sc*dpr))}catch(e){if(tok!==renderTok)return;off=document.createElement('canvas');off.width=Math.round(W*dpr);off.height=Math.round(H*dpr)}
  if(tok!==renderTok||pinch){off.width=0;return}if(act){pendingRender=true;return}
  PW=W;PH=H;pageW=v1.width*sc;pageD=dpr;OX=g.f[0]*pageW;OY=g.f[1]*v1.height*sc;shown=z;K=1;paper.style.width=W+'px';paper.style.height=H+'px';
  for(const c of[pdfC,ovC,lvC]){c.width=off.width;c.height=off.height;c.style.width=W+'px';c.style.height=H+'px'}GW=ovC.width;GH=ovC.height;
@@ -733,7 +763,7 @@ const thB=new Map();let thQ=[],thRun=false,thObs=null;
 function thumbs(box,on){const d=doc,m=new Map(marks().map(b=>[b.p,b.n]));if(thObs)thObs.disconnect();thQ=[];const y=box.scrollTop;box.innerHTML=Array.from({length:d.numPages},(_,i)=>`<button data-p="${i+1}" class="${i+1===on?'on':''}${m.has(i+1)?' mk':''}"><canvas width="10" height="14"></canvas><span>${i+1}${m.has(i+1)?'　'+esc(m.get(i+1)):''}</span></button>`).join('');box.scrollTop=y;
  thObs=new IntersectionObserver(es=>{for(const e of es){const b=e.target;if(e.isIntersecting){if(!b.done&&!thQ.includes(b))thQ.push(b)}else thQ=thQ.filter(x=>x!==b)}thWork()},{root:box,rootMargin:'150px'});box.querySelectorAll('button').forEach(b=>thObs.observe(b))}
 const showOn=box=>{const o=box.querySelector('.on');if(o)box.scrollTop=o.offsetTop-box.offsetTop-20};
-async function thWork(){if(thRun)return;thRun=true;try{while(thQ.length&&doc){const b=thQ.shift(),p=+b.dataset.p,d=doc;let h=thB.get(p);if(!h){const g=await d.getPage(p),l=layOf(p),v=turned(g,l),k=230/((l.f[2]-l.f[0])*v.width),c=await drawPage(g,l,k);if(doc!==d)return;h={c,w:v.width*k,x:l.f[0]*v.width*k,y:l.f[1]*v.height*k};thB.set(p,h)}
+async function thWork(){if(thRun)return;thRun=true;try{while(thQ.length&&doc){const b=thQ.shift(),p=+b.dataset.p,d=doc;let h=thB.get(p);if(!h){const g=await d.getPage(p),l=layOf(p),v=turned(g,l),k=230/((l.f[2]-l.f[0])*v.width),c=tint(await drawPage(g,l,k));if(doc!==d)return;h={c,w:v.width*k,x:l.f[0]*v.width*k,y:l.f[1]*v.height*k};thB.set(p,h)}
   const t=b.querySelector('canvas'),x=t.getContext('2d'),c=h.c;t.width=c.width;t.height=c.height;x.drawImage(c,0,0);const keep=[pageW,pageD,OX,OY,GW,GH];try{pageW=h.w;pageD=1;OX=h.x;OY=h.y;GW=c.width;GH=c.height;x.setTransform(1,0,0,1,-OX,-OY);for(const L of LAYERS)if(L==='nav'||T.vis[L])for(const it of ann[L][p]||[])drawItem(x,it)}finally{[pageW,pageD,OX,OY,GW,GH]=keep}b.done=1}}catch(e){console.warn('preview',e)}finally{thRun=false}}
 
 /* pages panel: bookmarks and every page */
@@ -771,7 +801,7 @@ function ptrEnd(e){const had=tp.delete(e.pointerId);
  if(pinch&&had){const on=pinch.on;pinch=null;sw=null;if(on){let z=shown*K;if(z<1.04)z=1;zm=Math.min(5,z);const [lx,ly]=lim();P.x=cl(P.x,lx);P.y=cl(P.y,ly);render().then(saveZoom)}return}
  if(!sw||sw.id!==e.pointerId)return;const s=sw;sw=null;if(e.type==='pointercancel')return;const dx=e.clientX-s.x,dy=e.clientY-s.y,dt=Date.now()-s.t;
  if(Math.abs(dx)>50&&Math.abs(dy)<Math.abs(dx)*.7&&dt<700&&(dx<0?s.r:s.l)){go(dx<0?1:-1);return}
- if(Math.hypot(dx,dy)<10){if(dt<900&&!drawing()){const j=jumpAt(s.x,s.y);if(j){jump(j.to);return}}if(dt<500&&!drawing()&&e.pointerType!=='pen'){const r=stage.getBoundingClientRect(),z=zoneAt((s.x-r.left)/r.width,(s.y-r.top)/r.height);if(z)go(z);else if(!isAnn())chrome(!B.classList.contains('chrome'))}return}
+ if(Math.hypot(dx,dy)<10){if(dt<900&&!drawing()){const j=jumpAt(s.x,s.y);if(j){jump(j.to);return}}if(dt<500&&!drawing()&&e.pointerType!=='pen'){const r=$('view').getBoundingClientRect(),z=zoneAt((s.x-r.left)/r.width,(s.y-r.top)/r.height);if(z)go(z);else if(!isAnn())chrome(!B.classList.contains('chrome'))}return}
  if(s.pan){let [vx,vy]=performance.now()-s.lt<60?s.v:[0,0],t0=performance.now();const f=t=>{const d=Math.min(40,t-t0);t0=t;P.x+=vx*d;P.y+=vy*d;const k=.996**d;vx*=k;vy*=k;place();if(Math.hypot(vx,vy)>.03)coast=requestAnimationFrame(f);else saveZoom()};coast=requestAnimationFrame(f)}}
 stage.addEventListener('pointerup',ptrEnd);stage.addEventListener('pointercancel',ptrEnd);
 stage.addEventListener('wheel',e=>{if(!doc)return;e.preventDefault();if(e.ctrlKey){const r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,z=Math.max(1,Math.min(5,shown*K*Math.exp(-e.deltaY*.008))),k=z/shown;P.x=x-(x-P.x)*k/K;P.y=y-(y-P.y)*k/K;K=k;place();flashZoom();clearTimeout(whT);whT=setTimeout(()=>{zm=z<1.04?1:z;render().then(saveZoom)},180)}else{P.x-=e.deltaX;P.y-=e.deltaY;place()}},{passive:false});let whT=0;
@@ -808,7 +838,7 @@ $('bDone').onclick=()=>setAnn(false);
 $('bAnn').onclick=()=>setAnn(!isAnn());
 function applyMode(){}
 
-const topGap=()=>parseFloat(getComputedStyle($('bar')).paddingTop)||0;
+var topGap=()=>parseFloat(getComputedStyle($('bar')).paddingTop)||0;
 /* floating toolbar: drag the grip, or fold it away */
 function placeTb(){if(!isAnn()||jm)return;tb.classList.toggle('mini',T.mini);tb.style.maxHeight='none';const w=tb.offsetWidth,h=tb.offsetHeight,p=T.tb||{x:8,y:8};
  const x=Math.max(4,Math.min(innerWidth-w-4,p.x)),y=Math.max(8+topGap(),Math.min(innerHeight-h-8,p.y));
@@ -948,7 +978,7 @@ function mkShape(k,u0,v0,u,v,st){if(k==='box'||k==='oval')return{t:'l',k,x1:Math
  const L=Math.hypot(u-u0,v-v0),it={t:'l',k,x1:u0,y1:v0,x2:u,y2:v,w:st.w,c:st.c,...setA(st)};if(k.startsWith('slur'))it.h=(k==='slurU'?-1:1)*Math.max(.008,Math.min(.045,L*.16));else if(HD[k])it.h=HD[k];return it}
 function shapeIcon(k){const it=mkShape(k,.12,k==='box'||k==='oval'?.28:.5,.88,k==='box'||k==='oval'?.72:.5,{w:.05,c:''});if(it.h)it.h=k==='brk'?.2:k.startsWith('slur')?Math.sign(it.h)*.22:.36;const g=geo(it);
  return'<svg viewBox="0 0 1 1" aria-hidden="true">'+g.l.map(l=>`<path d="M${l.map(p=>p[0].toFixed(3)+' '+p[1].toFixed(3)).join('L')}" fill="${g.fill?'currentColor':'none'}" stroke="currentColor" stroke-width="${g.fill?.02:.05}" stroke-linecap="round" stroke-linejoin="round"${k==='dash'?' stroke-dasharray=".12 .12"':''}/>`).join('')+'</svg>'}
-function raw(x,it){const W=pageW;x.fillStyle=x.strokeStyle=it.c;
+function raw(x,it){const W=pageW;x.fillStyle=x.strokeStyle=it.c==='#ffffff'?S.paper:it.c;
  if(it.t==='s'){const c=sm(it);ink(x,c.v,it.w,W,c.k)}
  else if(it.t==='x'){needFont(it.f,it.s);x.font=fontOf(it,W);x.textAlign='left';x.textBaseline='top';it.s.split('\n').forEach((l,i)=>x.fillText(l,it.x*W,it.y*W+i*it.z*W*1.25))}
  else if(it.t==='m'){x.font=`${it.z*W}px "Noto Music","Noto Sans TC",serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(it.g,it.x*W,it.y*W)}

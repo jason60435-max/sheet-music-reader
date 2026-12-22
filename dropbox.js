@@ -60,6 +60,8 @@ const read = async path => { const r = await call('files/download', { path }); l
 
 /* ---- what is in the folder: kept on the device, brought up to date with a cursor ---- */
 let saveT = 0; const keep = () => { clearTimeout(saveT); saveT = setTimeout(() => H.set('dbx', C), 400) };
+/* the folder a PDF is in, below 樂譜 */
+const dirOf = e => (e.path_display || '').normalize('NFC').split('/').slice(1, -1).filter((x, i) => !(i === 0 && '/' + x === PDFS)).join('/');
 const docId = p => { const m = p.match(/^\/同步資料\/([^/]+)\.json$/); return m && m[1] };
 async function refresh() {
   let changed = false, full = !C.cursor, r;
@@ -72,12 +74,12 @@ async function refresh() {
     const p = (e.path_lower || '').normalize('NFC'), id = docId(p);
     if (e['.tag'] === 'deleted') {
       if (id && C.docs[id]) { delete C.docs[id]; changed = true } need.delete(id);
-      for (const k in C.pdfs) if (C.pdfs[k].path === p || C.pdfs[k].path.startsWith(p + '/')) delete C.pdfs[k];
+      for (const k in C.pdfs) if (C.pdfs[k].path === p || C.pdfs[k].path.startsWith(p + '/')) { delete C.pdfs[k]; changed = true }
       if (p === DATA) { C.docs = {}; changed = true } continue }
     if (e['.tag'] !== 'file') continue;
     seenAll.add(id ? 'd' + id : 'f' + e.id);
     if (id) { if (!C.docs[id] || C.docs[id].rev !== e.rev) need.set(id, e); else need.delete(id) }
-    else if (/\.pdf$/.test(p) && !p.startsWith(DATA + '/')) { if (!C.pdfs[e.id]) changed = true; C.pdfs[e.id] = { path: p, name: e.name.replace(/\.pdf$/i, ''), size: e.size, at: Date.parse(e.server_modified) } }
+    else if (/\.pdf$/.test(p) && !p.startsWith(DATA + '/')) { const f = { path: p, name: e.name.replace(/\.pdf$/i, '').normalize('NFC'), dir: dirOf(e), size: e.size, at: Date.parse(e.server_modified), hash: e.content_hash || '' }; if (JSON.stringify(C.pdfs[e.id]) !== JSON.stringify(f)) changed = true; C.pdfs[e.id] = f }
   }
   if (full) { for (const id in C.docs) if (!seenAll.has('d' + id)) { delete C.docs[id]; changed = true } for (const id in C.pdfs) if (!seenAll.has('f' + id)) delete C.pdfs[id] }
   const q = [...need]; await Promise.all([0, 1, 2, 3].map(async () => { while (q.length) { const [id] = q.shift(); try { C.docs[id] = await read(DATA + '/' + id + '.json'); changed = true } catch (e) { if (e.code !== 'not_found') throw e } } }));
@@ -128,7 +130,7 @@ const X = window.SCORE_CLOUD = {
   db: { collection: () => ({ doc, onSnapshot(cb, err) { onSnap = cb; onErr = err; watch(++loop) } }) },
   as: {
     async upload(blob, title) { if (!title) throw fail('dropbox', '沒有檔名'); const n = title.replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_').replace(/[. ]+$/, '').slice(0, 120) || '樂譜';
-      const r = await call('files/upload', { path: `${PDFS}/${n}.pdf`, mode: 'add', autorename: true, mute: true, strict_conflict: true }, blob); C.pdfs[r.id] = { path: r.path_lower.normalize('NFC'), name: n, size: r.size, at: Date.now() }; keep(); return { id: r.id } },
+      const r = await call('files/upload', { path: `${PDFS}/${n}.pdf`, mode: 'add', autorename: true, mute: true, strict_conflict: true }, blob); C.pdfs[r.id] = { path: r.path_lower.normalize('NFC'), name: r.name.replace(/\.pdf$/i, '').normalize('NFC'), dir: '', size: r.size, at: Date.now(), hash: r.content_hash || '' }; keep(); return { id: r.id } },
     fetch: id => call('files/download', { path: id }),
     async delete(id) { await call('files/delete_v2', { path: id }).catch(e => { if (e.code !== 'not_found') throw e }); delete C.pdfs[id]; keep() },
     async list() { if (Date.now() - useAt > 60000) try { const u = await call('users/get_space_usage'); use = { bytes: u.used, maxBytes: (u.allocation || {}).allocated || 0 }; useAt = Date.now() } catch (e) {} return { assets: Object.entries(C.pdfs).map(([id, f]) => ({ id, sizeBytes: f.size })), usage: use } } },
@@ -139,7 +141,7 @@ const X = window.SCORE_CLOUD = {
       if (q.has('code')) { if (q.get('state') !== lsGet('dbx_s')) h.say('連接沒有完成，請再按一次「連接 Dropbox」'); else try { await finish(q.get('code'), true); h.say('已連接 Dropbox') } catch (e) { h.say('連接 Dropbox 沒有成功：' + e.message) } }
       else h.say('已取消連接 Dropbox') }
     draw(); if (!lsGet('dbx_r')) return false;
-    C = Object.assign({ cursor: '', docs: {}, pdfs: {}, seen: {} }, await h.get('dbx')); return true } };
+    C = Object.assign({ cursor: '', docs: {}, pdfs: {}, seen: {} }, await h.get('dbx')); if (C.ver !== 2) { C.ver = 2; C.cursor = '' } return true } };
 
 /* ---- the buttons in Settings and in the empty library ---- */
 function draw() {
@@ -159,7 +161,8 @@ if ('serviceWorker' in navigator && isSecureContext) {
   const had = !!navigator.serviceWorker.controller, show = t => { const f = () => { const e = $('offI'); if (e) e.textContent = t; return e }; if (!f()) addEventListener('DOMContentLoaded', f) };
   show('離線使用：準備中…');
   navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => show('離線使用：已準備好，沒有網路也能打開。')).catch(e => show('離線使用：還沒準備好（' + e.message + '）'));
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && H) H.say('已下載新版本，下次打開時生效') });
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || !H) return; if (document.body.classList.contains('viewing') || document.querySelector('.dlg:not(.hide)')) H.say('已下載新版本，下次打開時生效'); else location.reload() });
+  let looked = Date.now(); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - looked > 600000) { looked = Date.now(); navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}) } });
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 }
 })();
