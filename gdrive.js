@@ -46,6 +46,8 @@ const both = (old, neu) => ({ ...neu, s: uni(old.s, neu.s), p: uni(old.p, neu.p)
    own[page] = time of a page written here that has not been seen coming back yet */
 function merge(mine, got) {
   if (!mine) return { v: got, fix: false }; const v = { d: got.d, p: { ...got.p } }, own = mine.own || {}, left = {}; let fix = false;
+  /* the tags of all scores: am[score] = "[time, …]", the newest of each wins */
+  if (got.d.k === 't' && mine.d.k === 't') { const am = { ...got.d.am }, at = x => { try { return JSON.parse(x)[0] || 0 } catch (e) { return 0 } }; for (const k in mine.d.am) if (at(mine.d.am[k]) > at(am[k])) { am[k] = mine.d.am[k]; fix = true } return { v: { d: { ...got.d, am }, p: {} }, fix } }
   if (mine.d.del && !got.d.del) return { v: mine, fix: true }; if (got.d.del) return { v: { d: got.d, p: {} }, fix: false };
   if (mine.ownD && (mine.d.mt || 0) > (got.d.mt || 0)) { v.d = { ...mine.d }; fix = true }
   for (const p in mine.p) { const m = mine.p[p], g = got.p[p]; if (g && g.mt === m.mt) continue; if (!own[p]) { if (!g || m.mt > g.mt) { v.p[p] = m; fix = true } continue }
@@ -98,7 +100,7 @@ const page = (id, p) => ({
   async delete() { if (C.docs[id]) delete C.docs[id].p[p] } });
 const doc = id => ({
   async set(d) { const was = C.docs[id]; C.docs[id] = { d: copy(d), p: d.del || !was ? {} : was.p, ownD: 1, own: {} }; await write(id, true) },
-  async update(d) { const v = C.docs[id]; if (!v) throw fail('not_found', id); if (!d.am) await latest(id); const c = C.docs[id]; c.d = { ...c.d, ...copy(d), am: { ...c.d.am, ...d.am } }; if (!d.am) c.ownD = 1; await write(id, true) },
+  async update(d) { const v = C.docs[id]; if (!v) throw fail('not_found', id); if (!d.am || v.d.k === 't') await latest(id); const c = C.docs[id]; c.d = { ...c.d, ...copy(d), am: { ...c.d.am, ...d.am } }; if (!d.am) c.ownD = 1; await write(id, true) },
   collection: () => ({ doc: p => page(id, p) }) });
 let use = null, useAt = 0;
 (window.SCORE_PROVIDERS = window.SCORE_PROVIDERS || {}).gdrive = {

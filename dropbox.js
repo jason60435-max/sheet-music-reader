@@ -118,7 +118,8 @@ const page = (id, p) => { const path = `${DATA}/${id}/${p}.json`; return {
         if (!o) { delete C.seen[path]; continue } C.seen[path] = o.rev; const u = { ...b, s: uni(o.data.s, b.s), p: uni(o.data.p, b.p), n: uni(o.data.n, b.n) }; if (u.s !== b.s || u.p !== b.p || u.n !== b.n) merged = true; b = u } },
   async delete() { delete C.seen[path]; await call('files/delete_v2', { path }).catch(e => { if (e.code !== 'not_found') throw e }) } } };
 const doc = id => { const path = DATA + '/' + id + '.json'; return {
-  async set(d) { d = JSON.parse(JSON.stringify(d)); const r = await put(path, d, 'overwrite'); C.docs[id] = { rev: r.rev, data: d }; keep() },
+  async set(d) { d = JSON.parse(JSON.stringify(d)); let r;
+    try { r = await put(path, d, d.k === 't' ? 'add' : 'overwrite') } catch (e) { if (d.k !== 't' || e.code !== 'conflict') throw e; C.docs[id] = await read(path); return this.update(d) } C.docs[id] = { rev: r.rev, data: d }; keep() },
   async update(d) { let again = false;
     for (let n = 0; ; n++) { const c = C.docs[id]; if (!c) throw fail('not_found', id); const m = JSON.parse(JSON.stringify({ ...c.data, ...d, am: { ...c.data.am, ...d.am } }));
       try { const r = await put(path, m, { '.tag': 'update', update: c.rev }); C.docs[id] = { rev: r.rev, data: m }; keep(); if (again) setTimeout(emit, 50); return }

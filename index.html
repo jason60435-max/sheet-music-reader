@@ -59,6 +59,7 @@ svg.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-wid
  <symbol id="i-rr" viewBox="0 0 24 24"><path d="M20 4v6h-6M19.4 10A8 8 0 1 0 20 14"/></symbol>
  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></symbol>
+ <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.7 6.7a1.4 1.4 0 0 1-2 0z"/><circle cx="8" cy="8" r="1.3"/></symbol>
  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></symbol>
  <symbol id="i-shape" viewBox="0 0 24 24"><path d="M21 4L4 8.5 21 13M3 17c5 5 13 5 18 0"/></symbol>
  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></symbol>
@@ -104,11 +105,21 @@ body.viewing #bar{transform:translateY(-110%);transition:transform .2s}body.view
 #lib h2{font-size:40px;line-height:1.05;margin:0;flex:1 1 260px}
 #q{flex:1 1 180px;max-width:360px}#dirS{max-width:220px}.card.away .th{background:var(--panel);box-shadow:none;border-style:dashed}.card.away .th svg{opacity:.7}
 #grid{max-width:1240px;margin:20px auto 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
-.card{content-visibility:auto;contain-intrinsic-size:auto 160px auto 260px;background:none;border:0;padding:0;text-align:start;display:flex;flex-direction:column;align-items:stretch;gap:6px;border-radius:12px}
+.card{content-visibility:auto;contain-intrinsic-size:auto 160px auto 260px;background:none;border:0;padding:0;text-align:start;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;border-radius:12px}
 .card .th{aspect-ratio:1/1.3;width:100%;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:grid;place-items:center;box-shadow:0 1px 3px #0002}
 .card .th img{width:100%;height:100%;object-fit:cover;object-position:top}
 .card b{font-weight:500;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
 .card small{color:var(--mut);font-size:13px}
+.tgs{display:flex;flex-wrap:wrap;gap:4px}.tgs i{font-style:normal;font-size:12px;line-height:1.5;padding:0 7px;border-radius:9px;background:var(--panel);border:1px solid var(--line);color:var(--ink);overflow-wrap:anywhere}
+#tagB{max-width:1240px;margin:12px auto 0;display:flex;flex-direction:column;gap:8px}
+#tagB .tr{display:flex;align-items:center;gap:10px}#tagB .tr>span{flex:none;font-size:14px;color:var(--mut)}
+.chs{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:3px}.chs::-webkit-scrollbar{display:none}
+.ch{flex:none;min-height:38px;padding:0 13px;border-radius:19px;font-size:15px;white-space:nowrap}.ch small{opacity:.6;font-size:13px;font-variant-numeric:tabular-nums}.ch.no{opacity:.45}.ch.new{border-style:dashed;background:none}.ch.part{border-color:var(--ink);border-style:dashed}
+#libNote button{min-height:32px;padding:0 10px;font-size:13px;margin-inline-start:8px}
+body.picking:not(.viewing) #banner{bottom:calc(150px + var(--fl,0px))}#selB{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + var(--fl,0px) + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:10px 14px;box-shadow:0 6px 24px #0004;width:max-content;max-width:calc(100% - 16px)}#selB b{font-weight:500;font-variant-numeric:tabular-nums;margin-inline-end:4px}
+#grid.pick .card .th{position:relative}#grid.pick .card .th::after{content:"";position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:#fffd;border:2px solid #777;box-sizing:border-box}
+#grid.pick .card.sel .th{outline:4px solid var(--acc);outline-offset:-4px}#grid.pick .card.sel .th::after{background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/18px no-repeat;border-color:#fff}
+.wrapc{display:flex;flex-wrap:wrap;gap:8px;max-height:44vh;overflow-y:auto;padding:3px}
 #syB{font-size:14px;color:var(--mut)}#syB i{width:9px;height:9px;border-radius:50%;background:#2e9e5b}#syB.bad i{background:var(--acc)}
 #sets{max-width:1240px;margin:20px auto 0;display:grid;gap:12px}
 .setc{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
@@ -125,12 +136,18 @@ body.viewing #bar{transform:translateY(-110%);transition:transform .2s}body.view
     <select id="dirS" class="hide" aria-label="資料夾"></select>
     <select id="sortS" aria-label="排列順序"></select>
     <input id="q" type="search" placeholder="搜尋曲名" aria-label="搜尋曲名">
+    <button id="bPick"><svg class="ic"><use href="#i-check"/></svg>選取</button>
     <button class="btn" id="bImp"><svg class="ic"><use href="#i-import"/></svg>匯入 PDF</button>
     <button class="btn hide" id="bNewSet">＋ 新的曲目單</button>
     <input id="fImp" type="file" accept="application/pdf,.pdf" multiple class="hide">
   </div>
-  <p class="note" id="libNote" style="max-width:1240px;margin:8px auto 0">長按樂譜可以重新命名、加入曲目單或刪除。</p>
+  <div id="tagB" class="hide">
+    <div class="tr"><span>標籤</span><div class="chs" id="tgT"></div></div>
+    <div class="tr" id="tgVr"><span>編制</span><div class="chs" id="tgV"></div></div>
+  </div>
+  <p class="note" id="libNote" style="max-width:1240px;margin:8px auto 0"></p>
   <div id="grid"></div>
+  <div id="selB" class="hide"><b id="slN"></b><button id="slAll"></button><button id="slTag"><svg class="ic"><use href="#i-tag"/></svg>標籤</button><button id="slSet"><svg class="ic"><use href="#i-list"/></svg>加入曲目單</button><button class="btn" id="slX">完成</button></div>
   <div id="sets" class="hide"></div>
   <div id="empty" class="hide">
     <svg viewBox="0 0 520 220" aria-hidden="true">
@@ -368,7 +385,7 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
 </style>
 <div id="dSet" class="dlg hide"><div>
   <h3>設定</h3>
-  <div id="verB" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="note">版本 1.3.3（2026-12-22）</span><button id="upB" class="hide" style="min-height:36px;font-size:14px">檢查更新</button><a id="pvA" class="hide" href="privacy.html" target="_blank" rel="noopener" style="color:var(--mut);font-size:14px">隱私權說明</a></div>
+  <div id="verB" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="note">版本 1.4（2026-12-23）</span><button id="upB" class="hide" style="min-height:36px;font-size:14px">檢查更新</button><a id="pvA" class="hide" href="privacy.html" target="_blank" rel="noopener" style="color:var(--mut);font-size:14px">隱私權說明</a></div>
   <div class="opt"><span>Apple Pencil 碰到樂譜就直接開始寫（不用先按「標註」）</span><div class="seg" id="sAuto"><button data-v="1">開啟</button><button data-v="0">關閉</button></div></div>
   <div class="opt"><span>每次進入標註時的工具</span><div class="seg" id="sStart"><button data-v="pen">一律從筆開始</button><button data-v="last">沿用上次的工具</button></div></div>
   <div class="opt"><span>標註時，手指的動作</span><div class="seg" id="sFinger"><button data-v="erase">擦除</button><button data-v="scroll">移動頁面</button><button data-v="none">不作用</button></div></div>
@@ -402,7 +419,7 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
   <h3 id="seT">曲目單</h3>
   <input id="seN" placeholder="名稱，例如：聖誕音樂會" aria-label="曲目單名稱" style="width:100%">
   <div id="seL" class="lst"></div>
-  <input id="seQ" type="search" placeholder="搜尋要加入的曲子" aria-label="搜尋要加入的曲子" style="width:100%">
+  <input id="seQ" type="search" placeholder="搜尋曲名或標籤" aria-label="搜尋要加入的曲子" style="width:100%">
   <div id="seA" class="lst"></div>
   <div class="row"><button id="seDel" style="color:var(--acc);margin-inline-end:auto">刪除</button><button data-x>取消</button><button class="btn" id="seOk">儲存</button></div>
 </div></div>
@@ -452,6 +469,18 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
   <div class="row"><button data-x>取消</button><button class="btn" id="exOk">匯出</button></div>
 </div></div>
 <div id="dPick" class="dlg hide"><div><h3>加入曲目單</h3><div id="pkL" class="lst"></div><div class="row"><button data-x>取消</button></div></div></div>
+<div id="dTag" class="dlg hide"><div>
+  <h3>標籤</h3><p class="note" id="tgWho" style="font-size:15px;margin:0 0 12px;overflow-wrap:anywhere"></p>
+  <div id="tgL" class="wrapc"></div>
+  <div style="display:flex;gap:8px;margin-top:12px"><input id="tgN" maxlength="60" placeholder="新的標籤，例如：聖誕" aria-label="新的標籤" style="flex:1;min-width:0"><button id="tgAdd">加入</button></div>
+  <div id="tgSw" class="opt"><span>常用標籤</span><div id="tgS" class="wrapc"></div></div>
+  <div class="row"><button data-x>取消</button><button class="btn" id="tgOk">儲存</button></div>
+</div></div>
+<div id="dTagM" class="dlg hide"><div>
+  <h3>管理標籤</h3><p class="note" style="font-size:15px;margin:0 0 12px">改名和刪除會套用到所有樂譜，樂譜本身不受影響。</p>
+  <div id="tmL" class="lst"></div>
+  <div class="row"><button class="btn" data-x>完成</button></div>
+</div></div>
 <div id="dJump" class="dlg hide"><div><h3 id="juT"></h3><div id="juL" class="lst"></div><div class="row"><button data-x>關閉</button></div></div></div>
 <div id="dTxt" class="dlg hide"><div>
   <h3>文字標註</h3>
@@ -473,6 +502,7 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
     <button id="mOpen">開啟</button>
     <button id="mDl"></button>
     <button id="mAdd">加入曲目單</button>
+    <button id="mTag">標籤</button>
     <button id="mLay">調整頁面（裁邊、旋轉）</button>
     <button id="mEx">匯出含標註的 PDF</button>
     <button id="mRen">重新命名</button>
@@ -542,12 +572,69 @@ const dirMatch=(s,d)=>!d||(s.dir||'')===d||(s.dir||'').startsWith(d+'/');
 function drawDirs(){const n=new Map();for(const s of scores){const p=(s.dir||'').split('/').filter(Boolean);for(let i=1;i<=p.length;i++){const d=p.slice(0,i).join('/');n.set(d,(n.get(d)||0)+1)}}const el=$('dirS'),v=ls.get('dir','');el.classList.toggle('hide',libTab!=='s'||!n.size);el.innerHTML=`<option value="">所有資料夾（${scores.length}）</option>`+[...n.keys()].sort((a,b)=>a.localeCompare(b,'zh-Hant',{numeric:true})).map(d=>`<option value="${esc(d)}">${'　'.repeat(d.split('/').length-1)}${esc(d.split('/').pop())}（${n.get(d)}）</option>`).join('');el.value=n.has(v)?v:'';return n.has(v)?v:''}
 const byTitle=(a,b)=>a.title.localeCompare(b.title,'zh-Hant',{numeric:true}),scoreOf=id=>scores.find(s=>s.id===id);
 function thumbOf(s){return typeof s.thumb==='string'&&s.thumb.startsWith('data:image/')?`<img src="${esc(s.thumb)}" alt="">`:'<svg class="ic" style="width:40px;height:40px;color:#999"><use href="#i-music"/></svg>'}
+/* ---------- tags ----------
+   s.tg = the tags of a score, s.tt = when they were last changed. The voicing is read from the file name (title_composer_voicing), so it needs no work. */
+const TF=Object.assign({t:[],v:[],x:[],none:0},ls.get('tagF',{}));let libIds=[],pick=null;
+const VO=['混聲','女聲','男聲','齊唱・同聲','獨唱','總譜・聲樂譜'],XO=['無伴奏','含筆記'],voC=new Map();
+function voice(s){const n=s.fn||s.title||'';let r=voC.get(n);if(r)return r;r={v:'',x:[]};const kind=c=>/[SMA]/.test(c)?/[TB]/.test(c)?'混聲':'女聲':'男聲',parts=/^S*M*A*T*B*(-S*M*A*T*B*)*$/;
+ for(const t of n.split('_').slice(1).reverse()){const c=t.split('+')[0].trim();if(!c)continue;
+  if(c.length>1&&parts.test(c)&&/[SMATB]{2}/.test(c)){r.v=kind(c);if(!t.includes('+'))r.x.push('無伴奏')}
+  else if(/mixed/i.test(c))r.v='混聲';else if(/^(unison|\d-part|\d? ?voices|齊唱|同聲)/i.test(c))r.v='齊唱・同聲';else if(/獨唱$|^(solo|voice|high|medium|low|soprano|mezzo|alto|tenor|baritone|bass)$/i.test(c))r.v='獨唱';else if(/^(vocal|full|chorus|study) score$|^總譜$/i.test(c))r.v='總譜・聲樂譜';if(r.v)break}
+ if(!r.v){const m=n.match(/(?:^|[^A-Za-z])([SMATB]{3,8})(?![A-Za-z])/);if(m&&parts.test(m[1]))r.v=kind(m[1]);else if(/混聲/.test(n))r.v='混聲';else if(/女聲(?!獨)/.test(n))r.v='女聲';else if(/男聲(?!獨)/.test(n))r.v='男聲';else if(/獨唱/.test(n))r.v='獨唱'}
+ if(!r.x.length&&/無伴奏|a cappella/i.test(n))r.x.push('無伴奏');if(/筆記|with notes/i.test(n))r.x.push('含筆記');voC.set(n,r);return r}
+/* accents do not matter when searching: faure finds Fauré */
+const fold=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const tagsOf=s=>s.tg||[],hits=(s,q)=>!q||fold(s.title).includes(fold(q))||tagsOf(s).some(t=>fold(t).includes(fold(q)));
+const cleanTag=t=>String(t).normalize('NFC').replace(/[\s\u0000-\u001f]+/g,' ').trim().slice(0,20);
+function allTags(){const n=new Map();for(const s of scores)for(const t of tagsOf(s))n.set(t,(n.get(t)||0)+1);return[...n].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'zh-Hant',{numeric:true}))}
+const pass=(s,no)=>{const v=voice(s);return(no==='t'||(TF.none?!tagsOf(s).length:TF.t.every(t=>tagsOf(s).includes(t))))&&(no==='v'||!TF.v.length||TF.v.includes(v.v))&&(no==='x'||TF.x.every(x=>v.x.includes(x)))};
+const tagOn=()=>TF.none||TF.t.length||TF.v.length||TF.x.length,saveTF=()=>ls.set('tagF',TF);
+/* the numbers say how many scores would be left */
+function drawTags(base){const A=allTags(),names=A.map(a=>a[0]);if(TF.t.some(t=>!names.includes(t))){TF.t=TF.t.filter(t=>names.includes(t));saveTF()}if(TF.none&&!A.length)TF.none=0;
+ const chip=(k,t,n,on)=>`<button class="ch${on?' on':n?'':' no'}" data-k="${k}" data-t="${esc(t)}" aria-pressed="${!!on}">${esc(t)}<small>${n}</small></button>`,now=base.filter(s=>pass(s)),noT=base.filter(s=>pass(s,'t')),noV=base.filter(s=>pass(s,'v')),nT=t=>(TF.none?noT:now).filter(s=>tagsOf(s).includes(t)).length;
+ const keep=['tgT','tgV'].map(i=>$(i).scrollLeft);
+ $('tgT').innerHTML=A.map(([t])=>chip('t',t,nT(t),TF.t.includes(t))).join('')+(A.length?chip('none','未貼標籤',noT.filter(s=>!tagsOf(s).length).length,TF.none)+'<button class="ch new" data-k="man">管理標籤</button>':'')+(A.length?'':'<button class="ch new" data-k="first">＋ 幫樂譜貼標籤</button>');
+ const vs=VO.map(v=>[v,scores.some(s=>voice(s).v===v)]).filter(v=>v[1]).map(v=>v[0]),xs=XO.filter(x=>scores.some(s=>voice(s).x.includes(x)));
+ $('tgV').innerHTML=vs.map(v=>chip('v',v,noV.filter(s=>voice(s).v===v).length,TF.v.includes(v))).join('')+xs.map(x=>chip('x',x,now.filter(s=>voice(s).x.includes(x)).length,TF.x.includes(x))).join('');
+ const showV=vs.length+xs.length>1;$('tgVr').classList.toggle('hide',!showV);if(!showV&&(TF.v.length||TF.x.length)){TF.v=[];TF.x=[];saveTF()}
+ ['tgT','tgV'].forEach((i,k)=>$(i).scrollLeft=keep[k])}
+$('tagB').onclick=e=>{const b=e.target.closest('.ch');if(!b)return;const{k,t}=b.dataset,flip=a=>a.includes(t)?a.filter(x=>x!==t):[...a,t];
+ if(k==='man'){openTagM();return}if(k==='first'){setPick(true);banner('點選樂譜，再按下面的「標籤」',5000);return}
+ if(k==='none'){TF.none=TF.none?0:1;TF.t=[]}else{TF[k]=flip(TF[k]);if(k==='t')TF.none=0}saveTF();drawLib();$('lib').scrollTop=0};
+$('libNote').onclick=e=>{if(!e.target.closest('button'))return;Object.assign(TF,{t:[],v:[],x:[],none:0});saveTF();$('q').value='';drawLib()};
+async function putTags(m){const at=Date.now();let n=0;for(const[id,t]of m){const s=await get('scores',id);if(!s||JSON.stringify(tagsOf(s))===JSON.stringify(t))continue;s.tg=t;s.tt=Math.max(at,(s.tt||0)+1);await put('scores',s);n++}await loadLib();syncSoon();return n}
+/* choosing the tags of one score or of many: on, off, or (dashed) on some of them and left as it is */
+let te=null;const TS=['練習中','演出過','聖誕','聖樂','中文','台語','客語','原住民語','日文','英文','拉丁文','德文'];
+function openTag(ids){const L=ids.map(scoreOf).filter(Boolean);if(!L.length)return;te={ids:L.map(s=>s.id),m:new Map(),was:new Map()};for(const[t]of allTags()){const n=L.filter(s=>tagsOf(s).includes(t)).length;te.m.set(t,n===L.length?'on':n?'part':'off')}te.was=new Map(te.m);$('tgWho').textContent=L.length===1?L[0].title:`已選 ${L.length} 份樂譜`;$('tgN').value='';drawTe();$('dTag').classList.remove('hide')}
+function drawTe(){$('tgL').innerHTML=[...te.m].map(([t,v])=>`<button class="ch${v==='off'?'':' '+v}" data-t="${esc(t)}" aria-pressed="${v==='on'?'true':v==='part'?'mixed':'false'}">${v==='on'?'<svg class="ic" style="width:16px;height:16px"><use href="#i-check"/></svg>':''}${esc(t)}${v==='part'?'<small>部分有</small>':''}</button>`).join('')||'<p class="note" style="font-size:15px;margin:4px 0">還沒有標籤。輸入一個，或從下面挑。</p>';
+ const more=TS.filter(t=>!te.m.has(t));$('tgSw').classList.toggle('hide',!more.length);$('tgS').innerHTML=more.map(t=>`<button class="ch new" data-t="${esc(t)}">＋ ${esc(t)}</button>`).join('')}
+const addTag=raw=>{for(const x of String(raw).split(/[,，、;；]/)){const t=cleanTag(x);if(!t)continue;const same=[...te.m.keys()].find(k=>k.toLowerCase()===t.toLowerCase());te.m.set(same||t,'on')}};
+$('tgL').onclick=e=>{const b=e.target.closest('[data-t]');if(b){const t=b.dataset.t;te.m.set(t,te.m.get(t)==='on'?'off':'on');drawTe()}};
+$('tgS').onclick=e=>{const b=e.target.closest('[data-t]');if(b){addTag(b.dataset.t);drawTe()}};
+$('tgAdd').onclick=()=>{addTag($('tgN').value);$('tgN').value='';drawTe()};$('tgN').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('tgAdd').click()}};
+$('tgOk').onclick=async()=>{addTag($('tgN').value);$('dTag').classList.add('hide');const add=[],del=[];for(const[t,v]of te.m)if(v!==te.was.get(t))(v==='on'?add:v==='off'?del:[]).push(t);
+ const n=await putTags(te.ids.map(id=>[id,[...tagsOf(scoreOf(id)||{}).filter(t=>!del.includes(t)&&!add.includes(t)),...add]]));if(n)banner(n>1?`已更新 ${n} 份樂譜的標籤`:'標籤已更新')};
+function openTagM(){const A=allTags();$('tmL').innerHTML=A.map(([t,n])=>`<div style="display:flex;gap:8px;align-items:center" data-t="${esc(t)}"><b style="flex:1;font-weight:500;overflow-wrap:anywhere">${esc(t)} <small class="note">${n} 份</small></b><button data-a="ren">改名</button><button data-a="del" style="color:var(--acc)">刪除</button></div>`).join('')||'<p class="note" style="font-size:15px">還沒有標籤。</p>';$('dTagM').classList.remove('hide')}
+$('tmL').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const t=b.closest('[data-t]').dataset.t,L=scores.filter(s=>tagsOf(s).includes(t));$('dTagM').classList.add('hide');let to='';
+ if(b.dataset.a==='ren'){to=cleanTag(await confirmBox('標籤改名','',true,t)||'');if(!to||to===t){openTagM();return}const same=allTags().find(a=>a[0]!==t&&a[0].toLowerCase()===to.toLowerCase());if(same){to=same[0];if(!await confirmBox('合併標籤？',`已經有「${to}」這個標籤，兩個會合併成一個。`)){openTagM();return}}}
+ else if(!await confirmBox('刪除標籤？',`會從 ${L.length} 份樂譜拿掉「${t}」，樂譜都會保留。`)){openTagM();return}
+ if(TF.t.includes(t)){TF.t=[...new Set(TF.t.map(x=>x===t?to:x).filter(Boolean))];saveTF()}
+ await putTags(L.map(s=>[s.id,[...new Set(tagsOf(s).map(x=>x===t?to:x).filter(Boolean))]]));openTagM()};
+/* choosing several scores at once */
+function setPick(on){pick=on?new Set():null;drawLib()}
+function drawPick(){const bar=!!pick&&libTab==='s';$('selB').classList.toggle('hide',!bar);document.body.classList.toggle('picking',bar&&!cur);$('grid').classList.toggle('pick',!!pick);$('bPick').classList.toggle('on',!!pick);if(!pick)return;for(const id of pick)if(!scoreOf(id))pick.delete(id);document.querySelectorAll('#grid .card').forEach(c=>{const v=pick.has(c.dataset.id);c.classList.toggle('sel',v);c.setAttribute('aria-pressed',v)});
+ $('slN').textContent=`已選 ${pick.size} 份`;const every=libIds.length>0&&libIds.every(id=>pick.has(id));$('slAll').textContent=every?'取消全選':`全選這 ${libIds.length} 份`;$('slAll').disabled=!libIds.length;$('slTag').disabled=$('slSet').disabled=!pick.size}
+$('bPick').onclick=()=>setPick(!pick);$('slX').onclick=()=>setPick(false);
+$('slAll').onclick=()=>{const every=libIds.every(id=>pick.has(id));for(const id of libIds)every?pick.delete(id):pick.add(id);drawPick()};
+$('slTag').onclick=()=>openTag([...pick]);$('slSet').onclick=()=>pickSet([...pick]);
 function drawLib(){const q=$('q').value.trim().toLowerCase(),isS=libTab==='s';document.querySelectorAll('#libT button').forEach(b=>b.classList.toggle('on',b.dataset.v===libTab));
- $('bImp').classList.toggle('hide',!isS);$('bNewSet').classList.toggle('hide',isS);$('grid').classList.toggle('hide',!isS);$('sets').classList.toggle('hide',isS);$('libNote').classList.toggle('hide',!isS||!scores.length);
+ $('bImp').classList.toggle('hide',!isS);$('bPick').classList.toggle('hide',!isS||!scores.length);$('bNewSet').classList.toggle('hide',isS);$('grid').classList.toggle('hide',!isS);$('sets').classList.toggle('hide',isS);$('libNote').classList.toggle('hide',!isS||!scores.length);$('tagB').classList.toggle('hide',!isS||!scores.length);
  $('sortS').innerHTML=SORT[libTab].map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');$('sortS').value=ls.get('sort_'+libTab,'used');
- const dir=drawDirs();$('empty').classList.toggle('hide',!isS||scores.length>0);$('q').placeholder=isS?'搜尋曲名':'搜尋曲目單';
- if(isS)$('grid').innerHTML=sorted(scores.filter(s=>(q||dirMatch(s,dir))&&s.title.toLowerCase().includes(q)),'s').map(s=>`<button class="card${s.nd?' away':''}" data-id="${esc(s.id)}"><span class="th">${thumbOf(s)}</span><b>${esc(s.title)}</b><small>${s.nd?(window.SCORE_CLOUD?'在雲端':'等待下載'):(s.pages||'?')+' 頁'+(window.SCORE_CLOUD?'・可離線':'')}</small></button>`).join('')||(scores.length?'<p class="note" style="grid-column:1/-1;font-size:15px">找不到符合的樂譜。</p>':'');
- else $('sets').innerHTML=sorted(sets.filter(s=>s.name.toLowerCase().includes(q)),'l').map(s=>{const it=s.items.filter(scoreOf),l=lastIn(s);return`<div class="setc" data-id="${esc(s.id)}"><div class="ths">${it.slice(0,4).map(i=>`<span class="th">${thumbOf(scoreOf(i))}</span>`).join('')}</div><div class="tx"><b>${esc(s.name)}</b><small>${it.length} 首${it.length?'：'+esc(it.map(i=>scoreOf(i).title).join('、')):''}</small>${l?`<small class="lst1">上次停在：${esc(scoreOf(l.id).title)}，第 ${l.pg} 頁</small>`:''}</div><button class="btn" data-a="play" ${it.length?'':'disabled'}><svg class="ic"><use href="#i-play"/></svg>${l&&S.open==='last'?'繼續':'開始'}</button><button data-a="edit">編輯</button></div>`}).join('')||'<p class="note" style="font-size:15px">還沒有曲目單。把一場演出或一次排練的曲子排好順序，翻到最後一頁會直接接到下一首。</p>'}
+ const dir=drawDirs();$('empty').classList.toggle('hide',!isS||scores.length>0);$('q').placeholder=isS?'搜尋曲名或標籤':'搜尋曲目單';
+ if(isS){const base=scores.filter(s=>(q||dirMatch(s,dir))&&hits(s,q));if(scores.length)drawTags(base);const L=sorted(base.filter(s=>pass(s)),'s');libIds=L.map(s=>s.id);
+  $('libNote').innerHTML=q||tagOn()?`符合 ${L.length} 份<button>清除篩選</button>`:pick?'點選要一起處理的樂譜，選好後按下面的按鈕。':'長按樂譜可以重新命名、貼標籤、加入曲目單或刪除。';
+  $('grid').innerHTML=L.map(s=>`<button class="card${s.nd?' away':''}" data-id="${esc(s.id)}"><span class="th">${thumbOf(s)}</span><b>${esc(s.title)}</b>${tagsOf(s).length?`<span class="tgs">${tagsOf(s).map(t=>`<i>${esc(t)}</i>`).join('')}</span>`:''}<small>${s.nd?(window.SCORE_CLOUD?'在雲端':'等待下載'):(s.pages||'?')+' 頁'+(window.SCORE_CLOUD?'・可離線':'')}</small></button>`).join('')||(scores.length?'<p class="note" style="grid-column:1/-1;font-size:15px">找不到符合的樂譜。</p>':'');drawPick()}
+ else{drawPick();$('sets').innerHTML=sorted(sets.filter(s=>s.name.toLowerCase().includes(q)),'l').map(s=>{const it=s.items.filter(scoreOf),l=lastIn(s);return`<div class="setc" data-id="${esc(s.id)}"><div class="ths">${it.slice(0,4).map(i=>`<span class="th">${thumbOf(scoreOf(i))}</span>`).join('')}</div><div class="tx"><b>${esc(s.name)}</b><small>${it.length} 首${it.length?'：'+esc(it.map(i=>scoreOf(i).title).join('、')):''}</small>${l?`<small class="lst1">上次停在：${esc(scoreOf(l.id).title)}，第 ${l.pg} 頁</small>`:''}</div><button class="btn" data-a="play" ${it.length?'':'disabled'}><svg class="ic"><use href="#i-play"/></svg>${l&&S.open==='last'?'繼續':'開始'}</button><button data-a="edit">編輯</button></div>`}).join('')||'<p class="note" style="font-size:15px">還沒有曲目單。把一場演出或一次排練的曲子排好順序，翻到最後一頁會直接接到下一首。</p>'}}
 $('libT').onclick=e=>{const b=e.target.closest('button');if(b){libTab=b.dataset.v;ls.set('libTab',libTab);$('q').value='';drawLib()}};
 $('q').oninput=drawLib;
 $('dirS').onchange=e=>{ls.set('dir',e.target.value);drawLib()};
@@ -559,8 +646,8 @@ async function fixThumbs(){for(const s of scores)if(s.thumb&&typeof s.thumb!=='s
 async function readPdf(data){const d=await pdfjsLib.getDocument({data:data.slice(0)}).promise;let thumb=null;try{const p=await d.getPage(1);const vp=p.getViewport({scale:1});const v2=p.getViewport({scale:360/vp.width});const c=document.createElement('canvas');c.width=v2.width;c.height=v2.height;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await p.render({canvasContext:x,viewport:v2}).promise;thumb=c.toDataURL('image/jpeg',.75)}catch(e){}const pages=d.numPages;d.destroy();return{pages,thumb}}
 async function importPDF(data,title,id=newId('s')){if(!pdfOK)throw new Error('PDF 元件沒有載入');const r=await readPdf(data);await put('pdfs',{id,data});await put('scores',{id,title,added:Date.now(),mt:Date.now(),dirty:1,...r});return id}
 let menuId=null,pressT=null;
-$('grid').addEventListener('pointerdown',e=>{const c=e.target.closest('.card');if(!c)return;pressT=setTimeout(()=>{pressT='long';openMenu(c.dataset.id)},550)});
-$('grid').addEventListener('pointerup',e=>{const c=e.target.closest('.card');if(pressT==='long'){pressT=null;return}clearTimeout(pressT);if(c&&pressT){curSet=null;openScore(c.dataset.id)}pressT=null});
+$('grid').addEventListener('pointerdown',e=>{const c=e.target.closest('.card');if(!c)return;if(pick){pressT=1;return}pressT=setTimeout(()=>{pressT='long';openMenu(c.dataset.id)},550)});
+$('grid').addEventListener('pointerup',e=>{const c=e.target.closest('.card');if(pressT==='long'){pressT=null;return}clearTimeout(pressT);if(pick){if(c&&pressT){const i=c.dataset.id;pick.has(i)?pick.delete(i):pick.add(i);drawPick()}pressT=null;return}if(c&&pressT){curSet=null;openScore(c.dataset.id)}pressT=null});
 ['pointercancel','pointerleave'].forEach(n=>$('grid').addEventListener(n,()=>{clearTimeout(pressT);pressT=null}));
 $('grid').addEventListener('contextmenu',e=>e.preventDefault());
 function openMenu(id){menuId=id;const s=scoreOf(id);$('mT').textContent=s?s.title:'';$('mDl').classList.toggle('hide',!Sy.cloud||!s||!s.asset||!s.nd&&dlMode()==='all');const fn=Sy.cloud&&s&&!s.v&&s.fn&&s.fn!==s.title?s.fn:'';$('mFn').classList.toggle('hide',!fn);$('mFn').textContent=fn?'改用檔案名稱「'+fn+'」':'';$('mDl').textContent=s&&s.nd?'下載到這台裝置':'從這台裝置移除（保留在雲端）';$('dMenu').classList.remove('hide')}
@@ -570,8 +657,10 @@ $('mFn').onclick=async()=>{$('dMenu').classList.add('hide');const s=await get('s
 $('mRen').onclick=async()=>{$('dMenu').classList.add('hide');const s=await get('scores',menuId);const n=await confirmBox('重新命名','',true,s.title);if(n){Object.assign(s,{title:n,mt:Date.now(),dirty:1});await put('scores',s);loadLib();syncSoon()}};
 $('mDel').onclick=async()=>{$('dMenu').classList.add('hide');const id=menuId,s=scoreOf(id);if(await confirmBox('刪除樂譜？','「'+(s?s.title:'')+'」和它的標註都會刪除'+(s&&(s.synced||s.v)?'，已同步的其他裝置也會一起刪除':'')+(Sy.cloud?'。PDF 可以在 '+Sy.cloud.name+' 的'+Sy.cloud.trash+'救回，標註無法復原。':'，無法復原。'))){await bury(id,s&&(s.synced||s.v),s&&s.asset);await dropScore(id);loadLib();syncSoon()}};
 async function dropScore(id){await del('scores',id);await del('pdfs',id);await del('ann',id);}
-$('mAdd').onclick=()=>{$('dMenu').classList.add('hide');const id=menuId;$('pkL').innerHTML=sets.map(s=>`<button data-id="${esc(s.id)}" class="${s.items.includes(id)?'on':''}">${esc(s.name)}</button>`).join('')+'<button data-id="">＋ 新的曲目單</button>';$('dPick').classList.remove('hide');
- $('pkL').onclick=async e=>{const b=e.target.closest('button');if(!b)return;$('dPick').classList.add('hide');if(!b.dataset.id){editSet({id:newId('l'),name:'',items:[id]});return}const s=sets.find(x=>x.id===b.dataset.id);s.items=s.items.includes(id)?s.items.filter(x=>x!==id):[...s.items,id];await saveSet(s);banner(s.items.includes(id)?'已加入「'+s.name+'」':'已從「'+s.name+'」移除')}};
+$('mTag').onclick=()=>{$('dMenu').classList.add('hide');openTag([menuId])};
+$('mAdd').onclick=()=>{$('dMenu').classList.add('hide');pickSet([menuId])};
+function pickSet(ids){const one=ids.length===1,id=ids[0];$('pkL').innerHTML=sets.map(s=>`<button data-id="${esc(s.id)}" class="${one&&s.items.includes(id)?'on':''}">${esc(s.name)}</button>`).join('')+'<button data-id="">＋ 新的曲目單</button>';$('dPick').classList.remove('hide');
+ $('pkL').onclick=async e=>{const b=e.target.closest('button');if(!b)return;$('dPick').classList.add('hide');if(!b.dataset.id){editSet({id:newId('l'),name:'',items:ids.slice()});return}const s=sets.find(x=>x.id===b.dataset.id);if(!one){const add=ids.filter(i=>!s.items.includes(i));s.items=[...s.items,...add];await saveSet(s);banner(add.length?`已把 ${add.length} 份加入「${s.name}」`:'這些樂譜都已經在「'+s.name+'」裡');return}s.items=s.items.includes(id)?s.items.filter(x=>x!==id):[...s.items,id];await saveSet(s);banner(s.items.includes(id)?'已加入「'+s.name+'」':'已從「'+s.name+'」移除')}};
 
 /* ---------- set lists ---------- */
 async function saveSet(s){Object.assign(s,{mt:Date.now(),dirty:1});await put('sets',s);await loadLib();syncSoon()}
@@ -585,7 +674,7 @@ $('juL').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;$('dJump'
 let ed=null,edDrag=null;
 function editSet(s){ed={...s,items:s.items.slice(),isNew:!sets.some(x=>x.id===s.id)};$('seT').textContent=ed.isNew?'新的曲目單':'編輯曲目單';$('seN').value=ed.name;$('seQ').value='';$('seDel').classList.toggle('hide',ed.isNew);drawEd();$('dSetE').classList.remove('hide')}
 function drawEd(){$('seL').innerHTML=ed.items.map((id,i)=>{const s=scoreOf(id);return s?`<div class="row" data-i="${i}"><span class="grip" aria-label="拖動排序"></span><span class="n">${i+1}</span><b>${esc(s.title)}</b><button data-x1="${i}" aria-label="移除"><svg class="ic"><use href="#i-x"/></svg></button></div>`:''}).join('')||'<p class="note">從下面點選曲子加進來。</p>';
- const q=$('seQ').value.trim().toLowerCase();$('seA').innerHTML=scores.filter(s=>s.title.toLowerCase().includes(q)).sort(byTitle).map(s=>`<button data-id="${esc(s.id)}">＋ ${esc(s.title)}${ed.items.includes(s.id)?'<small>已加入</small>':''}</button>`).join('')||'<p class="note">找不到曲子。</p>'}
+ const q=$('seQ').value.trim().toLowerCase();$('seA').innerHTML=scores.filter(s=>hits(s,q)).sort(byTitle).map(s=>`<button data-id="${esc(s.id)}">＋ ${esc(s.title)}${ed.items.includes(s.id)?'<small>已加入</small>':''}</button>`).join('')||'<p class="note">找不到曲子。</p>'}
 $('seQ').oninput=drawEd;
 $('seA').onclick=e=>{const b=e.target.closest('[data-id]');if(b){ed.items.push(b.dataset.id);const y=$('seA').scrollTop;drawEd();$('seA').scrollTop=y;$('seL').scrollTop=1e6}};
 $('seL').addEventListener('click',e=>{const b=e.target.closest('[data-x1]');if(b){ed.items.splice(+b.dataset.x1,1);drawEd()}});
@@ -625,15 +714,19 @@ async function syNew(){const have=await all('scores'),files=Sy.cloud.pdfs(),dels
   if(s.v&&!(cur&&cur.id===s.id)&&(!f||o&&o!==s.id)){if(o&&!s.nd){const t=await get('scores',o),p=await get('pdfs',s.id);if(t&&t.nd&&p){await put('pdfs',{id:o,data:p.data});Object.assign(t,{nd:0,thumb:s.thumb,pages:s.pages});await put('scores',t)}}await dropScore(s.id);s.gone=1;ch=true;continue}
   if(!byA.has(s.asset))byA.set(s.asset,s.id);if(!f)continue;const u={};if((s.dir||'')!==f.dir)u.dir=f.dir;if(s.size!==f.size)u.size=f.size;if(f.hash&&s.ch!==f.hash)u.ch=f.hash;if(!s.v&&R.has(s.id)&&(f.hash&&R.get(s.id).ch!==f.hash||R.get(s.id).fn!==f.name))u.dirty=1;if(s.fn!==f.name){u.fn=f.name;if(s.v||s.fn&&s.fn===s.title){u.title=f.name;if(!s.v){u.mt=Date.now();u.dirty=1}}}if(Object.keys(u).length){const t=await get('scores',s.id);if(t){await put('scores',Object.assign(t,u));ch=true}}}
  const taken=new Set(files.filter(f=>byA.has(f.id)).map(f=>f.hash)),fresh=files.filter(f=>!byA.has(f.id)).sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1)),add=[];
- for(const f of fresh){if(f.hash&&taken.has(f.hash))continue;if(Date.now()-f.at<120000){late=true;continue}const id=pdfScore(f.id);if(dels[id]||R.has(id)||add.some(s=>s.id===id))continue;const ex=have.find(s=>s.id===id);if(ex){if(!ex.asset){const t=await get('scores',id);t.asset=f.id;t.dir=f.dir;t.size=f.size;await put('scores',t);taken.add(f.hash);ch=true}continue}taken.add(f.hash);add.push({id,title:f.name,fn:f.name,dir:f.dir,size:f.size,pages:0,added:f.at,mt:f.at,asset:f.id,v:1,nd:1})}
+ for(const f of fresh){if(f.hash&&taken.has(f.hash))continue;if(Date.now()-f.at<120000){late=true;continue}const id=pdfScore(f.id);if(dels[id]||R.has(id)||add.some(s=>s.id===id))continue;const ex=have.find(s=>s.id===id);if(ex){if(!ex.asset){const t=await get('scores',id);t.asset=f.id;t.dir=f.dir;t.size=f.size;await put('scores',t);taken.add(f.hash);ch=true}continue}taken.add(f.hash);add.push({id,title:f.name,fn:f.name,dir:f.dir,size:f.size,pages:0,added:f.at,mt:f.at,asset:f.id,...(f.hash?{ch:f.hash}:{}),v:1,nd:1})}
  if(add.length){await tx('scores','readwrite',st=>{for(const s of add)st.put(s)});n=add.length;ch=true}
  if(late)setTimeout(()=>syncSoon(0),125000);if(ch){[scores,sets]=await Promise.all([all('scores'),all('sets')]);if(!cur)drawLib()}if(n>=5)banner(`在雲端找到 ${n} 份新的樂譜`)}
 /* give such a score its own record as soon as there is something to keep */
 async function syOwn(){for(const id of new Set([...dirtyA,...(await all('sets')).flatMap(l=>l.items)])){if(R.has(id))continue;const s=await get('scores',id);if(s&&s.v){delete s.v;s.dirty=1;await put('scores',s)}}}
+async function syTags(){const d=R.get('tags'),am=d&&d.am||{},byC=new Map(),rd=k=>{try{const e=JSON.parse(am[k]);return Array.isArray(e)&&Array.isArray(e[2])?e:null}catch(_){return null}};for(const k in am){const e=rd(k);if(e&&e[1]&&(!byC.has(e[1])||byC.get(e[1])[0]<e[0]))byC.set(e[1],e)}
+ const up={},L=[];for(const s of await all('scores')){const c=(s.ch||'').slice(0,20),a=rd(s.id),b=c&&byC.get(c),e=a&&b?(b[0]>a[0]?b:a):a||b;if(e&&e[0]>(s.tt||0)){s.tg=e[2].map(cleanTag).filter(Boolean);s.tt=e[0];L.push(s)}else if(s.tt&&(!e||s.tt>e[0]))up[s.id]=JSON.stringify([s.tt,c,s.tg||[]])}
+ if(L.length){for(const s of L){const t=await get('scores',s.id);if(t&&(t.tt||0)<s.tt){t.tg=s.tg;t.tt=s.tt;await put('scores',t)}}[scores,sets]=await Promise.all([all('scores'),all('sets')]);if(!cur)drawLib()}
+ if(Object.keys(up).length){syStep='寫入標籤';if(d)await col().doc('tags').update({am:up});else await col().doc('tags').set({k:'t',mt:Date.now(),am:up});R.set('tags',{k:'t',mt:d&&d.mt||Date.now(),am:{...am,...up}})}}
 const dirtyA=new Set();
 addEventListener('online',()=>syncSoon(500));
 async function syncRun(){if(!Sy.ready)return;if(syBusy){syAgain=true;return}syBusy=true;
- try{do{syAgain=false;syStep='讀取';await syPull();if(Sy.cloud){await syNew();await syOwn()}await syPush()}while(syAgain);syFails=0;const t=new Date();syShow('已同步 '+t.getHours()+':'+String(t.getMinutes()).padStart(2,'0'),skipped.length?'下列樂譜超過 '+Sy.cap+' MB，只存在這台裝置：'+skipped.join('、'):'')}
+ try{do{syAgain=false;syStep='讀取';await syPull();if(Sy.cloud){await syNew();await syOwn()}await syPush();await syTags()}while(syAgain);syFails=0;const t=new Date();syShow('已同步 '+t.getHours()+':'+String(t.getMinutes()).padStart(2,'0'),skipped.length?'下列樂譜超過 '+Sy.cap+' MB，只存在這台裝置：'+skipped.join('、'):'')}
  catch(e){const c=e&&e.code,why=`（${syStep}：${c||e&&e.name||''} ${String(e&&e.message||e).slice(0,140)}）`;console.warn('sync',syStep,e);if(c==='again')return;syFails++;syShow(c==='quota_or_state'||c==='quota_exceeded'?'雲端空間已滿':'尚未同步',c==='quota_or_state'||c==='quota_exceeded'?'雲端空間滿了，新的樂譜只會存在這台裝置。':'剛才沒有同步成功，稍後會再試。標註仍存在這台裝置。'+why);if(!/quota/.test(c||''))syncSoon(Math.min(600000,15000*2**syFails))}
  finally{syBusy=false}syDown()}
 const recOf=async id=>ann&&cur&&cur.id===id?ann:normAnn((await get('ann',id))||{id});
@@ -668,7 +761,7 @@ async function syPush(){const c=col(),m=await get('meta','dels');
 /* an upload can arrive while its answer gets lost: look for the same file before sending it again */
 let bad=new Set();async function already(s,size){if(!s.h)return null;const used=new Set([...R.values()].map(d=>d.pdf)),l=(await Sy.as.list().catch(()=>({assets:[]}))).assets||[];for(const a of l){if(a.sizeBytes!==size||used.has(a.id)||bad.has(a.id))continue;try{const r=await blobOf(a.id);if(!r.ok)continue;const b=await r.arrayBuffer(),x=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(v=>v.toString(16).padStart(2,'0')).join('');if(x===s.h)return a.id;bad.add(a.id)}catch(e){return null}}return null}
 /* the same PDF was already brought in on another device: fold this copy into that one */
-async function adopt(s,id,f){const t=(await get('scores',id))||{id,title:s.title,pages:s.pages,added:s.added,mt:1,synced:1};if(!await get('pdfs',id))await put('pdfs',{id,data:f.data});Object.assign(t,{nd:0,thumb:t.thumb||s.thumb,pages:s.pages});await put('scores',t);
+async function adopt(s,id,f){const t=(await get('scores',id))||{id,title:s.title,pages:s.pages,added:s.added,mt:1,synced:1};if(!await get('pdfs',id))await put('pdfs',{id,data:f.data});Object.assign(t,{nd:0,thumb:t.thumb||s.thumb,pages:s.pages});if(tagsOf(s).length){t.tg=[...new Set([...tagsOf(t),...tagsOf(s)])];t.tt=Date.now()}await put('scores',t);
  const a=normAnn((await get('ann',s.id))||{id:s.id}),b=await recOf(id);for(const L of LAYERS)for(const p in a[L])if(a[L][p].length){b[L][p]=union(b[L][p]||[],a[L][p]);b.dp[p]=(b.dp[p]||0)+1;dirtyA.add(id)}await put('ann',b);
  for(const l of await all('sets'))if(l.items.includes(s.id)){l.items=l.items.map(x=>x===s.id?id:x);l.dirty=1;l.mt=Date.now();await put('sets',l)}dirtyA.delete(s.id);await dropScore(s.id);if(!cur)loadLib()}
 async function fetchPdf(s){if(s.size>250*1048576)throw Object.assign(new Error(`「${s.title}」有 ${Math.round(s.size/1048576)} MB，太大了，iPad 打不開。請先把它拆成幾個小檔`),{big:1});const r=await blobOf(s.asset);if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.arrayBuffer(),x=await readPdf(data);await put('pdfs',{id:s.id,data});const now=await get('scores',s.id);if(now){Object.assign(now,x,{nd:0});await put('scores',now)}return{id:s.id,data}}
@@ -691,14 +784,14 @@ function unzip(buf){const v=new DataView(buf),td=new TextDecoder(),o=new Map();l
 async function saveFile({filename,data,title='備份檔準備好了'}){const f=new File([data],filename,{type:data.type||'application/zip'});if(!await confirmBox(title,`${filename}（${(data.size/1048576).toFixed(1)} MB）。按「確定」後選「儲存到檔案」，可以放進 iCloud 雲碟。`)){const e=new Error();e.code='declined';throw e}
  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError'){e.code='declined';throw e}}}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 $('bkOut').onclick=async()=>{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):{save:saveFile};if(!dl){banner('這裡不能下載檔案，請改用瀏覽器打開');return}flushAnn();const heavy=(await all('scores')).filter(s=>!s.nd).reduce((a,s)=>a+(s.size||0),0)>300*1048576;let bare=0;banner('整理備份中…');
- try{const files=[],meta={app:'樂譜閱讀器',v:1,at:new Date().toISOString(),scores:[],sets:(await all('sets')).map(({id,name,items,mt})=>({id,name,items,mt}))},used=new Set();
+ try{const files=[],meta={app:'樂譜閱讀器',v:1,at:new Date().toISOString(),scores:[],sets:(await all('sets')).map(({id,name,items,mt})=>({id,name,items,mt})),tags:(await all('scores')).filter(s=>s.tt).map(s=>[s.id,s.ch||'',s.tt,tagsOf(s)])},used=new Set();
   for(const s of await all('scores')){if(s.v)continue;const f=heavy&&Sy.cloud?null:await get('pdfs',s.id);if(!f){if(Sy.cloud){bare++;const a=(await get('ann',s.id))||{};meta.scores.push({id:s.id,title:s.title,mt:s.mt,file:'',asset:s.asset,h:s.h,pages:s.pages,shared:a.shared||{},personal:a.personal||{},nav:a.nav||{},bm:s.bm||[],lay:s.lay||null})}continue}const b=s.title.replace(/[\\/:*?"<>|]/g,'_');let n=b+'.pdf',k=2;while(used.has(n.toLowerCase()))n=`${b} (${k++}).pdf`;used.add(n.toLowerCase());files.push([n,new Uint8Array(f.data)]);const a=(await get('ann',s.id))||{};meta.scores.push({id:s.id,title:s.title,mt:s.mt,file:n,shared:a.shared||{},personal:a.personal||{},nav:a.nav||{},bm:s.bm||[],lay:s.lay||null})}
   files.push(['樂譜閱讀器備份.json',new TextEncoder().encode(JSON.stringify(meta))]);const d=new Date();await dl.save({filename:`樂譜閱讀器備份_${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.zip`,data:zip(files)});banner(bare?`備份已儲存。其中 ${bare} 份只放標註，PDF 在雲端`:'備份檔已交給系統儲存')}
  catch(e){banner(e&&e.code==='declined'?'已取消備份':'備份沒有完成：'+(e&&e.message||e))}};
 $('bkIn').onclick=()=>$('fBk').click();
 $('fBk').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{banner('還原中…');const z=unzip(await f.arrayBuffer()),j=z.get('樂譜閱讀器備份.json')||z.get('樂譜本備份.json');if(!j)throw new Error('檔案裡沒有樂譜閱讀器的資料');const m=JSON.parse(new TextDecoder().decode(j));let n=0,lost=0;
   for(const s of m.scores){if(!await get('scores',s.id)){if(R.get(s.id)&&R.get(s.id).del)R.delete(s.id);if(s.file)await importPDF(z.get(s.file),s.title,s.id);else if(s.asset&&Sy.cloud)await put('scores',{id:s.id,title:s.title,asset:s.asset,h:s.h,pages:s.pages||0,added:Date.now(),mt:Date.now(),dirty:1,nd:1});else{lost++;continue}if(s.lay||s.bm&&s.bm.length){const n=await get('scores',s.id);n.bm=s.bm||[];n.lay=s.lay||null;await put('scores',n)}}const a=normAnn((await get('ann',s.id))||{id:s.id});for(const L of LAYERS)for(const p in s[L]||{}){const u=union(a[L][p]||[],s[L][p]);if(u.length!==(a[L][p]||[]).length){a[L][p]=u;a.dp[p]=(a.dp[p]||0)+1;dirtyA.add(s.id)}}moveJumps(a);await put('ann',a);n++}
-  for(const l of m.sets||[])if(!await get('sets',l.id))await put('sets',{...l,dirty:1});await loadLib();syncSoon();banner(`已還原 ${n} 份樂譜`+(lost?`。另外 ${lost} 份的 PDF 在雲端，請先連接雲端再還原一次`:''))}catch(err){banner('還原失敗：'+err.message)}};
+  for(const l of m.sets||[])if(!await get('sets',l.id))await put('sets',{...l,dirty:1});if(m.tags){const L=await all('scores');for(const[id,ch,tt,tg]of m.tags){const s=L.find(x=>x.id===id)||ch&&L.find(x=>x.ch===ch);if(s&&(s.tt||0)<tt&&Array.isArray(tg)){const t=await get('scores',s.id);t.tg=tg.map(cleanTag).filter(Boolean);t.tt=tt;await put('scores',t)}}}await loadLib();syncSoon();banner(`已還原 ${n} 份樂譜`+(lost?`。另外 ${lost} 份的 PDF 在雲端，請先連接雲端再還原一次`:''))}catch(err){banner('還原失敗：'+err.message)}};
 
 /* ---------- export: the original pages, untouched where possible, with the marks laid over them ---------- */
 let exId=null;const exS=ls.get('ex',{p:'all'});
