@@ -36,7 +36,7 @@ if ('serviceWorker' in navigator && isSecureContext) {
   let fresh = false, asked = false; const free = () => !document.body.classList.contains('viewing') && !document.querySelector('.dlg:not(.hide)');
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) { had = true; return } if (asked || free()) { location.reload(); return } if (!fresh && H) H.say('已下載新版本，回到樂譜庫時會自動更新'); fresh = true });
   setInterval(() => { if (fresh && free()) location.reload() }, 2000);
-  addEventListener('DOMContentLoaded', () => { const b = $('upB'); if (!b) return; b.classList.remove('hide'); b.onclick = async () => {
+  addEventListener('DOMContentLoaded', () => { const b = $('upB'); if (!b) return; b.classList.remove('hide'); for (const k of ['pvA', 'pvB']) if ($(k)) $(k).classList.remove('hide'); b.onclick = async () => {
     if (!navigator.onLine) { H && H.say('請先連上網路'); return } asked = true; b.disabled = true; b.textContent = '檢查中…'; let found = false;
     try { const r = await navigator.serviceWorker.getRegistration(); r.addEventListener('updatefound', () => { found = true; b.textContent = '下載新版本中…' }); await r.update(); await wait(1500); found = found || !!(r.installing || r.waiting) } catch (e) { H && H.say('檢查更新沒有成功，請稍後再試') }
     if (!found) { b.textContent = '已是最新版'; asked = false; setTimeout(() => { b.disabled = false; b.textContent = '檢查更新' }, 3000) } else setTimeout(() => location.reload(), 60000) } });
