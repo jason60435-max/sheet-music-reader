@@ -368,7 +368,7 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
 </style>
 <div id="dSet" class="dlg hide"><div>
   <h3>設定</h3>
-  <div id="verB" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="note">版本 1.3.2（2026-12-22）</span><button id="upB" class="hide" style="min-height:36px;font-size:14px">檢查更新</button><a id="pvA" class="hide" href="privacy.html" target="_blank" rel="noopener" style="color:var(--mut);font-size:14px">隱私權說明</a></div>
+  <div id="verB" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="note">版本 1.3.3（2026-12-22）</span><button id="upB" class="hide" style="min-height:36px;font-size:14px">檢查更新</button><a id="pvA" class="hide" href="privacy.html" target="_blank" rel="noopener" style="color:var(--mut);font-size:14px">隱私權說明</a></div>
   <div class="opt"><span>Apple Pencil 碰到樂譜就直接開始寫（不用先按「標註」）</span><div class="seg" id="sAuto"><button data-v="1">開啟</button><button data-v="0">關閉</button></div></div>
   <div class="opt"><span>每次進入標註時的工具</span><div class="seg" id="sStart"><button data-v="pen">一律從筆開始</button><button data-v="last">沿用上次的工具</button></div></div>
   <div class="opt"><span>標註時，手指的動作</span><div class="seg" id="sFinger"><button data-v="erase">擦除</button><button data-v="scroll">移動頁面</button><button data-v="none">不作用</button></div></div>
@@ -476,6 +476,7 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
     <button id="mLay">調整頁面（裁邊、旋轉）</button>
     <button id="mEx">匯出含標註的 PDF</button>
     <button id="mRen">重新命名</button>
+    <button id="mFn" style="white-space:normal;height:auto;overflow-wrap:anywhere"></button>
     <button id="mDel" style="color:var(--acc)"><svg class="ic"><use href="#i-trash"/></svg>刪除</button>
     <button data-x>取消</button>
   </div>
@@ -562,9 +563,10 @@ $('grid').addEventListener('pointerdown',e=>{const c=e.target.closest('.card');i
 $('grid').addEventListener('pointerup',e=>{const c=e.target.closest('.card');if(pressT==='long'){pressT=null;return}clearTimeout(pressT);if(c&&pressT){curSet=null;openScore(c.dataset.id)}pressT=null});
 ['pointercancel','pointerleave'].forEach(n=>$('grid').addEventListener(n,()=>{clearTimeout(pressT);pressT=null}));
 $('grid').addEventListener('contextmenu',e=>e.preventDefault());
-function openMenu(id){menuId=id;const s=scoreOf(id);$('mT').textContent=s?s.title:'';$('mDl').classList.toggle('hide',!Sy.cloud||!s||!s.asset||!s.nd&&dlMode()==='all');$('mDl').textContent=s&&s.nd?'下載到這台裝置':'從這台裝置移除（保留在雲端）';$('dMenu').classList.remove('hide')}
+function openMenu(id){menuId=id;const s=scoreOf(id);$('mT').textContent=s?s.title:'';$('mDl').classList.toggle('hide',!Sy.cloud||!s||!s.asset||!s.nd&&dlMode()==='all');const fn=Sy.cloud&&s&&!s.v&&s.fn&&s.fn!==s.title?s.fn:'';$('mFn').classList.toggle('hide',!fn);$('mFn').textContent=fn?'改用檔案名稱「'+fn+'」':'';$('mDl').textContent=s&&s.nd?'下載到這台裝置':'從這台裝置移除（保留在雲端）';$('dMenu').classList.remove('hide')}
 $('mOpen').onclick=()=>{$('dMenu').classList.add('hide');curSet=null;openScore(menuId)};
 $('mDl').onclick=async()=>{$('dMenu').classList.add('hide');const s=await get('scores',menuId);if(!s)return;if(s.nd){banner('下載中…',60000);try{await fetchPdf(s);banner('「'+s.title+'」已存到這台裝置')}catch(e){banner(e.big?e.message:'下載沒有成功，請確認網路後再試一次')}}else{await del('pdfs',s.id);s.nd=1;await put('scores',s)}loadLib()};
+$('mFn').onclick=async()=>{$('dMenu').classList.add('hide');const s=await get('scores',menuId);if(!s||!s.fn)return;Object.assign(s,{title:s.fn,mt:Date.now(),dirty:1});await put('scores',s);await loadLib();syncSoon()};
 $('mRen').onclick=async()=>{$('dMenu').classList.add('hide');const s=await get('scores',menuId);const n=await confirmBox('重新命名','',true,s.title);if(n){Object.assign(s,{title:n,mt:Date.now(),dirty:1});await put('scores',s);loadLib();syncSoon()}};
 $('mDel').onclick=async()=>{$('dMenu').classList.add('hide');const id=menuId,s=scoreOf(id);if(await confirmBox('刪除樂譜？','「'+(s?s.title:'')+'」和它的標註都會刪除'+(s&&(s.synced||s.v)?'，已同步的其他裝置也會一起刪除':'')+(Sy.cloud?'。PDF 可以在 '+Sy.cloud.name+' 的'+Sy.cloud.trash+'救回，標註無法復原。':'，無法復原。'))){await bury(id,s&&(s.synced||s.v),s&&s.asset);await dropScore(id);loadLib();syncSoon()}};
 async function dropScore(id){await del('scores',id);await del('pdfs',id);await del('ann',id);}
@@ -621,7 +623,7 @@ async function syNew(){const have=await all('scores'),files=Sy.cloud.pdfs(),dels
  for(const s of have){if(s.v||!s.asset||!s.ch||fileOf.has(s.asset))continue;const g=files.find(f=>f.hash===s.ch&&!byA.has(f.id));if(!g)continue;const t=await get('scores',s.id);if(!t)continue;Object.assign(t,{asset:g.id,mt:Date.now(),dirty:1});await put('scores',t);s.asset=g.id;byA.set(g.id,s.id);if(cur&&cur.id===s.id)cur.asset=g.id;ch=true}
  for(const s of have){if(!s.asset)continue;const o=byA.get(s.asset),f=fileOf.get(s.asset);
   if(s.v&&!(cur&&cur.id===s.id)&&(!f||o&&o!==s.id)){if(o&&!s.nd){const t=await get('scores',o),p=await get('pdfs',s.id);if(t&&t.nd&&p){await put('pdfs',{id:o,data:p.data});Object.assign(t,{nd:0,thumb:s.thumb,pages:s.pages});await put('scores',t)}}await dropScore(s.id);s.gone=1;ch=true;continue}
-  if(!byA.has(s.asset))byA.set(s.asset,s.id);if(!f)continue;const u={};if((s.dir||'')!==f.dir)u.dir=f.dir;if(s.size!==f.size)u.size=f.size;if(f.hash&&s.ch!==f.hash)u.ch=f.hash;if(!s.v&&f.hash&&R.has(s.id)&&R.get(s.id).ch!==f.hash)u.dirty=1;if(s.fn!==f.name){u.fn=f.name;if(s.v||s.fn&&s.fn===s.title){u.title=f.name;if(!s.v){u.mt=Date.now();u.dirty=1}}}if(Object.keys(u).length){const t=await get('scores',s.id);if(t){await put('scores',Object.assign(t,u));ch=true}}}
+  if(!byA.has(s.asset))byA.set(s.asset,s.id);if(!f)continue;const u={};if((s.dir||'')!==f.dir)u.dir=f.dir;if(s.size!==f.size)u.size=f.size;if(f.hash&&s.ch!==f.hash)u.ch=f.hash;if(!s.v&&R.has(s.id)&&(f.hash&&R.get(s.id).ch!==f.hash||R.get(s.id).fn!==f.name))u.dirty=1;if(s.fn!==f.name){u.fn=f.name;if(s.v||s.fn&&s.fn===s.title){u.title=f.name;if(!s.v){u.mt=Date.now();u.dirty=1}}}if(Object.keys(u).length){const t=await get('scores',s.id);if(t){await put('scores',Object.assign(t,u));ch=true}}}
  const taken=new Set(files.filter(f=>byA.has(f.id)).map(f=>f.hash)),fresh=files.filter(f=>!byA.has(f.id)).sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1)),add=[];
  for(const f of fresh){if(f.hash&&taken.has(f.hash))continue;if(Date.now()-f.at<120000){late=true;continue}const id=pdfScore(f.id);if(dels[id]||R.has(id)||add.some(s=>s.id===id))continue;const ex=have.find(s=>s.id===id);if(ex){if(!ex.asset){const t=await get('scores',id);t.asset=f.id;t.dir=f.dir;t.size=f.size;await put('scores',t);taken.add(f.hash);ch=true}continue}taken.add(f.hash);add.push({id,title:f.name,fn:f.name,dir:f.dir,size:f.size,pages:0,added:f.at,mt:f.at,asset:f.id,v:1,nd:1})}
  if(add.length){await tx('scores','readwrite',st=>{for(const s of add)st.put(s)});n=add.length;ch=true}
@@ -642,8 +644,8 @@ async function syPull(){const dels=((await get('meta','dels'))||{v:{}}).v;let ch
   if(d.k==='l'){const s=await get('sets',id);if(d.del){if(s&&!(s.dirty&&s.mt>d.mt)){await del('sets',id);ch=true}}else if(!s||d.mt>(s.mt||0)){await put('sets',{id,name:d.name,items:d.items||[],mt:d.mt,synced:1});ch=true}continue}
   if(d.k!=='s')continue;let s=await get('scores',id);
   if(d.del){if(s&&!(cur&&cur.id===id)){await dropScore(id);ch=true}continue}
-  if(!s){s={id,title:d.title,pages:d.pages,added:d.added||d.mt,mt:d.mt,asset:d.pdf,h:d.h,...(d.ch?{ch:d.ch}:{}),bm:d.bm||[],lay:d.lay||null,synced:1,nd:1};await put('scores',s);ch=true}
-  else if(d.mt>(s.mt||0)||!s.synced){if(d.mt>(s.mt||0)){s.title=d.title;const nl=JSON.stringify(s.lay||null)!==JSON.stringify(d.lay||null);s.bm=d.bm||[];s.lay=d.lay||null;s.mt=d.mt;s.dirty=0;if(d.pdf)s.asset=d.pdf;if(d.ch)s.ch=d.ch;if(cur&&cur.id===id){cur.bm=s.bm;cur.title=s.title;if(nl){await calmDown();if(cur&&cur.id===id){cur.lay=s.lay;thB.clear();render()}}}}s.asset=s.asset||d.pdf;s.synced=1;delete s.v;await put('scores',s);ch=true}
+  if(!s){s={id,title:d.title,pages:d.pages,added:d.added||d.mt,mt:d.mt,asset:d.pdf,h:d.h,...(d.ch?{ch:d.ch}:{}),...(d.fn?{fn:d.fn}:{}),bm:d.bm||[],lay:d.lay||null,synced:1,nd:1};await put('scores',s);ch=true}
+  else if(d.mt>(s.mt||0)||!s.synced){if(d.mt>(s.mt||0)){s.title=d.title;const nl=JSON.stringify(s.lay||null)!==JSON.stringify(d.lay||null);s.bm=d.bm||[];s.lay=d.lay||null;s.mt=d.mt;s.dirty=0;if(d.pdf)s.asset=d.pdf;if(d.ch)s.ch=d.ch;if(d.fn)s.fn=d.fn;if(cur&&cur.id===id){cur.bm=s.bm;cur.title=s.title;if(nl){await calmDown();if(cur&&cur.id===id){cur.lay=s.lay;thB.clear();render()}}}}s.asset=s.asset||d.pdf;s.synced=1;delete s.v;await put('scores',s);ch=true}
   const am=d.am||{};let rec=null;for(const p in am){rec=rec||await recOf(id);if(rec.mts[p]===am[p])continue;const g=await col().doc(id).collection('p').doc(p).get();if(!g.exists)continue;let b=g.data();if(b.blob)b=await(await blobOf(b.blob)).json();
     await calmDown();rec=await recOf(id);const sh=JSON.parse(b.s||'[]'),pe=JSON.parse(b.p||'[]'),nv=JSON.parse(b.n||'[]');for(const a of[sh,pe])for(let i=a.length-1;i>=0;i--)if(a[i].t==='j')nv.push(...a.splice(i,1));if(rec.dp[p]){rec.nav[p]=union(nv,rec.nav[p]||[]);rec.shared[p]=union(sh,rec.shared[p]||[]);rec.personal[p]=union(pe,rec.personal[p]||[])}else{rec.shared[p]=sh;rec.personal[p]=pe;rec.nav[p]=nv}
     rec.mts[p]=am[p];await put('ann',rec);if(rec===ann&&paneOf(p)>=0){sel=null;placeSel();undoS=undoS.filter(u=>+u.p!==+p);redoS=[];drawLayers()}}}
@@ -656,7 +658,7 @@ async function syPush(){const c=col(),m=await get('meta','dels');
    if(!s.h&&self.crypto&&crypto.subtle)s.h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',f.data))].map(x=>x.toString(16).padStart(2,'0')).join('');
    const twin=s.h&&[...R].find(([id,d])=>d.k==='s'&&!d.del&&d.h===s.h&&id!==s.id);if(twin){if(cur&&cur.id===s.id)continue;await adopt(s,twin[0],f);syAgain=true;continue}
    const aid=await already(s,f.data.byteLength)||(await Sy.as.upload(new Blob([f.data],{type:'application/pdf'}),...(Sy.cloud?[s.title]:[]))).id,h=s.h;syStep='記錄上傳';s=(await get('scores',s.id))||s;s.h=h;s.asset=aid;await put('scores',s)}syStep='寫入樂譜資料';
-  const t={title:s.title,mt:s.mt||Date.now(),pdf:s.asset,h:s.h||'',bm:s.bm||[],lay:s.lay||null,...(s.ch?{ch:s.ch}:{})},r=R.get(s.id);if(r&&!r.del){await c.doc(s.id).update(t);Object.assign(r,t)}else{const b={k:'s',pages:s.pages||0,added:s.added||0,am:{},...t};await c.doc(s.id).set(b);R.set(s.id,J(b))}
+  const t={title:s.title,mt:s.mt||Date.now(),pdf:s.asset,h:s.h||'',bm:s.bm||[],lay:s.lay||null,...(s.ch?{ch:s.ch}:{}),...(s.fn?{fn:s.fn}:{})},r=R.get(s.id);if(r&&!r.del){await c.doc(s.id).update(t);Object.assign(r,t)}else{const b={k:'s',pages:s.pages||0,added:s.added||0,am:{},...t};await c.doc(s.id).set(b);R.set(s.id,J(b))}
   const now=await get('scores',s.id);if(now){delete now.v;Object.assign(now,{synced:1,h:s.h,asset:s.asset,mt:now.mt||t.mt,dirty:now.mt&&now.mt!==t.mt?1:0});await put('scores',now)}}catch(e){firstErr=firstErr||[e,syStep];if(/quota|revoked|not_granted/.test(e&&e.code||''))throw e}
  for(const id of [...dirtyA]){const r=R.get(id);if(!r||r.del){if(!await get('scores',id))dirtyA.delete(id);continue}let rec=await recOf(id);
   for(const p of Object.keys(rec.dp)){syStep='寫入標註';syShow('同步標註中…');const v=rec.dp[p],mt=Date.now();let b={mt,s:JSON.stringify(rec.shared[p]||[]),p:JSON.stringify(rec.personal[p]||[]),n:JSON.stringify(rec.nav[p]||[])};if(!Sy.cloud&&(b.s.length+b.p.length+b.n.length)*3>240e3&&new Blob([b.s,b.p,b.n]).size>240e3){const u=await Sy.as.upload(new Blob([JSON.stringify(b)],{type:'application/json'}));b={mt,blob:u.id}}
