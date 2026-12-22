@@ -158,10 +158,17 @@ function draw() {
 
 /* ---- offline: keep the program itself on the device ---- */
 if ('serviceWorker' in navigator && isSecureContext) {
-  const had = !!navigator.serviceWorker.controller, show = t => { const f = () => { const e = $('offI'); if (e) e.textContent = t; return e }; if (!f()) addEventListener('DOMContentLoaded', f) };
+  let had = !!navigator.serviceWorker.controller; const show = t => { const f = () => { const e = $('offI'); if (e) e.textContent = t; return e }; if (!f()) addEventListener('DOMContentLoaded', f) };
   show('離線使用：準備中…');
   navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => show('離線使用：已準備好，沒有網路也能打開。')).catch(e => show('離線使用：還沒準備好（' + e.message + '）'));
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || !H) return; if (document.body.classList.contains('viewing') || document.querySelector('.dlg:not(.hide)')) H.say('已下載新版本，下次打開時生效'); else location.reload() });
+  /* a new version takes over as soon as nothing is open; it never interrupts a score */
+  let fresh = false, asked = false; const free = () => !document.body.classList.contains('viewing') && !document.querySelector('.dlg:not(.hide)');
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) { had = true; return } if (asked || free()) { location.reload(); return } if (!fresh && H) H.say('已下載新版本，回到樂譜庫時會自動更新'); fresh = true });
+  setInterval(() => { if (fresh && free()) location.reload() }, 2000);
+  addEventListener('DOMContentLoaded', () => { const b = $('upB'); if (!b) return; b.classList.remove('hide'); b.onclick = async () => {
+    if (!navigator.onLine) { H && H.say('請先連上網路'); return } asked = true; b.disabled = true; b.textContent = '檢查中…'; let found = false;
+    try { const r = await navigator.serviceWorker.getRegistration(); r.addEventListener('updatefound', () => { found = true; b.textContent = '下載新版本中…' }); await r.update(); await wait(1500); found = found || !!(r.installing || r.waiting) } catch (e) { H && H.say('檢查更新沒有成功，請稍後再試') }
+    if (!found) { b.textContent = '已是最新版'; asked = false; setTimeout(() => { b.disabled = false; b.textContent = '檢查更新' }, 3000) } else setTimeout(() => location.reload(), 60000) } });
   let looked = Date.now(); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - looked > 600000) { looked = Date.now(); navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}) } });
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 }
