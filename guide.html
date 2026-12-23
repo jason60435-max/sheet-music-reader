@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>樂譜閱讀器使用教學</title>
+<meta name="description" content="安裝到 iPad、放進樂譜、寫標註，照著做就好。">
+<meta property="og:title" content="樂譜閱讀器使用教學">
+<meta property="og:description" content="安裝到 iPad、放進樂譜、寫標註，照著做就好。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://jason60435-max.github.io/sheet-music-reader/icons/icon-512.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121418);--ink:light-dark(#15171c,#eceef2);--mut:light-dark(#5d6470,#9aa2ae);--line:light-dark(#d4d7de,#363b45);--panel:light-dark(#f4f5f7,#1e2128);--acc:light-dark(#c73a1f,#ff7a5c)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC",-apple-system,"PingFang TC",system-ui,sans-serif}
+main{max-width:44rem;margin:0 auto;padding:2rem 1.25rem 5rem}
+h1{font-size:2rem;line-height:1.25;margin:0 0 .6rem;text-wrap:balance}
+h2{font-size:1.45rem;line-height:1.35;margin:3.2rem 0 .6rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+h3{font-size:1.1rem;margin:1.6rem 0 .3rem}
+p{margin:.6rem 0}ol,ul{padding-inline-start:1.5em;margin:.7rem 0}li{margin:.45rem 0}
+a{color:var(--acc)}img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;margin:1rem 0 .4rem}
+.cap,.s{color:var(--mut);font-size:.92rem}.cap{margin:0 0 1rem}
+.go{display:inline-flex;align-items:center;min-height:50px;padding:0 1.4rem;border-radius:14px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500}
+.w{background:light-dark(#fff3e0,#3a2c14);border:1px solid light-dark(#f0c98a,#6b5120);border-radius:14px;padding:.8rem 1rem;margin:1.2rem 0}.w p{margin:.3rem 0}
+.ios{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:1.2rem 0;padding:0;list-style:none}.ios li{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:.95rem;line-height:1.5}
+.ios .p{height:84px;display:grid;place-items:center;margin-bottom:10px}.ios svg{width:46px;height:46px;fill:none;stroke:#0a7aff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.rowb{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:190px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:.92rem}.ios .rowb svg{width:22px;height:22px;stroke:currentColor}
+.icn{width:64px!important;height:64px!important;border-radius:15px!important;margin:0!important;border:0!important}
+@media(max-width:600px){.ios{grid-template-columns:1fr}.ios li{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center}.ios .p{height:64px;margin:0}.rowb{font-size:.72rem;padding:7px 6px;gap:4px}}
+.tree{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;margin:1rem 0;line-height:2}.tree div{padding-inline-start:1.5em}.tree b{color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.97rem}th,td{text-align:start;vertical-align:top;padding:.6rem .7rem;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--mut)}td:first-child{white-space:nowrap}
+.scr{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>樂譜閱讀器使用教學</h1>
+<p>在 iPad 上看 PDF 樂譜、用筆寫標註、把演出曲目排好順序。不用下載，也不用註冊。</p>
+<div class="w"><p><b>這是給合唱團團員使用的，請不要公開轉貼或轉傳給團外的人。</b></p><p>能連接雲端的人數有限，滿了之後，後面的團員就連不上。</p></div>
+<p><a class="go" href="./?openExternalBrowser=1">打開樂譜閱讀器</a></p>
+<p class="s">第一次打開，App 會一步一步帶你設定，還有一份練習譜可以試。下面是同樣的內容，卡住時可以對照。</p>
+
+<h2>1. 加到 iPad 主畫面</h2>
+<p>請用 <b>Safari</b> 打開。如果你是在 LINE 裡看這一頁，請先按上面的按鈕，或用 LINE 選單裡的「以預設瀏覽器開啟」。</p>
+<ol class="ios">
+<li><div class="p"><svg viewBox="0 0 24 24" role="img" aria-label="分享按鈕"><path d="M12 14.500V3.500m-3.700 3.300L12 3.300l3.700 3.500M8 10H6.500A1.500 1.500 0 0 0 5 11.500v7A1.500 1.500 0 0 0 6.500 20h11a1.500 1.500 0 0 0 1.500-1.500v-7a1.500 1.500 0 0 0-1.500-1.500H16"/></svg></div><div>按 Safari 的分享按鈕。看不到的話，先按「⋯」。</div></li>
+<li><div class="p"><div class="rowb">加入主畫面<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.500v7M8.500 12h7"/></svg></div></div><div>往下找，選「加入主畫面」，再按「加入」。</div></li>
+<li><div class="p"><img class="icn" src="icons/icon-192.png" alt="樂譜閱讀器的圖示"></div><div>回到主畫面，以後都從這個圖示打開。</div></li>
+</ol>
+<div class="w"><p><b>先加到主畫面，再放樂譜。</b>圖示和 Safari 各自存資料。在 Safari 裡放的樂譜，從圖示打開會看不到。</p></div>
+
+<h2>2. 連接自己的雲端</h2>
+<p>連接之後，樂譜和標註會自動備份到你自己的雲端，換 iPad 也不會不見。</p>
+<div class="scr"><table>
+<tr><th></th><th>適合誰</th><th>要注意</th></tr>
+<tr><td><b>Dropbox</b></td><td>已經有很多樂譜，想一次放進來</td><td>連接一次就好</td></tr>
+<tr><td><b>Google 雲端硬碟</b></td><td>有 Google 帳號、樂譜不多</td><td>樂譜要從 App 匯入；大約每小時要點一次重新連線</td></tr>
+<tr><td><b>不連接</b></td><td>只想先試試看</td><td>刪除圖示，樂譜和標註就會消失</td></tr>
+</table></div>
+<p class="s">App 只能讀寫它自己的資料夾，看不到你雲端裡的其他檔案。詳細內容在<a href="privacy.html">隱私權說明</a>。</p>
+
+<h2>3. 放進樂譜</h2>
+<h3>已經有很多樂譜：用 Dropbox 一次放進來</h3>
+<ol>
+<li>先在樂譜閱讀器連接 Dropbox，這個資料夾才會出現。</li>
+<li>在電腦或 iPad 打開 Dropbox，找到你放樂譜的地方。</li>
+<li>選取 PDF 或整個資料夾，按「複製」或「移動」。</li>
+<li>目的地選下面這個「樂譜」資料夾。</li>
+</ol>
+<div class="tree">Dropbox<div>應用程式 <span class="s">（英文介面是 Apps）</span><div>樂譜閱讀器<div><b>樂譜 ← 放在這裡</b></div></div></div></div>
+<p>等大約 2 分鐘，樂譜就會出現在 App 裡。裡面的子資料夾會變成分類。</p>
+<ul>
+<li>「複製」會保留原本的檔案，但占兩份空間；「移動」不會多占空間。</li>
+<li>樂譜很多時，App 先列出清單，點開哪一份才下載哪一份。</li>
+<li>原本用其他看譜 App 的人，先從那個 App 把樂譜匯出成 PDF，存到 Dropbox 或「檔案」。</li>
+</ul>
+<h3>只有幾份：直接匯入</h3>
+<p>按右上角的「匯入 PDF」，從「檔案」勾選，可以一次選多份。LINE 傳來的樂譜，先在 LINE 按分享，存到「檔案」。</p>
+<img src="guide/lib.webp" width="1000" height="1232" loading="lazy" alt="樂譜庫畫面：上方有搜尋、選取、匯入 PDF，中間是標籤和編制篩選，下方是樂譜縮圖">
+<p class="cap">樂譜庫。長按一份樂譜，可以改名、貼標籤或加入曲目單。</p>
+
+<h2>4. 看譜和翻頁</h2>
+<img src="guide/read.webp" width="1000" height="1171" loading="lazy" alt="看譜畫面，上方顯示選單，左右兩側有翻頁箭頭">
+<p class="cap">點一下樂譜中間，上面的選單就會出現，5 秒後自動收起來。</p>
+<ul>
+<li><b>翻頁：</b>左右滑，或點一下左右邊緣。藍牙踏板也可以。</li>
+<li><b>放大：</b>兩指張開。捏回來就恢復整頁。</li>
+<li><b>橫放：</b>一次顯示兩頁。</li>
+</ul>
+
+<h2>5. 用筆寫標註</h2>
+<p>用筆直接寫在樂譜上，不用先按按鈕。寫完按「完成」，會自動儲存。</p>
+<img src="guide/ann.webp" width="1000" height="683" loading="lazy" alt="標註畫面，左邊是工具列，樂譜上有圈起來的強弱記號、圓滑線和螢光筆">
+<p class="cap">左邊是工具列：筆、螢光筆、橡皮擦、文字、音樂符號、線條，拖動上緣可以移到別的地方。</p>
+<img src="guide/pen.webp" width="1000" height="512" loading="lazy" alt="筆的設定：粗細、透明度和顏色">
+<p class="cap">已經選好的工具再點一次，就能換顏色和粗細。</p>
+
+<h3>寫標註時，手指要做什麼？</h3>
+<p>用筆寫的時候，手指可以做另一件事。按工具列的「手指」就能切換：</p>
+<div class="scr"><table>
+<tr><td><b>手指擦除</b></td><td>手指劃過去就擦掉。適合邊寫邊改。一開始就是這個。</td></tr>
+<tr><td><b>手指翻頁</b></td><td>手指左右滑翻頁，不會擦到標註。適合一次標很多頁。</td></tr>
+</table></div>
+<p>手掌常常碰到螢幕的人，可以到「設定」把手指改成「不作用」。按「完成」之後，手指一律是翻頁。</p>
+<h3>筆寫不出來？</h3>
+<p>Apple Pencil、Logitech Crayon 和大部分標示 iPad 專用的主動式觸控筆都可以寫。橡膠頭或圓盤頭的筆會被當成手指，請到「設定」把「畫筆只接受觸控筆」改成「否」。</p>
+
+<h2>6. 排演出曲目</h2>
+<p>在樂譜庫切到「曲目單」，按「新的曲目單」，把曲子照順序加進來。翻到一首的最後一頁，會自動接下一首。</p>
+<img src="guide/set.webp" width="832" height="1184" loading="lazy" alt="建立曲目單的畫面，已加入三首曲子" style="max-width:26rem;margin-inline:auto">
+
+<h2>常見問題</h2>
+<h3>從圖示打開是空的</h3>
+<p>圖示和 Safari 各自存資料。請從圖示打開，再連接同一個雲端帳號，樂譜和標註就會回來。</p>
+<h3>沒有網路可以用嗎</h3>
+<p>可以。標示「可離線」的樂譜沒有網路也能看和寫。演出前，請先把當天要用的樂譜打開一次，或排進曲目單，確認已經下載。</p>
+<h3>換新 iPad 怎麼辦</h3>
+<p>在新 iPad 加到主畫面，連接同一個雲端帳號，等它同步完成。沒有連接雲端的人，到「設定」用「匯出備份」和「從備份還原」。</p>
+<h3>在 App 裡刪除樂譜，檔案還在嗎</h3>
+<p>有連接雲端時，雲端裡那份 PDF 和標註也會一起刪除。想保留檔案，請先另外存一份。</p>
+<h3>想重看教學</h3>
+<p>在 App 裡按「設定 → 使用教學」，可以重看說明，也可以再練習一次。</p>
+<p style="margin-top:2.5rem"><a class="go" href="./?openExternalBrowser=1">打開樂譜閱讀器</a></p>
+</main>
+</body>
+</html>

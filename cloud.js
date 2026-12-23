@@ -8,15 +8,15 @@ let H = null;
 const now = () => ready.find(p => p.id === lsGet('cloud') && p.linked()) || ready.find(p => p.linked()) || null;
 const go = async p => { if (!navigator.onLine) { H.say('請先連上網路'); return } try { await p.connect() } catch (e) { H.say('連接' + p.name + '沒有成功：' + e.message) } };
 window.SCORE_CLOUD = {
-  ready: ready.length > 0,
+  ready: ready.length > 0, up: false, list: ready.map(p => ({ id: p.id, name: p.name })), get on() { const p = now(); return p ? p.id : '' }, link: id => go(ready.find(p => p.id === id)),
   get name() { const p = now(); return p ? p.name : ready.map(p => p.name).join('或') || '雲端' },
   get cap() { return now().cap }, get trash() { return now().trash }, get db() { return now().db }, get as() { return now().as }, pdfs: () => now().pdfs(),
   again: () => { const p = now(); return !!(p && p.again()) }, connect: () => go(now()),
-  async start(h) { H = Object.assign(h, { draw, pick }); if (!ready.length) { draw(); return false }
+  async start(h) { H = Object.assign(h, { draw, pick }); if (!ready.length) { this.up = true; draw(); return false }
     const q = new URLSearchParams(location.search), f = new URLSearchParams(location.hash.slice(1)), a = q.has('state') ? q : f.has('state') ? f : null;
     if (a) { history.replaceState(null, '', home()); const p = ready.find(p => p.id[0] === (a.get('state') || '')[0]);
       if (p) try { if (await p.callback(a)) { pick(p.id); h.say('已連接 ' + p.name) } else h.say('已取消連接 ' + p.name) } catch (e) { h.say('連接 ' + p.name + ' 沒有成功：' + e.message) } }
-    draw(); const p = now(); if (!p) return false; await p.open(H); return true } };
+    draw(); this.up = true; const p = now(); if (!p) return false; await p.open(H); return true } };
 function draw() {
   const b = $('cloudBox'); if (!b) return; $('shBox').classList.add('hide'); const p = now(), em = $('emC'); b.innerHTML = ''; em.innerHTML = '';
   const add = (box, text, f, main) => { const x = document.createElement('button'); x.textContent = text; if (main) x.className = 'btn'; x.onclick = f; box.appendChild(x); return x };

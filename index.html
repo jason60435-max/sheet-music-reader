@@ -59,6 +59,8 @@ svg.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-wid
  <symbol id="i-rr" viewBox="0 0 24 24"><path d="M20 4v6h-6M19.4 10A8 8 0 1 0 20 14"/></symbol>
  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></symbol>
+ <symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 11.5V5a1.5 1.5 0 0 1 3 0v5.5m0-1.2a1.5 1.5 0 0 1 3 0v1.7m0-.7a1.5 1.5 0 0 1 3 0V15c0 3.600-2.300 6-5.700 6-2.400 0-3.900-1-5.100-3l-2.600-4.400a1.500 1.500 0 0 1 2.500-1.600L9 13.500"/></symbol>
+ <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 14.500V3.500m-3.700 3.300L12 3.300l3.700 3.500M8 10H6.500A1.500 1.500 0 0 0 5 11.500v7A1.500 1.500 0 0 0 6.500 20h11a1.500 1.500 0 0 0 1.500-1.500v-7a1.500 1.500 0 0 0-1.500-1.500H16"/></symbol>
  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.7 6.7a1.4 1.4 0 0 1-2 0z"/><circle cx="8" cy="8" r="1.3"/></symbol>
  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></symbol>
  <symbol id="i-shape" viewBox="0 0 24 24"><path d="M21 4L4 8.5 21 13M3 17c5 5 13 5 18 0"/></symbol>
@@ -157,6 +159,7 @@ body.picking:not(.viewing) #banner{bottom:calc(150px + var(--fl,0px))}#selB{posi
       <g stroke="#e5482c" stroke-width="3"><line x1="202" y1="116" x2="202" y2="50"/><line x1="282" y1="96" x2="282" y2="30"/><line x1="362" y1="76" x2="362" y2="10"/><line x1="442" y1="86" x2="442" y2="20"/></g>
     </svg>
     <p>還沒有樂譜。按「匯入 PDF」把樂譜加進來。<span id="emC"></span></p>
+    <p><button id="emT"><svg class="ic" style="width:20px;height:20px;margin:0;flex:none"><use href="#i-book"/></svg>第一次使用？看教學</button></p>
     <p class="hide" id="pvB" style="font-size:14px">在 iPad 上看 PDF 樂譜、寫標註，並用你自己的雲端硬碟同步。<a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">隱私權說明</a></p>
   </div>
 </main>
@@ -182,6 +185,19 @@ body:not(.chrome):not(.ann) .edge{opacity:0;pointer-events:none}.edge{transition
 body.ann .edge{top:auto;bottom:12px;transform:none;width:52px;height:52px}
 body.ann #eL{left:auto;right:70px}
 body.ann.tbr #eL{left:10px}body.ann.tbr #eR{left:70px;right:auto}
+#tut,#tip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(18px,env(safe-area-inset-bottom)) + var(--fl,0px));z-index:22;width:min(440px,calc(100vw - 24px));box-sizing:border-box;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 32px #0006;padding:14px 16px}
+#tut .hd{display:flex;align-items:center;gap:8px;margin-bottom:4px}#tut .hd b{font-size:18px;flex:1}#tut .hd span{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
+#tut p{margin:0;font-size:16px;line-height:1.55}#tut p.s{color:var(--mut);font-size:14px;margin-top:6px}#tut .seg{margin-top:10px}#tut .row{display:flex;justify-content:space-between;gap:8px;margin-top:10px}#tut .row button{min-height:38px;font-size:15px}
+#tut.ok{border-color:#2e9e5b;box-shadow:0 0 0 3px #2e9e5b55,0 8px 32px #0006}
+#tut .bar{height:4px;border-radius:2px;background:var(--line);margin:0 0 10px;overflow:hidden}#tut .bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+@media(max-width:640px){body.ann #tut{bottom:calc(76px + var(--fl,0px))}}
+#tip{display:flex;gap:12px;align-items:center;font-size:15px;line-height:1.5}#tip p{margin:0;flex:1}#tip button{flex:none;min-height:38px}
+#dTour h3,#dHelp h3{font-size:22px}#dTour p,#dHelp p{line-height:1.6}#dTour .why{color:var(--mut);font-size:14px;margin:6px 0 0}
+#dTour ol,#dHelp ol,#dHelp ul{margin:10px 0;padding-inline-start:1.5em;line-height:1.6}#dTour li,#dHelp li{margin:7px 0;padding-inline-start:4px}#dTour li svg.ic,#dHelp li svg.ic{vertical-align:-5px;margin:0 2px}
+#dTour .big1{display:flex;flex-direction:column;gap:10px;margin:14px 0}#dTour .big1 button{flex-direction:column;align-items:flex-start;text-align:start;padding:12px 14px;gap:2px;height:auto;white-space:normal}#dTour .big1 b{font-size:17px}#dTour .big1 small{font-size:14px;opacity:.75;line-height:1.5}
+.warn{background:light-dark(#fff3e0,#3a2c14);border:1px solid light-dark(#f0c98a,#6b5120);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.55;margin:12px 0}
+#dHelp details{border-top:1px solid var(--line);padding:2px 0}#dHelp summary{cursor:pointer;padding:12px 0;font-weight:500;font-size:16px}#dHelp details p,#dHelp details li{font-size:15px}#dHelp details p{margin:0 0 10px}
+#hov{position:fixed;z-index:6;pointer-events:none;transform:translate(-50%,-50%);border-radius:50%;box-sizing:border-box;display:none}#hov svg{width:100%;height:100%;display:block;overflow:visible}
 #hint{position:absolute;inset:0;z-index:7;display:grid;place-items:center;pointer-events:none;animation:fade 3.4s ease forwards;background:#0008;color:#fff;font-weight:700;font-size:18px;text-align:center}
 .zn{position:absolute;bottom:0;display:grid;place-items:center;overflow:hidden;color:#fff;font-weight:700;background:#e5482cc0;outline:1px solid #fff8;outline-offset:-1px}
 body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));transform:none}body.low .edge:active{transform:scale(.97)}
@@ -260,6 +276,7 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
   <button data-t="pen"><i class="cd"></i><svg class="ic"><use href="#i-pen"/></svg>筆</button>
   <button data-t="hl"><i class="cd"></i><svg class="ic"><use href="#i-hl"/></svg>螢光筆</button>
   <button data-t="er"><svg class="ic"><use href="#i-er"/></svg>橡皮擦</button>
+  <button id="bFin"><svg class="ic"><use href="#i-hand"/></svg><span id="fnL">手指擦除</span></button>
   <button data-t="text"><i class="cd"></i><svg class="ic"><use href="#i-text"/></svg>文字</button>
   <button data-t="stamp"><i class="cd"></i><svg class="ic"><use href="#i-stamp"/></svg>符號</button>
   <button data-t="shape"><i class="cd"></i><svg class="ic"><use href="#i-shape"/></svg>線條</button>
@@ -385,11 +402,12 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
 </style>
 <div id="dSet" class="dlg hide"><div>
   <h3>設定</h3>
-  <div id="verB" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="note">版本 1.4（2026-12-23）</span><button id="upB" class="hide" style="min-height:36px;font-size:14px">檢查更新</button><a id="pvA" class="hide" href="privacy.html" target="_blank" rel="noopener" style="color:var(--mut);font-size:14px">隱私權說明</a></div>
-  <div class="opt"><span>Apple Pencil 碰到樂譜就直接開始寫（不用先按「標註」）</span><div class="seg" id="sAuto"><button data-v="1">開啟</button><button data-v="0">關閉</button></div></div>
+  <div class="seg" style="margin-bottom:12px"><button id="hpB"><svg class="ic"><use href="#i-book"/></svg>使用教學</button></div>
+  <div id="verB" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="note">版本 1.5（2026-12-24）</span><button id="upB" class="hide" style="min-height:36px;font-size:14px">檢查更新</button><a id="pvA" class="hide" href="privacy.html" target="_blank" rel="noopener" style="color:var(--mut);font-size:14px">隱私權說明</a></div>
+  <div class="opt"><span>觸控筆碰到樂譜就直接開始寫（不用先按「標註」）</span><div class="seg" id="sAuto"><button data-v="1">開啟</button><button data-v="0">關閉</button></div></div>
   <div class="opt"><span>每次進入標註時的工具</span><div class="seg" id="sStart"><button data-v="pen">一律從筆開始</button><button data-v="last">沿用上次的工具</button></div></div>
-  <div class="opt"><span>標註時，手指的動作</span><div class="seg" id="sFinger"><button data-v="erase">擦除</button><button data-v="scroll">移動頁面</button><button data-v="none">不作用</button></div></div>
-  <div class="opt"><span>畫筆只接受 Apple Pencil</span><div class="seg" id="sPen"><button data-v="1">是（防止手掌誤觸）</button><button data-v="0">否（手指也能畫）</button></div></div>
+  <div class="opt"><span>標註時，手指的動作</span><div class="seg" id="sFinger"><button data-v="erase">擦除</button><button data-v="scroll">翻頁和移動頁面</button><button data-v="none">不作用</button></div></div>
+  <div class="opt"><span>畫筆只接受觸控筆</span><div class="seg" id="sPen"><button data-v="1">是（防止手掌誤觸）</button><button data-v="0">否（手指也能畫）</button></div></div>
   <div class="opt"><span>打開樂譜或曲目單時</span><div class="seg" id="sOpen"><button data-v="last">回到上次的位置</button><button data-v="start">從頭開始</button></div></div>
   <div class="opt"><span>點一下就翻頁的範圍（紅色區域），其他地方會叫出選單</span><div class="seg" id="sZone"><button data-v="side">左右整側</button><button data-v="low">只有左下角和右下角</button></div>
    <div class="zs"><div id="zPv" aria-hidden="true"></div><div><label>寬度 <b id="zwV"></b><input type="range" id="zw" min="5" max="35" step="1"></label><label id="zhL">高度 <b id="zhV"></b><input type="range" id="zh" min="10" max="80" step="1"></label><button id="zTry">在樂譜上看實際大小</button></div></div></div>
@@ -481,6 +499,14 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
   <div id="tmL" class="lst"></div>
   <div class="row"><button class="btn" data-x>完成</button></div>
 </div></div>
+<div id="dTour" class="dlg hide"><div id="trB"></div></div>
+<div id="dHelp" class="dlg hide"><div>
+  <h3>使用教學</h3>
+  <div class="seg" style="margin:10px 0 14px"><button class="btn" id="hpP">動手練習（約 1 分鐘）</button><button id="hpT">重看開始設定</button></div>
+  <div id="hpL"></div>
+  <div class="row"><button class="btn" data-x>完成</button></div>
+</div></div>
+<div id="tut" class="hide" role="status" aria-live="polite"></div><div id="tip" class="hide" role="status"></div><div id="hov" aria-hidden="true"></div>
 <div id="dJump" class="dlg hide"><div><h3 id="juT"></h3><div id="juL" class="lst"></div><div class="row"><button data-x>關閉</button></div></div></div>
 <div id="dTxt" class="dlg hide"><div>
   <h3>文字標註</h3>
@@ -540,7 +566,7 @@ async function tx(st,mode,fn){let err;for(let i=0;i<4;i++){if(!idb)await reopen(
 const put=(st,v)=>hadDB?tx(st,'readwrite',s=>s.put(v)):(mem[st].set(v.id,v),Promise.resolve());
 const get=(st,id)=>hadDB?tx(st,'readonly',s=>s.get(id)):Promise.resolve(mem[st].get(id));
 const del=(st,id)=>hadDB?tx(st,'readwrite',s=>s.delete(id)):(mem[st].delete(id),Promise.resolve());
-const all=st=>hadDB?tx(st,'readonly',s=>s.getAll()):Promise.resolve([...mem[st].values()]);
+const all=st=>(hadDB?tx(st,'readonly',s=>s.getAll()):Promise.resolve([...mem[st].values()])).then(l=>l.filter(x=>x.id!=='practice'));
 const ls={get(k,d){try{const v=localStorage.getItem('sp_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sp_'+k,JSON.stringify(v))}catch(e){}}};
 
 /* ---------- settings ---------- */
@@ -550,7 +576,7 @@ const PAPERS=[['#ffffff','白色'],['#faf4e6','米白'],['#f3e6c8','淺黃'],['#
 const tint=c=>{if(S.paper!=='#ffffff'){const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='multiply';x.fillStyle=S.paper;x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation='source-over'}return c};
 function look(){const b=document.body;b.style.setProperty('--paper',S.paper);b.classList.toggle('fillp',S.around==='paper');b.classList.toggle('tgap',S.top==='avoid')}
 function segInit(id,key,after){const el=$(id);const sync=()=>el.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===S[key]));el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.v;ls.set('set',S);sync();after&&after()};sync()}
-segInit('sFinger','finger',applyMode);segInit('sPen','pen');segInit('sFit','fit',()=>cur&&render());segInit('sTwo','two',()=>cur&&render());segInit('sAdm','adm',()=>{fixLayer();drawLayRows();drawLayers()});segInit('sAuto','auto');segInit('sStart','start');segInit('sOpen','open',()=>drawLib());
+segInit('sFinger','finger',applyMode);segInit('sPen','pen',()=>drawFin());segInit('sFit','fit',()=>cur&&render());segInit('sTwo','two',()=>cur&&render());segInit('sAdm','adm',()=>{fixLayer();drawLayRows();drawLayers()});segInit('sAuto','auto');segInit('sStart','start');segInit('sOpen','open',()=>drawLib());
 document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.classList.add('hide')}));
 const relook=()=>{look();thB.clear();if(cur)render().then(drawZones)};$('sPaper').innerHTML=PAPERS.map(([c,n])=>`<button data-v="${c}" style="--c:${c}">${n}</button>`).join('');segInit('sPaper','paper',relook);segInit('sAround','around',relook);segInit('sTop','top',relook);look();
 segInit('sZone','zone',()=>drawZones());for(const k of['zw','zh'])$(k).oninput=e=>{S[k]=+e.target.value;ls.set('set',S);drawZones()};$('zTry').onclick=()=>{$('dSet').classList.add('hide');chrome(false);flashZones('點這裡：叫出選單')};
@@ -832,7 +858,7 @@ usePane(0);
 const focusPane=i=>{if(i<0||i===ai||!panes[i].n)return;sel=null;usePane(i);pg=panes[i].n;placeSel()};
 const paneAt=(x,y)=>panes.findIndex(p=>{if(!p.n)return false;const r=p.el.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom}),paneOf=n=>panes.findIndex(p=>p.n===+n);
 const stage=$('stage'),paper=$('paper'),B=document.body;
-const twoUp=()=>S.two==='1'&&S.fit!=='width'&&doc&&doc.numPages>1&&stage.clientWidth>stage.clientHeight*1.05;
+const twoUp=()=>S.two==='1'&&!(cur&&cur.tut)&&S.fit!=='width'&&doc&&doc.numPages>1&&stage.clientWidth>stage.clientHeight*1.05;
 function spreadOf(n){if(!twoUp())return[n];const cv=cur.lay&&cur.lay.cv;if(cv&&n===1)return[1];const a=cv?n-n%2:n-(n+1)%2;return a<doc.numPages?[a,a+1]:[a]}
 /* zm = zoom wanted, P = top-left of the page inside the stage, K = extra scale shown until the page is redrawn sharp */
 let zm=1,K=1,shown=1;const P={x:0,y:0};
@@ -989,7 +1015,7 @@ function setAnn(v,tool){if(jm)setJump(false);document.body.classList.toggle('ann
  if(!v)setTool('none');else{setTool(tool||(S.start==='pen'?'pen':(T.prev||'pen')));chrome(false);placeTb()}applyMode()}
 $('bDone').onclick=()=>setAnn(false);
 $('bAnn').onclick=()=>setAnn(!isAnn());
-function applyMode(){}
+function applyMode(){drawFin()}
 
 var topGap=()=>parseFloat(getComputedStyle($('bar')).paddingTop)||0;
 /* floating toolbar: drag the grip, or fold it away */
@@ -1018,6 +1044,9 @@ function setTool(t){if(t!==T.tool&&!['none','sel'].includes(T.tool)&&t!=='none')
 tb.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t,k=KIND[t];
  if(t===T.tool){if(k){if(panel)closePops();else openPanel(k)}return}
  setTool(t);if(t==='stamp'||t==='shape')openPanel(k)});
+function drawFin(){$('bFin').classList.toggle('hide',S.pen!=='1');$('fnL').textContent=S.finger==='erase'?'手指擦除':S.finger==='scroll'?'手指翻頁':'手指關閉';document.querySelectorAll('#sFinger button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.finger));document.querySelectorAll('#sPen button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.pen))}
+const setFin=v=>{S.finger=v;ls.set('set',S);drawFin()};
+$('bFin').onclick=()=>{setFin(S.finger==='erase'?'scroll':'erase');if(!pt)banner(S.finger==='erase'?'手指現在會擦掉標註':'手指現在用來翻頁和移動，不會擦到標註',2600)};
 $('bSwap').onclick=()=>{const p=T.prev;if(p&&p!==T.tool){const c=T.tool;setTool(p);if(!['none','sel'].includes(c))T.prev=c;saveT()}};
 function drawDots(){document.querySelectorAll('#tb [data-t]').forEach(b=>{const k=KIND[b.dataset.t],d=b.querySelector('.cd');if(d&&T[k])d.style.background=T[k].c})}
 
@@ -1237,6 +1266,15 @@ onOv('pointermove',e=>{if(drag){moveDrag(e);return}if(!act||e.pointerId!==act.id
  if(act.tool==='er'){if(act.wait){if(Math.hypot(e.clientX-act.x0,e.clientY-act.y0)<7)return;act.wait=false}for(const ev of evs){const [u,v]=uv(ev);eraseTo(u,v)}return}
  if(act.tool==='shape'){const [u,v]=uv(e);if(act.it||Math.hypot(u-act.u,v-act.v)>.012){act.it=mkShape(act.k,act.u,act.v,u,v,T.sh);live()}return}
  if(act.pen)lastPen=Date.now();act.n=(act.n||0)+1;act.t0=act.t0||e.timeStamp;act.t1=e.timeStamp;const r=ovC.getBoundingClientRect(),p=act.it.p;for(const ev of evs){act.m=(act.m||0)+1;if(ev.timeStamp<act.ts-.01){act.late=(act.late||0)+1;continue}act.ts=ev.timeStamp;if(ev.pressure>0)act.pr=1;else if(act.pr&&ev.pointerType==='pen')continue;const [u,v]=toUV(ev.clientX,ev.clientY,r);if(u!==p[p.length-2]||v!==p[p.length-1])p.push(u,v)}live()});
+const hov=$('hov'),hovOff=()=>{hov.style.display='none'};
+function hover(e){if(e.pointerType==='touch'||e.buttons||act||drag||!ann||!doc)return hovOff();const inAnn=drawing();if(!inAnn&&!(e.pointerType==='pen'&&S.auto==='1'))return hovOff();if(e.pointerType==='mouse'&&!inAnn)return hovOff();
+ const t=inAnn?T.tool:S.start==='pen'?'pen':(['pen','hl'].includes(T.prev)?T.prev:'pen'),st=hov.style;let d=0,h='',css='';
+ if(t==='pen'||t==='hl'){const x=T[t];d=Math.max(5,x.w*pageW);css=`background:${x.c};opacity:${t==='hl'?.55:.8};box-shadow:0 0 0 1px #fff,0 0 0 2px #0006`}
+ else if(t==='er'){d=T.er.r*2*pageW;css='border:1.5px solid #5d6470;background:#fff6'}
+ else if(t==='stamp'&&G[T.stamp]){const g=G[T.stamp];d=1;const k=T.st.z*pageW/1000,w=(g[3]-g[1])*k,q=(g[4]-g[2])*k;h=`<svg viewBox="${g[1]} ${g[2]} ${g[3]-g[1]} ${g[4]-g[2]}" style="width:${w}px;height:${q}px"><path fill="${T.st.c}" d="${g[0]}"/></svg>`;css=`width:${w}px;height:${q}px;border-radius:0;opacity:.5`}
+ else if(t==='shape'||t==='text'||t==='jump'){d=7;css='background:#5d6470;box-shadow:0 0 0 1.5px #fff'}
+ if(!d)return hovOff();const key=t+d+css;if(hov.k!==key){hov.k=key;hov.innerHTML=h;hov.style.cssText=`width:${d}px;height:${d}px;`+css}st.display='block';st.left=e.clientX+'px';st.top=e.clientY+'px'}
+stage.addEventListener('pointermove',hover);for(const n of['pointerdown','pointerleave','pointercancel'])stage.addEventListener(n,hovOff,true);
 function endAct(e){if(drag){endDrag(e);return}if(!act||e.pointerId!==act.id)return;if(act.wait){if(e.type==='pointerup')eraseTo(...act.at)}const a=act;if(a.pen)lastPen=Date.now();act=null;clearLive();
  if(a.tool==='er'){if(a.snapped){if(a.hitSet.size){const arr=items(T.layer);for(let i=arr.length-1;i>=0;i--)if(a.hitSet.has(arr[i])&&isBlank(arr[i]))arr.splice(i,1);drawLayers()}saveAnn()}}
  else if(a.tool==='shape'){let it=a.it;if(!it){const i=findObj(a.u,a.v,['l']);if(i>=0){select(i);return}it=mkShape(a.k,a.u,a.v,a.u+.14,a.v+(a.k==='box'||a.k==='oval'?.06:0),T.sh)}
@@ -1412,9 +1450,75 @@ addEventListener('keydown',e=>{if(e.target.matches('input:not([type=checkbox]):n
 addEventListener('keyup',e=>{if(!(NEXT.includes(e.key)||PREV.includes(e.key)))return;if(pedalDown){e.preventDefault();pedalEnd()}});
 addEventListener('blur',pedalEnd);
 
+/* ---------- first use ----------
+   tour = {s: step to continue with, done, old: was here before there was a tour, seen: tips already shown} */
+const TR=Object.assign({s:'',done:0,seen:{}},ls.get('tour',{})),saveTR=()=>ls.set('tour',TR),UA=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),pad=ios&&!/iPhone|iPod/.test(UA),droid=/Android/.test(UA),inApp=/\bLine\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(UA),homeApp=matchMedia('(display-mode:standalone)').matches||matchMedia('(display-mode:fullscreen)').matches||navigator.standalone===true,X=window.SCORE_CLOUD;
+let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
+const ic=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
+const DBXHOW=`<ol><li>在電腦或 iPad 打開 <b>Dropbox</b>，找到你放樂譜的資料夾。</li><li>選取裡面的 PDF，或整個資料夾，按「<b>複製</b>」或「<b>移動</b>」。</li><li>目的地選 <b>應用程式 → 樂譜閱讀器 → 樂譜</b>（英文介面是 Apps）。</li><li>回到這裡等大約 2 分鐘，樂譜會自動出現。</li></ol><p class="why">「複製」會保留原本的檔案，但占兩份空間；「移動」不會多占空間。子資料夾會變成 App 裡的分類。樂譜很多時會先列出清單，點開哪一份才下載哪一份。</p>`;
+const PDFHOW='按下面的按鈕，從「檔案」一次勾選多份 PDF。LINE 傳來的樂譜，先在 LINE 按分享，存到「檔案」。';
+const flow=()=>['hi',...(!window.claude&&inApp?['ext']:[]),...(!window.claude&&!homeApp&&(ios||droid)&&!inApp?['home']:[]),...(X&&X.ready?['cloud']:[]),'pdf','try'];
+function tour(st){TR.s=st;saveTR();const L=flow();if(!L.includes(st)){tour(L[1]||'try');return}const nx=L[L.indexOf(st)+1],on=X&&X.on,url=location.origin+location.pathname;let h='',foot='';
+ const main=(t,k=nx)=>`<button class="btn" data-go="${k}">${t}</button>`,skip='<button data-go="end">先跳過</button>';
+ if(st==='hi'){h=`<h3>歡迎使用樂譜閱讀器</h3><p>把 PDF 樂譜放進來，就能翻頁、寫標註、排曲目單。</p><p>先花幾分鐘設定好，再用一份練習譜試一遍。中途離開也沒關係，下次會接著做。</p>`;foot=skip+main('開始')}
+ if(st==='ext'){h=`<h3>請改用${ios?' Safari ':'瀏覽器'}打開</h3><p>你現在是在其他 App 裡面看這個網頁，這裡不能加到主畫面，也可能無法登入雲端。</p><p><a class="btn" href="${url}?openExternalBrowser=1" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none">用瀏覽器打開</a></p><p class="why">沒有反應的話，複製網址，再貼到${ios?' Safari':'瀏覽器'}。</p>`;foot='<button data-go="copy">複製網址</button>'}
+ if(st==='home'){h=`<h3>加到主畫面</h3>`+(ios?`<ol><li>按 Safari 的分享按鈕 ${ic('share')}（看不到的話，先按「⋯」）。</li><li>往下找，選「<b>加入主畫面</b>」。</li><li>「以網頁 App 打開」保持開啟，按「加入」。</li><li>回到主畫面，從<b>樂譜閱讀器的圖示</b>打開，繼續下一步。</li></ol>`:ask?'<p>按下面的按鈕，把它裝到主畫面。</p>':'<ol><li>打開瀏覽器的選單「⋮」。</li><li>選「加到主畫面」或「安裝應用程式」。</li><li>從主畫面的圖示打開。</li></ol>')+`<div class="warn"><b>先加到主畫面，再放樂譜。</b>主畫面的圖示和${ios?' Safari ':'瀏覽器'}各自存資料，在這裡放的樂譜，從圖示打開會看不到。</div>`+(ios&&/CriOS|FxiOS|EdgiOS/.test(UA)?'<p class="why">建議用 Safari 打開這個網頁再加入。</p>':'');foot=main('先在這裡試用')+(ask?'<button class="btn" data-go="inst">安裝</button>':'');if(!ask)foot=foot.replace('class="btn"','')}
+ if(st==='cloud'){if(on){h=`<h3>已連接 ${esc(X.name)}</h3><p>樂譜和標註會自動存到你自己的 ${esc(X.name)}，換一台裝置連同一個帳號就會出現。</p>`;foot=main('下一步')}
+  else{h=`<h3>樂譜要存在哪裡？</h3><p>連接你自己的雲端，標註才有備份，換裝置也不會不見。</p><div class="big1">`+X.list.map(c=>c.id==='dropbox'?`<button data-c="dropbox"><b>Dropbox</b><small>適合樂譜多的人：可以把整個資料夾一次放進來。連接一次就好。</small></button>`:`<button data-c="${c.id}"><b>${esc(c.name)}</b><small>用 Google 帳號就能連。樂譜要從 App 裡匯入，大約每小時要點一次重新連線。</small></button>`).join('')+`<button data-go="${nx}"><b>先不要連接</b><small>只存在這台裝置。刪除主畫面的圖示，樂譜和標註就會消失。之後可以到設定連接。</small></button></div><p class="why">App 只能讀寫它自己的資料夾，看不到你雲端裡的其他檔案。能連接的人數有限，請不要把這個網址公開轉貼。</p>`;foot=skip}}
+ if(st==='pdf'){h=`<h3>放進你的樂譜</h3>`+(on==='dropbox'?`<p><b>已經有很多樂譜？</b>用 Dropbox 一次放進來最快：</p>${DBXHOW}<p><b>只有幾份？</b>按「選 PDF」直接匯入。</p>`:`<p>${PDFHOW}</p>`+(X&&X.ready&&!on?'<div class="warn">你還沒有連接雲端。請記得偶爾到設定按「匯出備份」。</div>':''));foot=(on==='dropbox'?'<button data-go="dbx">打開 Dropbox</button>':'')+'<button data-go="imp">選 PDF</button>'+main('下一步')}
+ if(st==='try'){h=`<h3>動手練習一次</h3><p>用一首兩頁的〈快樂頌〉，試翻頁、寫標註和手指的用法，大約 1 分鐘。</p><p class="why">練習譜用完會自動移除，不會存到你的雲端。之後想再練，到「設定 → 使用教學」。</p>`;foot='<button data-go="end">以後再說</button><button class="btn" data-go="play">開始練習</button>'}
+ $('trB').innerHTML=h+`<div class="row">${foot}</div>`;$('trB').scrollTop=0;$('dTour').classList.remove('hide')}
+const tourEnd=()=>{TR.done=1;TR.s='';saveTR();$('dTour').classList.add('hide')};
+$('dTour').addEventListener('click',async e=>{if(e.target===$('dTour')){e.stopImmediatePropagation();$('dTour').classList.remove('hide');return}const c=e.target.closest('[data-c]');if(c){TR.s='cloud';saveTR();X.link(c.dataset.c);return}const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;
+ if(g==='end')tourEnd();else if(g==='play'){tourEnd();practice()}else if(g==='imp')$('fImp').click();else if(g==='dbx')open('https://www.dropbox.com/home','_blank','noopener');
+ else if(g==='copy'){try{await navigator.clipboard.writeText(location.origin+location.pathname);b.textContent='已複製'}catch(_){await confirmBox('網址','長按下面的網址複製。',true,location.origin+location.pathname)}}
+ else if(g==='inst'){const a=ask;ask=null;if(a){a.prompt();await a.userChoice.catch(()=>{});tour('home')}}else tour(g)});
+/* ---------- practice: each step watches for the real action */
+let pt=null;const strokes=()=>{let n=0;if(ann)for(const L of['shared','personal'])for(const p in ann[L])n+=ann[L][p].filter(i=>i.t==='s').length;return n};
+const PS=[
+ {t:'翻頁',d:'手指往左滑，或點一下樂譜的右邊緣，翻到第 2 頁。',ok:()=>pg===2},
+ {t:'叫出選單',d:'點一下樂譜中間，上面會出現選單。平常 5 秒沒有動作就會自動收起來。',in:()=>chrome(false),ok:()=>B.classList.contains('chrome')},
+ {t:'放大和縮小',d:'兩指張開放大，再捏回整頁。',ok:()=>{const z=shown*K;if(z>1.15&&!pt.big){pt.big=1;$('tutD').textContent='很好，再用兩指捏回整頁。'}return pt.big&&z<=1.05&&!pinch}},
+ {t:'寫幾筆',d:()=>S.auto==='1'?'用筆直接寫在樂譜上，不用先按任何按鈕。寫 2 筆以上。':'點一下中間叫出選單，按「標註」，再用筆寫 2 筆以上。',in:()=>{pt.n=strokes();pt.fg=0},ok:()=>{if(pt.fg>=3&&S.pen==='1'&&!pt.alt){pt.alt=1;$('tutX').innerHTML='<p class="s">筆寫不出來？有些筆會被 iPad 當成手指。</p><div class="seg"><button data-p="fing">改成手指也能寫</button></div>'}return strokes()>=pt.n+2&&!act}},
+ {t:'換顏色和粗細',d:'工具列的「筆」再點一次，就能換顏色和粗細。試著換一個。其他工具也是這樣。',in:()=>{if(T.mini){T.mini=false}setAnn(true,'pen');pt.st=JSON.stringify(T.pen)},ok:()=>JSON.stringify(T.pen)!==pt.st,wait:900},
+ {t:'手指可以幫忙',skip:()=>S.pen!=='1',d:'用筆寫的時候，手指能做另一件事。兩種都試試看，留下你習慣的：',in:()=>{if(!isAnn())setAnn(true,'pen');closePops();finCard()},ok:()=>pt.fin},
+ {t:'復原',d:'寫錯或擦錯了，按工具列的「復原」退回一步。',skip:()=>!undoS.length,in:()=>{if(!isAnn())setAnn(true,'pen');pt.u=undoS.length},ok:()=>undoS.length<pt.u},
+ {t:'完成標註',d:'按工具列最上面的「完成」，就回到看譜。標註會自動儲存。',in:()=>{if(!isAnn())setAnn(true,'pen')},ok:()=>!isAnn()}];
+function finCard(){const v=S.finger;$('tutX').innerHTML=`<div class="seg"><button data-p="erase" class="${v==='erase'?'on':''}">擦除</button><button data-p="scroll" class="${v==='scroll'?'on':''}">翻頁</button><button data-p="none" class="${v==='none'?'on':''}">不作用</button></div><p style="margin-top:8px">${v==='erase'?'用手指劃過剛剛寫的筆跡，就會擦掉。適合邊寫邊改。':v==='scroll'?'手指左右滑可以翻頁，不會擦到標註。適合一次標很多頁。':'手指碰到樂譜沒有反應。適合手掌常碰到螢幕的人。'}</p><p class="s">以後按工具列的「手指」可以隨時切換擦除和翻頁。</p><div class="seg"><button class="btn" data-p="fin">就用這個</button></div>`}
+async function practice(){try{let d=pt&&pt.pdf;const q=await fetch('practice.pdf');if(!q.ok)throw Error('HTTP '+q.status);d=await q.arrayBuffer();await clearPractice();await put('pdfs',{id:'practice',data:d});await put('scores',{id:'practice',title:'練習：快樂頌',pages:2,added:Date.now(),tut:1});['dHelp','dSet','dTour'].forEach(i=>$(i).classList.add('hide'));curSet=null;pt={i:-1};await openScore('practice',{page:1,quiet:true});if(!doc)throw Error('打不開');ptNext();clearInterval(practice.t);practice.t=setInterval(ptLook,150)}catch(e){pt=null;banner('練習譜沒有載入：'+e.message)}}
+async function clearPractice(){for(const t of['scores','ann','pdfs'])await del(t,'practice');dirtyA.delete('practice');for(const k of['zoom','last']){const o=ls.get(k,{});if(o.practice){delete o.practice;ls.set(k,o)}}}
+function ptNext(){pt.lock=0;pt.alt=0;do pt.i++;while(PS[pt.i]&&PS[pt.i].skip&&PS[pt.i].skip());const s=PS[pt.i],el=$('tut');el.classList.remove('hide','ok');
+ if(!s){pt.end=1;el.innerHTML='<div class="hd"><b>練習完成</b></div><p>其他功能用到時，App 會再提示你。隨時可以到「設定 → 使用教學」重看。</p><div class="row"><button data-p="lib">回到樂譜庫</button><button class="btn" data-p="imp">匯入我的樂譜</button></div>';return}
+ el.innerHTML=`<div class="bar"><i style="width:${pt.i/PS.length*100}%"></i></div><div class="hd"><b>${s.t}</b><span>${pt.i+1} / ${PS.length}</span></div><p id="tutD">${typeof s.d==='function'?s.d():s.d}</p><div id="tutX"></div><div class="row"><button data-p="quit">結束練習</button><button data-p="skip">跳過這步</button></div>`;if(s.in)s.in()}
+function ptLook(){if(!pt){clearInterval(practice.t);return}if(!cur||cur.id!=='practice'){ptEnd();return}const s=PS[pt.i];if(!s||pt.lock||!doc)return;if(s.ok()){pt.lock=1;$('tut').classList.add('ok');const i=pt.i;setTimeout(()=>{if(pt&&pt.i===i)ptNext()},s.wait||650)}}
+async function ptEnd(imp){if(!pt)return;pt=null;clearInterval(practice.t);$('tut').classList.add('hide');if(cur&&cur.id==='practice')showView(false);clearTimeout(saveT2);saveT2=null;setTimeout(()=>clearPractice().then(()=>loadLib()),400);if(imp)tour('pdf')}
+$('tut').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||!pt)return;const p=b.dataset.p;if(p==='quit'||p==='lib')ptEnd();else if(p==='imp')ptEnd(true);else if(p==='skip')ptNext();else if(p==='fin')pt.fin=1;else if(p==='fing'){S.pen='0';ls.set('set',S);drawFin();if(!isAnn())setAnn(true,'pen');$('tutX').innerHTML='<p class="s">好了，現在用筆或手指都能寫。翻頁和移動請用兩指，或先按「完成」。</p>'}else{setFin(p);finCard()}};
+document.addEventListener('pointerdown',e=>{if(pt&&e.pointerType==='touch'&&PS[pt.i]&&PS[pt.i].t==='寫幾筆'&&e.target.closest('#view'))pt.fg++},true);
+/* ---------- one-time hints, only for people who came in through the tour */
+const TIPS={tag:'樂譜變多了。長按一份，或按「選取」一次選多份，就能貼標籤分類。',two:'橫放時會一次顯示兩頁。想改成一頁，到「設定 → iPad 橫放時」。',mark:'這份頁數比較多。按上面的「頁面」可以替段落做標記，點一下就跳過去。',pedal:'踏板可以翻頁了。踏到最後一頁，曲目單會自動接下一首。',set:'把一場演出的曲子排成曲目單，翻到最後一頁就會自動接下一首。'};
+function tip(k){if(!TR.done||TR.old||TR.seen[k]||pt||!$('tip').classList.contains('hide')||document.querySelector('.dlg:not(.hide)'))return;TR.seen[k]=1;saveTR();$('tip').innerHTML=`<p>${TIPS[k]}</p><button>知道了</button>`;$('tip').classList.remove('hide')}
+$('tip').onclick=e=>{if(e.target.closest('button'))$('tip').classList.add('hide')};
+setInterval(()=>{if(!TR.done||TR.old||pt)return;if(cur&&doc&&!isAnn()){if(twoUp())tip('two');else if(doc.numPages>=8&&!(cur.bm||[]).length)tip('mark')}else if(!cur){if(libTab==='l')tip('set');else if(scores.length>=10&&!allTags().length&&!pick)tip('tag')}},4000);
+/* ---------- help */
+const QA=[
+ ['一次放進很多樂譜（Dropbox）',DBXHOW+'<p>原本用其他看譜 App 的人，先從那個 App 把樂譜匯出成 PDF，存到 Dropbox 或「檔案」。</p>'],
+ ['選單不見了','<p>點一下樂譜中間就會出現。5 秒沒有動作會自動收起來。</p>'],
+ ['從圖示打開是空的','<p>主畫面的圖示和 Safari 各自存資料。請從圖示打開，再連接同一個雲端帳號，樂譜和標註就會下載回來。如果之前只存在 Safari 裡，先在 Safari 到設定「匯出備份」，再到圖示裡「從備份還原」。</p>'],
+ ['換新 iPad，或要用第二台','<p>在新的裝置加到主畫面，連接同一個 Dropbox 或 Google 帳號，等它同步完成。沒有連接雲端的人，用「匯出備份」和「從備份還原」。</p>'],
+ ['手指要擦除還是翻頁','<p>標註的時候，手指預設是擦除。按工具列的「手指擦除／手指翻頁」可以隨時切換；想完全關掉，到「設定 → 標註時，手指的動作」。沒有在標註時，手指一律是翻頁。</p>'],
+ ['筆寫不出來','<p>大部分標示 iPad 專用的主動式觸控筆，例如 Apple Pencil 和 Logitech Crayon，可以直接寫。橡膠頭或圓盤頭的筆會被當成手指，請到設定把「畫筆只接受觸控筆」改成「否」。</p>'],
+ ['筆靠近時看不到落筆位置','<p>這要筆和 iPad 都支援「懸停」才會出現，例如 M2 之後的 iPad Pro 和 iPad Air、iPad mini（A17 Pro），搭配 Apple Pencil Pro、第 2 代或 USB-C 款。不支援也能正常書寫。</p>'],
+ ['沒有網路可以用嗎','<p>可以。標示「可離線」的樂譜沒有網路也能看和寫，連上網路後會自動同步。演出前請先打開要用的樂譜，或把它們排進曲目單，確認已經下載。</p>'],
+ ['Google 雲端硬碟一直要重新連線','<p>Google 對這類網頁的授權大約一小時會到期，點上方的「要重新連線」就好。沒有重新連線也能看譜和寫標註，連上後會補傳。</p>'],
+ ['刪除樂譜會怎樣','<p>有連接雲端時，在 App 裡刪除樂譜，雲端裡那份 PDF 和標註也會一起刪除。想保留檔案，請先另外存一份。</p>']];
+$('hpL').innerHTML=QA.map(q=>`<details><summary>${q[0]}</summary>${q[1]}</details>`).join('')+(window.claude?'':'<p style="margin-top:14px"><a href="guide.html" target="_blank" rel="noopener" style="color:inherit">打開圖文教學（可以分享給團員）</a></p>');
+$('hpB').onclick=()=>{$('dSet').classList.add('hide');$('dHelp').classList.remove('hide')};$('hpP').onclick=()=>practice();$('hpT').onclick=()=>{$('dHelp').classList.add('hide');tour('hi')};$('emT').onclick=()=>tour('hi');
+/* starts by itself only for someone who has nothing here yet */
+async function firstUse(){drawFin();await clearPractice();for(let i=0;X&&!X.up&&i<60;i++)await new Promise(r=>setTimeout(r,150));if(TR.done)return;if(!TR.s&&(scores.length||sets.length||X&&X.on||ls.get('hint3',0))){TR.done=TR.old=1;saveTR();return}if(cur)return;tour(TR.s==='home'&&homeApp?'cloud':TR.s||'hi')}
+
 B.classList.toggle('low',S.zone==='low');
 /* boot */
-(async()=>{syShow('連線中…');if(!await openDB())await openDB();if(!idb)banner('這個瀏覽器不能長期儲存資料，關閉頁面後樂譜會消失');if(!pdfOK)banner('PDF 元件沒有載入，請重新整理頁面');await loadLib();try{for(const a of await all('ann')){normAnn(a);if(moveJumps(a))await put('ann',a)}await fixThumbs();drawLib()}catch(e){console.warn(e)}startSync()})();
+(async()=>{syShow('連線中…');if(!await openDB())await openDB();if(!idb)banner('這個瀏覽器不能長期儲存資料，關閉頁面後樂譜會消失');if(!pdfOK)banner('PDF 元件沒有載入，請重新整理頁面');await loadLib();try{for(const a of await all('ann')){normAnn(a);if(moveJumps(a))await put('ann',a)}await fixThumbs();drawLib()}catch(e){console.warn(e)}startSync();firstUse()})();
 window.claude?.hot?.snapshot?.(()=>({id:cur&&cur.id,pg,set:curSet}));
 window.claude?.hot?.ready?.(d=>{if(d&&d.id){curSet=d.set||null;openScore(d.id).then(()=>{if(d.pg&&doc&&d.pg<=doc.numPages&&d.pg!==pg){pg=d.pg;render()}})}});
 }

@@ -143,6 +143,8 @@ let use = null, useAt = 0;
   /* for when the page cannot send the person back: a code to copy */
   async code(h) { const u = await authUrl(false), a = await h.ask('用授權碼連接', '按「確定」會打開 Dropbox。同意之後會看到一串授權碼，複製它，再回到這裡貼上。'); if (!a) return; window.open(u, '_blank');
     const c = await h.ask('貼上授權碼', '把 Dropbox 顯示的授權碼貼在這裡：', true); if (!c) return; try { await finish(c.trim(), false); h.pick('dropbox'); location.reload() } catch (e) { h.say('授權碼不正確或過期了，請再試一次（' + e.message + '）') } },
-  async open(h) { H = h; C = Object.assign({ cursor: '', docs: {}, pdfs: {}, seen: {} }, await h.get('dbx')); if (C.ver !== 2) { C.ver = 2; C.cursor = '' } },
+  async open(h) { H = h; C = Object.assign({ cursor: '', docs: {}, pdfs: {}, seen: {} }, await h.get('dbx')); if (C.ver !== 2) { C.ver = 2; C.cursor = '' }
+    /* the folder people drop their own PDFs into should be there from the start */
+    if (!C.mk) { const c = C, ok = () => { c.mk = 1 }; call('files/create_folder_v2', { path: '/樂譜' }).then(ok, e => { if (e.code === 'conflict') ok() }) } },
   async close(h) { H = h; loop++; onSnap = null; call('auth/token/revoke').catch(() => {}); await wait(50); lsSet('dbx_r', null); access = null; C = null; clearTimeout(saveT); await h.set('dbx', null) } };
 })();
