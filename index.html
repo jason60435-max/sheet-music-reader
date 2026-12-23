@@ -59,6 +59,7 @@ svg.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-wid
  <symbol id="i-rr" viewBox="0 0 24 24"><path d="M20 4v6h-6M19.4 10A8 8 0 1 0 20 14"/></symbol>
  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></symbol>
+ <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="6.500" r="2.700"/><circle cx="6" cy="17.500" r="2.700"/><path d="M8.300 8 20 17.500M8.300 16 20 6.500"/></symbol>
  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 11.5V5a1.5 1.5 0 0 1 3 0v5.5m0-1.2a1.5 1.5 0 0 1 3 0v1.7m0-.7a1.5 1.5 0 0 1 3 0V15c0 3.600-2.300 6-5.700 6-2.400 0-3.900-1-5.100-3l-2.600-4.400a1.500 1.500 0 0 1 2.500-1.600L9 13.500"/></symbol>
  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 14.500V3.500m-3.700 3.300L12 3.300l3.700 3.500M8 10H6.500A1.500 1.500 0 0 0 5 11.500v7A1.500 1.500 0 0 0 6.500 20h11a1.500 1.500 0 0 0 1.500-1.500v-7a1.500 1.500 0 0 0-1.500-1.500H16"/></symbol>
  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.7 6.7a1.4 1.4 0 0 1-2 0z"/><circle cx="8" cy="8" r="1.3"/></symbol>
@@ -197,6 +198,8 @@ body.ann.tbr #eL{left:10px}body.ann.tbr #eR{left:70px;right:auto}
 #dTour .big1{display:flex;flex-direction:column;gap:10px;margin:14px 0}#dTour .big1 button{flex-direction:column;align-items:flex-start;text-align:start;padding:12px 14px;gap:2px;height:auto;white-space:normal}#dTour .big1 b{font-size:17px}#dTour .big1 small{font-size:14px;opacity:.75;line-height:1.5}
 .warn{background:light-dark(#fff3e0,#3a2c14);border:1px solid light-dark(#f0c98a,#6b5120);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.55;margin:12px 0}
 #dHelp details{border-top:1px solid var(--line);padding:2px 0}#dHelp summary{cursor:pointer;padding:12px 0;font-weight:500;font-size:16px}#dHelp details p,#dHelp details li{font-size:15px}#dHelp details p{margin:0 0 10px}
+#ctG{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));max-height:44vh}#ctG button{border-width:2px;position:relative}#ctG button.st{border-color:var(--acc)}#ctG button.no{opacity:.4}#ctG em{position:absolute;left:0;top:0;font-style:normal;font-size:13px;font-weight:500;background:var(--acc);color:#fff;padding:1px 9px;border-radius:9px 0 9px 0}
+#ctL{max-height:26vh;margin:10px 0}#ctL>div{display:flex;align-items:center;gap:8px}#ctL input{flex:1;min-width:0}#ctL .n{min-width:1.6em;color:var(--mut)}#ctL small{white-space:nowrap;color:var(--mut);font-variant-numeric:tabular-nums}#ctL .no input,#ctL .no small{opacity:.4;text-decoration:line-through}#ctL button{min-height:40px;font-size:14px}
 #hov{position:fixed;z-index:6;pointer-events:none;transform:translate(-50%,-50%);border-radius:50%;box-sizing:border-box;display:none}#hov svg{width:100%;height:100%;display:block;overflow:visible}
 #hint{position:absolute;inset:0;z-index:7;display:grid;place-items:center;pointer-events:none;animation:fade 3.4s ease forwards;background:#0008;color:#fff;font-weight:700;font-size:18px;text-align:center}
 .zn{position:absolute;bottom:0;display:grid;place-items:center;overflow:hidden;color:#fff;font-weight:700;background:#e5482cc0;outline:1px solid #fff8;outline-offset:-1px}
@@ -403,7 +406,7 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
 <div id="dSet" class="dlg hide"><div>
   <h3>設定</h3>
   <div class="seg" style="margin-bottom:12px"><button id="hpB"><svg class="ic"><use href="#i-book"/></svg>使用教學</button></div>
-  <div id="verB" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="note">版本 1.5（2026-12-24）</span><button id="upB" class="hide" style="min-height:36px;font-size:14px">檢查更新</button><a id="pvA" class="hide" href="privacy.html" target="_blank" rel="noopener" style="color:var(--mut);font-size:14px">隱私權說明</a></div>
+  <div id="verB" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="note">版本 1.6（2026-12-24）</span><button id="upB" class="hide" style="min-height:36px;font-size:14px">檢查更新</button><a id="pvA" class="hide" href="privacy.html" target="_blank" rel="noopener" style="color:var(--mut);font-size:14px">隱私權說明</a></div>
   <div class="opt"><span>觸控筆碰到樂譜就直接開始寫（不用先按「標註」）</span><div class="seg" id="sAuto"><button data-v="1">開啟</button><button data-v="0">關閉</button></div></div>
   <div class="opt"><span>每次進入標註時的工具</span><div class="seg" id="sStart"><button data-v="pen">一律從筆開始</button><button data-v="last">沿用上次的工具</button></div></div>
   <div class="opt"><span>標註時，手指的動作</span><div class="seg" id="sFinger"><button data-v="erase">擦除</button><button data-v="scroll">翻頁和移動頁面</button><button data-v="none">不作用</button></div></div>
@@ -467,7 +470,7 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
   <div class="row" style="justify-content:stretch;flex-wrap:nowrap;margin:0"><input id="mkN" aria-label="標記名稱" style="flex:1" maxlength="30"><button id="mkDel" aria-label="移除標記"><svg class="ic"><use href="#i-trash"/></svg></button><button class="btn" id="mkOk" style="white-space:nowrap">標記這一頁</button></div>
   <div class="seg qk" id="mkQ"></div>
   <div id="mkL" class="lst"></div>
-  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px"><span class="note" style="flex:1 1 90px">點預覽圖跳頁</span><button id="pgJ" style="font-size:14px"><svg class="ic"><use href="#i-jump"/></svg>放跳頁按鈕</button><button id="pgE" style="font-size:14px"><svg class="ic"><use href="#i-crop"/></svg>調整頁面</button><button id="pgX" style="font-size:14px"><svg class="ic"><use href="#i-import"/></svg>匯出 PDF</button></div>
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px"><span class="note" style="flex:1 1 90px">點預覽圖跳頁</span><button id="pgC" style="font-size:14px"><svg class="ic"><use href="#i-cut"/></svg>切譜</button><button id="pgJ" style="font-size:14px"><svg class="ic"><use href="#i-jump"/></svg>放跳頁按鈕</button><button id="pgE" style="font-size:14px"><svg class="ic"><use href="#i-crop"/></svg>調整頁面</button><button id="pgX" style="font-size:14px"><svg class="ic"><use href="#i-import"/></svg>匯出 PDF</button></div>
   <button id="pgCv" style="font-size:14px;margin-top:8px"></button>
   <div id="pgG" class="thg"></div>
   <div class="row"><button data-x>關閉</button></div>
@@ -478,6 +481,14 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
   <div class="opt" id="jpMw"><span>或選已標記的頁面</span><div class="seg qk" id="jpM"></div></div>
   <div class="opt"><span>按鈕上的字（可不填）</span><input id="jpL" maxlength="24" placeholder="不填就顯示「第幾頁」"><div class="seg qk" id="jpQ"></div></div>
   <div class="row"><button data-x>取消</button><button class="btn" id="jpOk">確定</button></div>
+</div></div>
+<div id="dCut" class="dlg hide"><div style="width:min(760px,100%)">
+  <h3>切譜</h3>
+  <p class="note" style="font-size:15px;margin:0 0 8px">點一頁，就從那一頁開始新的一份；再點一次取消。標註會跟著各自的頁面，原本的樂譜不會改動。</p>
+  <div class="seg" id="ctQ"></div>
+  <div id="ctG" class="thg"></div>
+  <div id="ctL" class="lst"></div>
+  <div class="row"><button data-x>取消</button><button class="btn" id="ctOk"></button></div>
 </div></div>
 <div id="dEx" class="dlg hide"><div>
   <h3>匯出含標註的 PDF</h3>
@@ -530,6 +541,7 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
     <button id="mAdd">加入曲目單</button>
     <button id="mTag">標籤</button>
     <button id="mLay">調整頁面（裁邊、旋轉）</button>
+    <button id="mCut">切譜（分成幾份）</button>
     <button id="mEx">匯出含標註的 PDF</button>
     <button id="mRen">重新命名</button>
     <button id="mFn" style="white-space:normal;height:auto;overflow-wrap:anywhere"></button>
@@ -562,9 +574,12 @@ const reopen=()=>opening||(opening=openDB().finally(()=>{opening=null}));
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function txOnce(st,mode,fn){return new Promise((res,rej)=>{const t=idb.transaction(st,mode);const out=fn(t.objectStore(st));t.oncomplete=()=>res(out instanceof IDBRequest?out.result:out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('儲存中斷'))})}
 async function tx(st,mode,fn){let err;for(let i=0;i<4;i++){if(!idb)await reopen();if(idb){const d=idb;try{return await txOnce(st,mode,fn)}catch(e){err=e;if(e&&(e.name==='QuotaExceededError'||e.name==='DataCloneError'))break;try{d.close()}catch(_){}if(idb===d)idb=null}}await wait(150*(i+1))}
- if(err&&err.name==='QuotaExceededError')throw new Error('iPad 的儲存空間不足');throw new Error('暫時無法存取這台裝置的資料庫，請重新整理頁面再試一次')}
+ if(err&&err.name==='QuotaExceededError')throw new Error('這台裝置的儲存空間不足');throw new Error('暫時無法存取這台裝置的資料庫，請重新整理頁面再試一次')}
 const put=(st,v)=>hadDB?tx(st,'readwrite',s=>s.put(v)):(mem[st].set(v.id,v),Promise.resolve());
 const get=(st,id)=>hadDB?tx(st,'readonly',s=>s.get(id)):Promise.resolve(mem[st].get(id));
+/* Chrome refuses a value of more than 127 MB unless it is a Blob; Safari has trouble with Blobs, so there they are only the second try */
+const putPdf=async v=>{const big=v.data.byteLength>1e8,blob=()=>put('pdfs',{...v,data:new Blob([v.data])});if(!big)return put('pdfs',v);if(!ios)return blob();try{return await put('pdfs',v)}catch(e){if(/空間/.test(e.message))throw e;return blob()}};
+const getPdf=async id=>{const f=await get('pdfs',id);if(f&&f.data instanceof Blob)f.data=await f.data.arrayBuffer();return f};
 const del=(st,id)=>hadDB?tx(st,'readwrite',s=>s.delete(id)):(mem[st].delete(id),Promise.resolve());
 const all=st=>(hadDB?tx(st,'readonly',s=>s.getAll()):Promise.resolve([...mem[st].values()])).then(l=>l.filter(x=>x.id!=='practice'));
 const ls={get(k,d){try{const v=localStorage.getItem('sp_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sp_'+k,JSON.stringify(v))}catch(e){}}};
@@ -582,6 +597,8 @@ const relook=()=>{look();thB.clear();if(cur)render().then(drawZones)};$('sPaper'
 segInit('sZone','zone',()=>drawZones());for(const k of['zw','zh'])$(k).oninput=e=>{S[k]=+e.target.value;ls.set('set',S);drawZones()};$('zTry').onclick=()=>{$('dSet').classList.add('hide');chrome(false);flashZones('點這裡：叫出選單')};
 $('bSet').onclick=()=>{$('dSet').classList.remove('hide');drawZones();syUsage()};
 function confirmBox(t,m,withInput,val){return new Promise(res=>{$('cfT').textContent=t;$('cfM').textContent=m||'';const i=$('cfIn');i.classList.toggle('hide',!withInput);i.value=val||'';$('dCf').classList.remove('hide');if(withInput)setTimeout(()=>i.focus(),50);const done=v=>{$('dCf').classList.add('hide');$('cfOk').onclick=null;$('dCf').onclick=null;res(v)};$('cfOk').onclick=()=>done(withInput?i.value.trim():true);$('dCf').onclick=e=>{if(e.target===$('dCf')||e.target.closest('[data-x]'))done(null)}})}
+/* the same box when there is nothing to decide */
+const tell=(t,m)=>{const x=$('dCf').querySelector('[data-x]');x.classList.add('hide');return confirmBox(t,m).finally(()=>x.classList.remove('hide'))};
 function banner(m,ms=7000){const b=$('banner');b.textContent=m;b.classList.remove('hide');clearTimeout(banner.t);banner.t=setTimeout(()=>b.classList.add('hide'),ms)}
 
 /* ---------- library ---------- */
@@ -659,18 +676,21 @@ function drawLib(){const q=$('q').value.trim().toLowerCase(),isS=libTab==='s';do
  const dir=drawDirs();$('empty').classList.toggle('hide',!isS||scores.length>0);$('q').placeholder=isS?'搜尋曲名或標籤':'搜尋曲目單';
  if(isS){const base=scores.filter(s=>(q||dirMatch(s,dir))&&hits(s,q));if(scores.length)drawTags(base);const L=sorted(base.filter(s=>pass(s)),'s');libIds=L.map(s=>s.id);
   $('libNote').innerHTML=q||tagOn()?`符合 ${L.length} 份<button>清除篩選</button>`:pick?'點選要一起處理的樂譜，選好後按下面的按鈕。':'長按樂譜可以重新命名、貼標籤、加入曲目單或刪除。';
-  $('grid').innerHTML=L.map(s=>`<button class="card${s.nd?' away':''}" data-id="${esc(s.id)}"><span class="th">${thumbOf(s)}</span><b>${esc(s.title)}</b>${tagsOf(s).length?`<span class="tgs">${tagsOf(s).map(t=>`<i>${esc(t)}</i>`).join('')}</span>`:''}<small>${s.nd?(window.SCORE_CLOUD?'在雲端':'等待下載'):(s.pages||'?')+' 頁'+(window.SCORE_CLOUD?'・可離線':'')}</small></button>`).join('')||(scores.length?'<p class="note" style="grid-column:1/-1;font-size:15px">找不到符合的樂譜。</p>':'');drawPick()}
+  $('grid').innerHTML=L.map(s=>`<button class="card${s.nd?' away':''}" data-id="${esc(s.id)}"><span class="th">${thumbOf(s)}</span><b>${esc(s.title)}</b>${tagsOf(s).length?`<span class="tgs">${tagsOf(s).map(t=>`<i>${esc(t)}</i>`).join('')}</span>`:''}<small>${s.size>maxMB()*MB?'太大，打不開・'+mbOf(s.size):s.nd?(window.SCORE_CLOUD?'在雲端'+(s.size>100*MB?'・'+mbOf(s.size):''):'等待下載'):(s.pages||'?')+' 頁'+(window.SCORE_CLOUD?'・可離線':'')}</small></button>`).join('')||(scores.length?'<p class="note" style="grid-column:1/-1;font-size:15px">找不到符合的樂譜。</p>':'');drawPick()}
  else{drawPick();$('sets').innerHTML=sorted(sets.filter(s=>s.name.toLowerCase().includes(q)),'l').map(s=>{const it=s.items.filter(scoreOf),l=lastIn(s);return`<div class="setc" data-id="${esc(s.id)}"><div class="ths">${it.slice(0,4).map(i=>`<span class="th">${thumbOf(scoreOf(i))}</span>`).join('')}</div><div class="tx"><b>${esc(s.name)}</b><small>${it.length} 首${it.length?'：'+esc(it.map(i=>scoreOf(i).title).join('、')):''}</small>${l?`<small class="lst1">上次停在：${esc(scoreOf(l.id).title)}，第 ${l.pg} 頁</small>`:''}</div><button class="btn" data-a="play" ${it.length?'':'disabled'}><svg class="ic"><use href="#i-play"/></svg>${l&&S.open==='last'?'繼續':'開始'}</button><button data-a="edit">編輯</button></div>`}).join('')||'<p class="note" style="font-size:15px">還沒有曲目單。把一場演出或一次排練的曲子排好順序，翻到最後一頁會直接接到下一首。</p>'}}
 $('libT').onclick=e=>{const b=e.target.closest('button');if(b){libTab=b.dataset.v;ls.set('libTab',libTab);$('q').value='';drawLib()}};
 $('q').oninput=drawLib;
 $('dirS').onchange=e=>{ls.set('dir',e.target.value);drawLib()};
 $('sortS').onchange=e=>{ls.set('sort_'+libTab,e.target.value);drawLib()};
 $('bImp').onclick=()=>$('fImp').click();
-$('fImp').onchange=async e=>{const fs=[...e.target.files];e.target.value='';let i=0,bad=0;for(const f of fs){if(fs.length>1)banner(`匯入中 ${++i} / ${fs.length}`);try{await importPDF(await f.arrayBuffer(),f.name.replace(/\.pdf$/i,''))}catch(err){bad++;banner('無法匯入「'+f.name+'」：'+err.message)}}if(fs.length>1&&!bad)banner(`已匯入 ${fs.length} 份樂譜`);loadLib();syncSoon()};
+$('fImp').onchange=async e=>{const fs=[...e.target.files];e.target.value='';let i=0,bad=0;for(const f of fs){if(fs.length>1)banner(`匯入中 ${++i} / ${fs.length}`);if(f.size>maxMB()*MB){bad++;await tell('檔案太大，沒有匯入',bigWhy(f.name.replace(/\.pdf$/i,''),f.size));continue}if(Sy.on&&f.size>Sy.cap*MB)await tell('這份不會同步',`「${f.name}」有 ${mbOf(f.size)}，超過同步上限 ${Sy.cap} MB，只會存在這台裝置。匯入後可以長按它，用「切譜」分成幾份，每一份就能同步。`);try{await importPDF(await f.arrayBuffer(),f.name.replace(/\.pdf$/i,''))}catch(err){bad++;banner('無法匯入「'+f.name+'」：'+err.message)}}if(fs.length>1&&!bad)banner(`已匯入 ${fs.length} 份樂譜`);loadLib();syncSoon()};
 /* Safari can refuse to store a picture (Blob) again once it has been read back from its database, which made every later save of that score fail. Keep thumbnails as text. */
-async function fixThumbs(){for(const s of scores)if(s.thumb&&typeof s.thumb!=='string'){let t='';try{t=await new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>j(f.error);f.readAsDataURL(s.thumb)})}catch(e){}if(!/^data:image\//.test(t)){try{const f=await get('pdfs',s.id);t=f?(await readPdf(f.data)).thumb:''}catch(e){t=''}}const now=await get('scores',s.id);if(now){now.thumb=t||'';await put('scores',now);s.thumb=now.thumb}}}
+async function fixThumbs(){for(const s of scores)if(s.thumb&&typeof s.thumb!=='string'){let t='';try{t=await new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>j(f.error);f.readAsDataURL(s.thumb)})}catch(e){}if(!/^data:image\//.test(t)){try{const f=await getPdf(s.id);t=f?(await readPdf(f.data)).thumb:''}catch(e){t=''}}const now=await get('scores',s.id);if(now){now.thumb=t||'';await put('scores',now);s.thumb=now.thumb}}}
 async function readPdf(data){const d=await pdfjsLib.getDocument({data:data.slice(0)}).promise;let thumb=null;try{const p=await d.getPage(1);const vp=p.getViewport({scale:1});const v2=p.getViewport({scale:360/vp.width});const c=document.createElement('canvas');c.width=v2.width;c.height=v2.height;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await p.render({canvasContext:x,viewport:v2}).promise;thumb=c.toDataURL('image/jpeg',.75)}catch(e){}const pages=d.numPages;d.destroy();return{pages,thumb}}
-async function importPDF(data,title,id=newId('s')){if(!pdfOK)throw new Error('PDF 元件沒有載入');const r=await readPdf(data);await put('pdfs',{id,data});await put('scores',{id,title,added:Date.now(),mt:Date.now(),dirty:1,...r});return id}
+/* the largest PDF opened here, in MB */
+const maxMB=()=>ios||droid?250:1000,MB=1048576,mbOf=n=>Math.round(n/MB)+' MB';
+const bigWhy=(t,n)=>`「${t}」有 ${mbOf(n)}，超過這裡能打開的 ${maxMB()} MB。`+(ios||droid?'請用電腦的 Chrome 打開這個網頁，連接同一個雲端，再用「切譜」分成幾份。':'請先用其他軟體分成幾個小檔。');
+async function importPDF(data,title,id=newId('s')){if(!pdfOK)throw new Error('PDF 元件沒有載入');const size=data.byteLength,r=await readPdf(data);await putPdf({id,data});await put('scores',{id,title,added:Date.now(),mt:Date.now(),dirty:1,...r,size});return id}
 let menuId=null,pressT=null;
 $('grid').addEventListener('pointerdown',e=>{const c=e.target.closest('.card');if(!c)return;if(pick){pressT=1;return}pressT=setTimeout(()=>{pressT='long';openMenu(c.dataset.id)},550)});
 $('grid').addEventListener('pointerup',e=>{const c=e.target.closest('.card');if(pressT==='long'){pressT=null;return}clearTimeout(pressT);if(pick){if(c&&pressT){const i=c.dataset.id;pick.has(i)?pick.delete(i):pick.add(i);drawPick()}pressT=null;return}if(c&&pressT){curSet=null;openScore(c.dataset.id)}pressT=null});
@@ -678,7 +698,7 @@ $('grid').addEventListener('pointerup',e=>{const c=e.target.closest('.card');if(
 $('grid').addEventListener('contextmenu',e=>e.preventDefault());
 function openMenu(id){menuId=id;const s=scoreOf(id);$('mT').textContent=s?s.title:'';$('mDl').classList.toggle('hide',!Sy.cloud||!s||!s.asset||!s.nd&&dlMode()==='all');const fn=Sy.cloud&&s&&!s.v&&s.fn&&s.fn!==s.title?s.fn:'';$('mFn').classList.toggle('hide',!fn);$('mFn').textContent=fn?'改用檔案名稱「'+fn+'」':'';$('mDl').textContent=s&&s.nd?'下載到這台裝置':'從這台裝置移除（保留在雲端）';$('dMenu').classList.remove('hide')}
 $('mOpen').onclick=()=>{$('dMenu').classList.add('hide');curSet=null;openScore(menuId)};
-$('mDl').onclick=async()=>{$('dMenu').classList.add('hide');const s=await get('scores',menuId);if(!s)return;if(s.nd){banner('下載中…',60000);try{await fetchPdf(s);banner('「'+s.title+'」已存到這台裝置')}catch(e){banner(e.big?e.message:'下載沒有成功，請確認網路後再試一次')}}else{await del('pdfs',s.id);s.nd=1;await put('scores',s)}loadLib()};
+$('mDl').onclick=async()=>{$('dMenu').classList.add('hide');const s=await get('scores',menuId);if(!s)return;if(s.nd){banner('下載中…',60000);try{await fetchPdf(s);banner('「'+s.title+'」已存到這台裝置')}catch(e){$('banner').classList.add('hide');if(e.big)tell('檔案太大，打不開',e.message);else banner('下載沒有成功，請確認網路後再試一次')}}else{await del('pdfs',s.id);s.nd=1;await put('scores',s)}loadLib()};
 $('mFn').onclick=async()=>{$('dMenu').classList.add('hide');const s=await get('scores',menuId);if(!s||!s.fn)return;Object.assign(s,{title:s.fn,mt:Date.now(),dirty:1});await put('scores',s);await loadLib();syncSoon()};
 $('mRen').onclick=async()=>{$('dMenu').classList.add('hide');const s=await get('scores',menuId);const n=await confirmBox('重新命名','',true,s.title);if(n){Object.assign(s,{title:n,mt:Date.now(),dirty:1});await put('scores',s);loadLib();syncSoon()}};
 $('mDel').onclick=async()=>{$('dMenu').classList.add('hide');const id=menuId,s=scoreOf(id);if(await confirmBox('刪除樂譜？','「'+(s?s.title:'')+'」和它的標註都會刪除'+(s&&(s.synced||s.v)?'，已同步的其他裝置也會一起刪除':'')+(Sy.cloud?'。PDF 可以在 '+Sy.cloud.name+' 的'+Sy.cloud.trash+'救回，標註無法復原。':'，無法復原。'))){await bury(id,s&&(s.synced||s.v),s&&s.asset);await dropScore(id);loadLib();syncSoon()}};
@@ -737,7 +757,7 @@ async function syNew(){const have=await all('scores'),files=Sy.cloud.pdfs(),dels
  for(const [id,d] of R)if(d.k==='s'&&!d.del&&d.pdf)byA.set(d.pdf,id);const fileOf=new Map(files.map(f=>[f.id,f]));
  for(const s of have){if(s.v||!s.asset||!s.ch||fileOf.has(s.asset))continue;const g=files.find(f=>f.hash===s.ch&&!byA.has(f.id));if(!g)continue;const t=await get('scores',s.id);if(!t)continue;Object.assign(t,{asset:g.id,mt:Date.now(),dirty:1});await put('scores',t);s.asset=g.id;byA.set(g.id,s.id);if(cur&&cur.id===s.id)cur.asset=g.id;ch=true}
  for(const s of have){if(!s.asset)continue;const o=byA.get(s.asset),f=fileOf.get(s.asset);
-  if(s.v&&!(cur&&cur.id===s.id)&&(!f||o&&o!==s.id)){if(o&&!s.nd){const t=await get('scores',o),p=await get('pdfs',s.id);if(t&&t.nd&&p){await put('pdfs',{id:o,data:p.data});Object.assign(t,{nd:0,thumb:s.thumb,pages:s.pages});await put('scores',t)}}await dropScore(s.id);s.gone=1;ch=true;continue}
+  if(s.v&&!(cur&&cur.id===s.id)&&(!f||o&&o!==s.id)){if(o&&!s.nd){const t=await get('scores',o),p=await getPdf(s.id);if(t&&t.nd&&p){await putPdf({id:o,data:p.data});Object.assign(t,{nd:0,thumb:s.thumb,pages:s.pages});await put('scores',t)}}await dropScore(s.id);s.gone=1;ch=true;continue}
   if(!byA.has(s.asset))byA.set(s.asset,s.id);if(!f)continue;const u={};if((s.dir||'')!==f.dir)u.dir=f.dir;if(s.size!==f.size)u.size=f.size;if(f.hash&&s.ch!==f.hash)u.ch=f.hash;if(!s.v&&R.has(s.id)&&(f.hash&&R.get(s.id).ch!==f.hash||R.get(s.id).fn!==f.name))u.dirty=1;if(s.fn!==f.name){u.fn=f.name;if(s.v||s.fn&&s.fn===s.title){u.title=f.name;if(!s.v){u.mt=Date.now();u.dirty=1}}}if(Object.keys(u).length){const t=await get('scores',s.id);if(t){await put('scores',Object.assign(t,u));ch=true}}}
  const taken=new Set(files.filter(f=>byA.has(f.id)).map(f=>f.hash)),fresh=files.filter(f=>!byA.has(f.id)).sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1)),add=[];
  for(const f of fresh){if(f.hash&&taken.has(f.hash))continue;if(Date.now()-f.at<120000){late=true;continue}const id=pdfScore(f.id);if(dels[id]||R.has(id)||add.some(s=>s.id===id))continue;const ex=have.find(s=>s.id===id);if(ex){if(!ex.asset){const t=await get('scores',id);t.asset=f.id;t.dir=f.dir;t.size=f.size;await put('scores',t);taken.add(f.hash);ch=true}continue}taken.add(f.hash);add.push({id,title:f.name,fn:f.name,dir:f.dir,size:f.size,pages:0,added:f.at,mt:f.at,asset:f.id,...(f.hash?{ch:f.hash}:{}),v:1,nd:1})}
@@ -773,7 +793,7 @@ let skipped=[];
 async function syPush(){const c=col(),m=await get('meta','dels');
  if(m)for(const id of Object.keys(m.v)){const d=R.get(id)||{};const pf=d.pdf||m.pdf&&m.pdf[id];if(pf)await Sy.as.delete(pf).catch(()=>{});if(m.pdf)delete m.pdf[id];for(const p in d.am||{})await c.doc(id).collection('p').doc(p).delete();const t={k:d.k||(id[0]==='l'?'l':'s'),del:1,mt:m.v[id]};await c.doc(id).set(t);R.set(id,t);delete m.v[id];await put('meta',m)}
  const list=await all('scores'),todo=list.filter(s=>s.dirty||!s.synced&&!s.v);let n=0;skipped=[];
- let firstErr=null;for(let s of todo)try{if(!s.asset){syStep='上傳';syShow(`上傳中 ${++n} / ${todo.length}`);const f=await get('pdfs',s.id);if(!f)continue;if(f.data.byteLength>Sy.cap*1048576){skipped.push(s.title);continue}
+ let firstErr=null;for(let s of todo)try{if(!s.asset){syStep='上傳';syShow(`上傳中 ${++n} / ${todo.length}`);const f=await getPdf(s.id);if(!f)continue;if(f.data.byteLength>Sy.cap*1048576){skipped.push(s.title);continue}
    if(!s.h&&self.crypto&&crypto.subtle)s.h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',f.data))].map(x=>x.toString(16).padStart(2,'0')).join('');
    const twin=s.h&&[...R].find(([id,d])=>d.k==='s'&&!d.del&&d.h===s.h&&id!==s.id);if(twin){if(cur&&cur.id===s.id)continue;await adopt(s,twin[0],f);syAgain=true;continue}
    const aid=await already(s,f.data.byteLength)||(await Sy.as.upload(new Blob([f.data],{type:'application/pdf'}),...(Sy.cloud?[s.title]:[]))).id,h=s.h;syStep='記錄上傳';s=(await get('scores',s.id))||s;s.h=h;s.asset=aid;await put('scores',s)}syStep='寫入樂譜資料';
@@ -787,10 +807,10 @@ async function syPush(){const c=col(),m=await get('meta','dels');
 /* an upload can arrive while its answer gets lost: look for the same file before sending it again */
 let bad=new Set();async function already(s,size){if(!s.h)return null;const used=new Set([...R.values()].map(d=>d.pdf)),l=(await Sy.as.list().catch(()=>({assets:[]}))).assets||[];for(const a of l){if(a.sizeBytes!==size||used.has(a.id)||bad.has(a.id))continue;try{const r=await blobOf(a.id);if(!r.ok)continue;const b=await r.arrayBuffer(),x=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(v=>v.toString(16).padStart(2,'0')).join('');if(x===s.h)return a.id;bad.add(a.id)}catch(e){return null}}return null}
 /* the same PDF was already brought in on another device: fold this copy into that one */
-async function adopt(s,id,f){const t=(await get('scores',id))||{id,title:s.title,pages:s.pages,added:s.added,mt:1,synced:1};if(!await get('pdfs',id))await put('pdfs',{id,data:f.data});Object.assign(t,{nd:0,thumb:t.thumb||s.thumb,pages:s.pages});if(tagsOf(s).length){t.tg=[...new Set([...tagsOf(t),...tagsOf(s)])];t.tt=Date.now()}await put('scores',t);
+async function adopt(s,id,f){const t=(await get('scores',id))||{id,title:s.title,pages:s.pages,added:s.added,mt:1,synced:1};if(!await getPdf(id))await putPdf({id,data:f.data});Object.assign(t,{nd:0,thumb:t.thumb||s.thumb,pages:s.pages});if(tagsOf(s).length){t.tg=[...new Set([...tagsOf(t),...tagsOf(s)])];t.tt=Date.now()}await put('scores',t);
  const a=normAnn((await get('ann',s.id))||{id:s.id}),b=await recOf(id);for(const L of LAYERS)for(const p in a[L])if(a[L][p].length){b[L][p]=union(b[L][p]||[],a[L][p]);b.dp[p]=(b.dp[p]||0)+1;dirtyA.add(id)}await put('ann',b);
  for(const l of await all('sets'))if(l.items.includes(s.id)){l.items=l.items.map(x=>x===s.id?id:x);l.dirty=1;l.mt=Date.now();await put('sets',l)}dirtyA.delete(s.id);await dropScore(s.id);if(!cur)loadLib()}
-async function fetchPdf(s){if(s.size>250*1048576)throw Object.assign(new Error(`「${s.title}」有 ${Math.round(s.size/1048576)} MB，太大了，iPad 打不開。請先把它拆成幾個小檔`),{big:1});const r=await blobOf(s.asset);if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.arrayBuffer(),x=await readPdf(data);await put('pdfs',{id:s.id,data});const now=await get('scores',s.id);if(now){Object.assign(now,x,{nd:0});await put('scores',now)}return{id:s.id,data}}
+async function fetchPdf(s){if(s.size>maxMB()*MB)throw Object.assign(new Error(bigWhy(s.title,s.size)),{big:1});const r=await blobOf(s.asset);if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.arrayBuffer(),x=await readPdf(data);await putPdf({id:s.id,data});const now=await get('scores',s.id);if(now){Object.assign(now,x,{nd:0});await put('scores',now)}return{id:s.id,data}}
 let downing=false,downAgain=false;async function syDown(){if(downing){downAgain=true;return}downing=true;try{do{downAgain=false;const now=await all('scores'),inSet=new Set((await all('sets')).flatMap(l=>l.items)),every=!Sy.cloud||dlSet(now)==='all',l=now.filter(s=>s.nd&&s.asset&&!(s.size>250*1048576)&&(every||inSet.has(s.id)));let i=0,drawn=Date.now();
   for(const s of l){if(!Sy.on||downAgain&&Sy.cloud)break;const m=syMsg;$('syTx').textContent=`下載樂譜 ${++i} / ${l.length}`;const t=await get('scores',s.id);if(t&&t.nd)await fetchPdf(t).catch(()=>{});$('syTx').textContent=m;if(!cur&&(i===l.length||Date.now()-drawn>4000)){drawn=Date.now();await loadLib()}}}while(downAgain)}finally{downing=false}}
 $('syB').onclick=()=>{if(Sy.cloud&&Sy.cloud.again()){Sy.cloud.connect();return}$('dSet').classList.remove('hide');drawZones();syUsage();syncSoon(0)};
@@ -811,7 +831,7 @@ async function saveFile({filename,data,title='備份檔準備好了'}){const f=n
  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError'){e.code='declined';throw e}}}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 $('bkOut').onclick=async()=>{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):{save:saveFile};if(!dl){banner('這裡不能下載檔案，請改用瀏覽器打開');return}flushAnn();const heavy=(await all('scores')).filter(s=>!s.nd).reduce((a,s)=>a+(s.size||0),0)>300*1048576;let bare=0;banner('整理備份中…');
  try{const files=[],meta={app:'樂譜閱讀器',v:1,at:new Date().toISOString(),scores:[],sets:(await all('sets')).map(({id,name,items,mt})=>({id,name,items,mt})),tags:(await all('scores')).filter(s=>s.tt).map(s=>[s.id,s.ch||'',s.tt,tagsOf(s)])},used=new Set();
-  for(const s of await all('scores')){if(s.v)continue;const f=heavy&&Sy.cloud?null:await get('pdfs',s.id);if(!f){if(Sy.cloud){bare++;const a=(await get('ann',s.id))||{};meta.scores.push({id:s.id,title:s.title,mt:s.mt,file:'',asset:s.asset,h:s.h,pages:s.pages,shared:a.shared||{},personal:a.personal||{},nav:a.nav||{},bm:s.bm||[],lay:s.lay||null})}continue}const b=s.title.replace(/[\\/:*?"<>|]/g,'_');let n=b+'.pdf',k=2;while(used.has(n.toLowerCase()))n=`${b} (${k++}).pdf`;used.add(n.toLowerCase());files.push([n,new Uint8Array(f.data)]);const a=(await get('ann',s.id))||{};meta.scores.push({id:s.id,title:s.title,mt:s.mt,file:n,shared:a.shared||{},personal:a.personal||{},nav:a.nav||{},bm:s.bm||[],lay:s.lay||null})}
+  for(const s of await all('scores')){if(s.v)continue;const f=heavy&&Sy.cloud?null:await getPdf(s.id);if(!f){if(Sy.cloud){bare++;const a=(await get('ann',s.id))||{};meta.scores.push({id:s.id,title:s.title,mt:s.mt,file:'',asset:s.asset,h:s.h,pages:s.pages,shared:a.shared||{},personal:a.personal||{},nav:a.nav||{},bm:s.bm||[],lay:s.lay||null})}continue}const b=s.title.replace(/[\\/:*?"<>|]/g,'_');let n=b+'.pdf',k=2;while(used.has(n.toLowerCase()))n=`${b} (${k++}).pdf`;used.add(n.toLowerCase());files.push([n,new Uint8Array(f.data)]);const a=(await get('ann',s.id))||{};meta.scores.push({id:s.id,title:s.title,mt:s.mt,file:n,shared:a.shared||{},personal:a.personal||{},nav:a.nav||{},bm:s.bm||[],lay:s.lay||null})}
   files.push(['樂譜閱讀器備份.json',new TextEncoder().encode(JSON.stringify(meta))]);const d=new Date();await dl.save({filename:`樂譜閱讀器備份_${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.zip`,data:zip(files)});banner(bare?`備份已儲存。其中 ${bare} 份只放標註，PDF 在雲端`:'備份檔已交給系統儲存')}
  catch(e){banner(e&&e.code==='declined'?'已取消備份':'備份沒有完成：'+(e&&e.message||e))}};
 $('bkIn').onclick=()=>$('fBk').click();
@@ -836,7 +856,7 @@ async function fontsFor(list){const w=list.filter(i=>i.t==='x');for(const i of w
 function markPic(list,f,vw,vh){const keep=[pageW,pageD,OX,OY,GW,GH],pap=S.paper;try{const k=Math.min(4,2600/vw);S.paper='#ffffff';pageW=vw*k;pageD=1;let b=[9,9,-9,-9];for(const i of list){const q=ibox(i),m=.006;b=[Math.min(b[0],q[0]-m),Math.min(b[1],q[1]-m),Math.max(b[2],q[2]+m),Math.max(b[3],q[3]+m)]}
   const x0=Math.max(f[0]*vw*k,b[0]*pageW),y0=Math.max(f[1]*vh*k,b[1]*pageW),x1=Math.min(f[2]*vw*k,b[2]*pageW),y1=Math.min(f[3]*vh*k,b[3]*pageW);if(x1-x0<1||y1-y0<1)return null;const c=document.createElement('canvas');c.width=GW=Math.ceil(x1-x0);c.height=GH=Math.ceil(y1-y0);OX=x0;OY=y0;const x=c.getContext('2d');x.setTransform(1,0,0,1,-x0,-y0);for(const i of list)drawItem(x,i);return{c,x:x0/k-f[0]*vw,y:y0/k-f[1]*vh,w:c.width/k,h:c.height/k}}
  finally{[pageW,pageD,OX,OY,GW,GH]=keep;S.paper=pap}}
-async function exportPdf(id,layers,only,step){const s=await get('scores',id),f=await get('pdfs',id)||await fetchPdf(s),say=m=>Object.assign(new Error(m),{say:m});if(f.data.byteLength>150*1048576)throw say('這份 PDF 太大，沒辦法在 iPad 上匯出');
+async function exportPdf(id,layers,only,step){const s=await get('scores',id),f=await getPdf(id)||await fetchPdf(s),say=m=>Object.assign(new Error(m),{say:m});if(f.data.byteLength>150*1048576)throw say('這份 PDF 太大，沒辦法在 iPad 上匯出');
  flushAnn();const a=ann&&cur&&cur.id===id?ann:normAnn((await get('ann',id))||{id}),lay=cur&&cur.id===id?cur.lay:s.lay,L=await pdfLib(),jd=await pdfjsLib.getDocument({data:f.data.slice(0)}).promise;
  try{if(await jd.getPermissions())throw say('這份 PDF 有設定使用限制，不能匯出');let D;try{D=await L.PDFDocument.load(f.data.slice(0),{updateMetadata:false})}catch(e){throw say(/encrypt/i.test(e.message)?'這份 PDF 有加密，不能匯出':'這份 PDF 的格式特殊，沒辦法匯出')}
   const N=jd.numPages,old=D.getPages(),marks=n=>layers.flatMap(l=>a[l][n]||[]).filter(i=>i.t!=='j'),drop=[];let kept=0;await fontsFor(Array.from({length:N},(_,i)=>marks(i+1)).flat());
@@ -847,6 +867,34 @@ async function exportPdf(id,layers,only,step){const s=await get('scores',id),f=a
    drop.push(o)}
   if(!kept)throw say('這份樂譜還沒有標註，沒有可以匯出的頁面');await D.flush();const at=D.getPages();for(const i of drop.map(o=>at.indexOf(o)).sort((x,y)=>y-x))D.removePage(i);
   const u=await D.save();return{filename:s.title.replace(/[\\/:*?"<>|]/g,'_')+(layers.length?'_標註':'')+'.pdf',data:new Blob([u],{type:'application/pdf'})}}finally{jd.destroy()}}
+
+/* ---------- cutting a score into several ---------- */
+/* Many song books hang every picture of the book on every page. Without this each part would be as big as the whole. */
+function slim(L,D,page){const N=x=>L.PDFName.of(x),node=page.node;try{const an=node.lookup(N('Annots'));if(an instanceof L.PDFArray){const keep=D.context.obj([]);for(let i=0;i<an.size();i++){const a=an.lookup(i);if(a instanceof L.PDFDict&&String(a.lookup(N('Subtype')))==='/Link')continue;keep.push(an.get(i))}node.set(N('Annots'),keep)}node.delete(N('B'));
+  const res=node.Resources(),xo=res&&res.lookup(N('XObject'));if(!(xo instanceof L.PDFDict)||xo.keys().length<2)return;const c=node.Contents(),st=c instanceof L.PDFArray?Array.from({length:c.size()},(_,i)=>c.lookup(i)):[c],used=new Set();
+  for(const x of st){if(!(x instanceof L.PDFRawStream))return;const t=new TextDecoder('latin1').decode(L.decodePDFRawStream(x).decode());for(const m of t.matchAll(/\/([^\s\/\[\]()<>{}%]+)\s+Do\b/g))used.add('/'+m[1])}
+  const nx=D.context.obj({});for(const k of xo.keys()){if(!used.has(String(k)))continue;const v=xo.lookup(k);if(v&&v.dict&&String(v.dict.lookup(N('Subtype')))==='/Form'&&!v.dict.lookup(N('Resources')))return;nx.set(k,xo.get(k))}const nr=res.clone(D.context);nr.set(N('XObject'),nx);node.set(N('Resources'),nr)}catch(e){console.warn('slim',e)}}
+async function cutScore(id,parts,step){const s=await get('scores',id),f=await getPdf(id)||await fetchPdf(s),say=m=>Object.assign(new Error(m),{say:m});flushAnn();const a=ann&&cur&&cur.id===id?ann:normAnn((await get('ann',id))||{id}),bm=s.bm||[],lay=s.lay||null,L=await pdfLib();
+ ls.set('heavy',f.data.byteLength>60*MB?{t:s.title,n:f.data.byteLength}:null);let D;try{D=await L.PDFDocument.load(f.data,{updateMetadata:false})}catch(e){throw say(/encrypt/i.test(e.message)?'這份 PDF 有加密，不能切':'這份 PDF 的格式特殊，沒辦法切')}f.data=null;
+ const pages=D.getPages(),out=[];for(const q of parts)for(let n=q.from;n<=q.to;n++)slim(L,D,pages[n-1]);
+ for(const q of parts){step(out.length+1,parts.length);await wait(0);const P=await L.PDFDocument.create({updateMetadata:false});for(const g of await P.copyPages(D,Array.from({length:q.to-q.from+1},(_,i)=>q.from-1+i)))P.addPage(g);const u=await P.save(),nid=await importPDF(u.byteLength===u.buffer.byteLength?u.buffer:u.slice().buffer,q.name),to=n=>+n>=q.from&&+n<=q.to?+n-q.from+1:0,b=normAnn({id:nid});let any=false;
+  for(const l of LAYERS)for(const p in a[l]){const n=to(p);if(!n)continue;const it=JSON.parse(JSON.stringify(a[l][p])).filter(i=>i.t!=='j'||(i.to=to(i.to)));if(it.length){b[l][n]=it;b.dp[n]=(b.dp[n]||0)+1;any=true}}
+  if(any){await put('ann',b);dirtyA.add(nid)}const ns=await get('scores',nid);ns.bm=bm.filter(m=>to(m.p)).map(m=>({...m,p:to(m.p)}));if(lay){const y={...lay,p:{}};for(const n in lay.p||{})if(to(n))y.p[to(n)]=lay.p[n];if(!Object.keys(y.p).length)delete y.p;if(q.from!==1)delete y.cv;ns.lay=Object.keys(y).length?y:null}if(tagsOf(s).length){ns.tg=tagsOf(s).slice();ns.tt=Date.now()}await put('scores',ns);out.push(nid)}
+ ls.set('heavy',null);return out}
+let ct=null;
+const ctParts=()=>{const L=[...ct.st].sort((x,y)=>x-y);return L.map((p,i)=>({from:p,to:(L[i+1]||ct.n+1)-1,name:ct.nm.get(p)||`${ct.title} ${i+1}`,no:ct.no.has(p)}))};
+async function openCut(){if(!doc||!cur||cur.tut)return;const d=doc;if(d.numPages<2){banner('只有一頁，不用切');return}ct={id:cur.id,title:cur.title,n:d.numPages,st:new Set([1]),nm:new Map(),no:new Set(),out:[]};thumbs($('ctG'),0);drawCut();$('dCut').classList.remove('hide');$('ctG').scrollTop=0;
+ try{let o=await d.getOutline()||[];while(o.length===1&&o[0].items&&o[0].items.length)o=o[0].items;const L=[];for(const i of o){let t=i.dest;if(typeof t==='string')t=await d.getDestination(t);if(!Array.isArray(t))continue;const n=typeof t[0]==='number'?t[0]:await d.getPageIndex(t[0]).catch(()=>-1);if(n>=0&&n<d.numPages&&!L.some(x=>x.p===n+1))L.push({p:n+1,n:(i.title||'').trim()})}if(ct&&doc===d){ct.out=L;drawCut()}}catch(e){console.warn('outline',e)}}
+function drawCut(){const P=ctParts(),at=new Map(P.map((p,i)=>[p.from,i+1]));let now=null;$('ctG').querySelectorAll('button').forEach(b=>{const p=+b.dataset.p;if(at.has(p))now=P[at.get(p)-1];b.classList.toggle('st',at.has(p)&&P.length>1);b.classList.toggle('no',!!now&&now.no);let e=b.querySelector('em');if(at.has(p)&&P.length>1){if(!e){e=document.createElement('em');b.appendChild(e)}e.textContent='第 '+at.get(p)+' 份'}else if(e)e.remove()});
+ const m=marks().filter(b=>b.p>1).length;$('ctQ').innerHTML=(ct.out.length>1?`<button data-k="out">依 PDF 目錄（${ct.out.length} 項）</button>`:'')+(m?'<button data-k="bm">依頁面標記</button>':'')+(P.length>1?'<button data-k="clr">全部重來</button>':'');
+ $('ctL').innerHTML=P.length>1?P.map((p,i)=>`<div class="${p.no?'no':''}" data-p="${p.from}"><span class="n">${i+1}</span><input maxlength="120" value="${esc(p.name)}" aria-label="第 ${i+1} 份的名稱"${p.no?' disabled':''}><small>第 ${p.from===p.to?p.from:p.from+'–'+p.to} 頁</small><button data-no>${p.no?'要這份':'不要'}</button></div>`).join(''):'';
+ const k=P.filter(p=>!p.no).length;$('ctOk').textContent=P.length>1?`切成 ${k} 份`:'先點選要切的地方';$('ctOk').disabled=P.length<2||!k}
+$('ctG').onclick=e=>{const b=e.target.closest('button');if(!b||!ct)return;const p=+b.dataset.p;if(p===1)return;if(ct.st.has(p)){ct.st.delete(p);ct.no.delete(p)}else{ct.st.add(p);const m=marks().find(x=>x.p===p);if(m&&!ct.nm.has(p))ct.nm.set(p,m.n)}drawCut();const n=$('ctL').querySelector(`[data-p="${p}"]`);if(n)n.scrollIntoView({block:'nearest'})};
+$('ctQ').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;ct.no.clear();ct.st=new Set([1]);ct.nm.clear();if(k!=='clr')for(const x of k==='out'?ct.out:marks()){ct.st.add(x.p);if(x.n)ct.nm.set(x.p,x.n)}drawCut()};
+$('ctL').addEventListener('input',e=>{const d=e.target.closest('[data-p]');if(d)ct.nm.set(+d.dataset.p,e.target.value.trim())});
+$('ctL').addEventListener('click',e=>{if(!e.target.closest('[data-no]'))return;const p=+e.target.closest('[data-p]').dataset.p;ct.no.has(p)?ct.no.delete(p):ct.no.add(p);drawCut()});
+$('ctOk').onclick=async()=>{const P=ctParts().filter(p=>!p.no),{id,title}=ct,b=$('ctOk');b.disabled=true;try{const ids=await cutScore(id,P,(i,n)=>{b.textContent=`正在切 ${i} / ${n}`});$('dCut').classList.add('hide');showView(false);await loadLib();syncSoon();if(ids.length>1&&await confirmBox('切好了',`已經切成 ${ids.length} 份，原本的「${title}」還在。要把這 ${ids.length} 份照順序排成曲目單嗎？不用的話按「取消」。`)){editSet({id:newId('l'),name:title,items:ids})}else banner(`已經切成 ${ids.length} 份，原本的樂譜還在`)}catch(e){ls.set('heavy',null);loadLib();drawCut();tell('沒有切成功',e.say||e.message)}};
+$('pgC').onclick=()=>{$('dPages').classList.add('hide');openCut()};$('mCut').onclick=async()=>{$('dMenu').classList.add('hide');curSet=null;await openScore(menuId,{quiet:true});openCut()};
 
 /* ---------- viewer ---------- */
 let cur=null,doc=null,pg=1,ann=null,pageW=1,pageD=1,PW=1,PH=1,OX=0,OY=0,GW=1,GH=1,renderTok=0,pendingRender=false,curSet=null;
@@ -865,12 +913,13 @@ let zm=1,K=1,shown=1;const P={x:0,y:0};
 const drawing=()=>B.classList.contains('drawing');
 async function openScore(id,o={}){flushAnn();const s=await get('scores',id);if(!s){banner('找不到這份樂譜');return}
  const old=doc;doc=null;renderTok++;sel=null;cur=s;ann=null;showView(true);setTitle();$('ld').textContent='載入中…';$('ld').classList.remove('hide');if(old)old.destroy();
- let big,f=await get('pdfs',id);if(!f&&s.asset){$('ld').textContent='從雲端下載中…';f=await fetchPdf(s).catch(e=>{big=e.big&&e.message;return null})}
- if(!cur||cur.id!==id)return;if(!f){banner(big||'這份樂譜還沒下載到這台裝置，連上網路後再試一次');showView(false);return}
- let d;try{d=await pdfjsLib.getDocument({data:f.data.slice(0)}).promise}catch(e){banner('這份 PDF 打不開：'+e.message);showView(false);return}
+ let big,f=await getPdf(id);if(!f&&s.asset){$('ld').textContent='從雲端下載中…';f=await fetchPdf(s).catch(e=>{big=e.big&&e.message;return null})}
+ if(!cur||cur.id!==id)return;if(!f){showView(false);if(big)tell('檔案太大，打不開',big);else banner('這份樂譜還沒下載到這台裝置，連上網路後再試一次');return}
+ const hv=f.data.byteLength>60*MB;if(hv)ls.set('heavy',{t:s.title,n:f.data.byteLength});
+ let d;try{d=await pdfjsLib.getDocument({data:hadDB?f.data:f.data.slice(0)}).promise}catch(e){if(hv)ls.set('heavy',null);banner('這份 PDF 打不開：'+e.message);showView(false);return}
  const a=normAnn((await get('ann',id))||{id});if(!cur||cur.id!==id){d.destroy();return}
  doc=d;ann=a;touch(id);thB.clear();const last=ls.get('last',{});pg=o.page==='last'?d.numPages:Math.min(o.page||(S.open==='last'?last[id]:1)||1,d.numPages);undoS=[];redoS=[];hideBack();
- const z=ls.get('zoom',{})[id];zm=z?z.z:1;wantP=z?z:null;await render();if(!o.quiet){chrome(true);showHint()}}
+ const z=ls.get('zoom',{})[id];zm=z?z.z:1;wantP=z?z:null;await render();if(hv)setTimeout(()=>ls.set('heavy',null),4000);if(!o.quiet){chrome(true);showHint()}}
 /* jump buttons live in their own layer: always shown, out of reach of the eraser */
 const LAYERS=['shared','personal','nav'];
 function moveJumps(a){let ch=false;for(const L of['shared','personal'])for(const p in a[L]){const j=a[L][p].filter(i=>i.t==='j');if(!j.length)continue;a[L][p]=a[L][p].filter(i=>i.t!=='j');a.nav[p]=(a.nav[p]||[]).concat(j);a.dp[p]=(a.dp[p]||0)+1;ch=true}return ch}
@@ -1485,7 +1534,7 @@ const PS=[
  {t:'復原',d:'寫錯或擦錯了，按工具列的「復原」退回一步。',skip:()=>!undoS.length,in:()=>{if(!isAnn())setAnn(true,'pen');pt.u=undoS.length},ok:()=>undoS.length<pt.u},
  {t:'完成標註',d:'按工具列最上面的「完成」，就回到看譜。標註會自動儲存。',in:()=>{if(!isAnn())setAnn(true,'pen')},ok:()=>!isAnn()}];
 function finCard(){const v=S.finger;$('tutX').innerHTML=`<div class="seg"><button data-p="erase" class="${v==='erase'?'on':''}">擦除</button><button data-p="scroll" class="${v==='scroll'?'on':''}">翻頁</button><button data-p="none" class="${v==='none'?'on':''}">不作用</button></div><p style="margin-top:8px">${v==='erase'?'用手指劃過剛剛寫的筆跡，就會擦掉。適合邊寫邊改。':v==='scroll'?'手指左右滑可以翻頁，不會擦到標註。適合一次標很多頁。':'手指碰到樂譜沒有反應。適合手掌常碰到螢幕的人。'}</p><p class="s">以後按工具列的「手指」可以隨時切換擦除和翻頁。</p><div class="seg"><button class="btn" data-p="fin">就用這個</button></div>`}
-async function practice(){try{let d=pt&&pt.pdf;const q=await fetch('practice.pdf');if(!q.ok)throw Error('HTTP '+q.status);d=await q.arrayBuffer();await clearPractice();await put('pdfs',{id:'practice',data:d});await put('scores',{id:'practice',title:'練習：快樂頌',pages:2,added:Date.now(),tut:1});['dHelp','dSet','dTour'].forEach(i=>$(i).classList.add('hide'));curSet=null;pt={i:-1};await openScore('practice',{page:1,quiet:true});if(!doc)throw Error('打不開');ptNext();clearInterval(practice.t);practice.t=setInterval(ptLook,150)}catch(e){pt=null;banner('練習譜沒有載入：'+e.message)}}
+async function practice(){try{let d=pt&&pt.pdf;const q=await fetch('practice.pdf');if(!q.ok)throw Error('HTTP '+q.status);d=await q.arrayBuffer();await clearPractice();await putPdf({id:'practice',data:d});await put('scores',{id:'practice',title:'練習：快樂頌',pages:2,added:Date.now(),tut:1});['dHelp','dSet','dTour'].forEach(i=>$(i).classList.add('hide'));curSet=null;pt={i:-1};await openScore('practice',{page:1,quiet:true});if(!doc)throw Error('打不開');ptNext();clearInterval(practice.t);practice.t=setInterval(ptLook,150)}catch(e){pt=null;banner('練習譜沒有載入：'+e.message)}}
 async function clearPractice(){for(const t of['scores','ann','pdfs'])await del(t,'practice');dirtyA.delete('practice');for(const k of['zoom','last']){const o=ls.get(k,{});if(o.practice){delete o.practice;ls.set(k,o)}}}
 function ptNext(){pt.lock=0;pt.alt=0;do pt.i++;while(PS[pt.i]&&PS[pt.i].skip&&PS[pt.i].skip());const s=PS[pt.i],el=$('tut');el.classList.remove('hide','ok');
  if(!s){pt.end=1;el.innerHTML='<div class="hd"><b>練習完成</b></div><p>其他功能用到時，App 會再提示你。隨時可以到「設定 → 使用教學」重看。</p><div class="row"><button data-p="lib">回到樂譜庫</button><button class="btn" data-p="imp">匯入我的樂譜</button></div>';return}
@@ -1503,6 +1552,7 @@ setInterval(()=>{if(!TR.done||TR.old||pt)return;if(cur&&doc&&!isAnn()){if(twoUp(
 const QA=[
  ['一次放進很多樂譜（Dropbox）',DBXHOW+'<p>原本用其他看譜 App 的人，先從那個 App 把樂譜匯出成 PDF，存到 Dropbox 或「檔案」。</p>'],
  ['選單不見了','<p>點一下樂譜中間就會出現。5 秒沒有動作會自動收起來。</p>'],
+ ['檔案太大，或整本譜想分開','<p>長按樂譜，選「切譜」，點選每一首開始的頁面，就會分成幾份，標註也會跟著。PDF 有目錄的話，可以一鍵照目錄切。</p><p>超過 250 MB 的檔案 iPad 打不開。請用電腦的 Chrome 打開這個網頁，連接同一個雲端，在電腦上切好，iPad 就會收到。</p>'],
  ['從圖示打開是空的','<p>主畫面的圖示和 Safari 各自存資料。請從圖示打開，再連接同一個雲端帳號，樂譜和標註就會下載回來。如果之前只存在 Safari 裡，先在 Safari 到設定「匯出備份」，再到圖示裡「從備份還原」。</p>'],
  ['換新 iPad，或要用第二台','<p>在新的裝置加到主畫面，連接同一個 Dropbox 或 Google 帳號，等它同步完成。沒有連接雲端的人，用「匯出備份」和「從備份還原」。</p>'],
  ['手指要擦除還是翻頁','<p>標註的時候，手指預設是擦除。按工具列的「手指擦除／手指翻頁」可以隨時切換；想完全關掉，到「設定 → 標註時，手指的動作」。沒有在標註時，手指一律是翻頁。</p>'],
@@ -1514,7 +1564,7 @@ const QA=[
 $('hpL').innerHTML=QA.map(q=>`<details><summary>${q[0]}</summary>${q[1]}</details>`).join('')+(window.claude?'':'<p style="margin-top:14px"><a href="guide.html" target="_blank" rel="noopener" style="color:inherit">打開圖文教學（可以分享給團員）</a></p>');
 $('hpB').onclick=()=>{$('dSet').classList.add('hide');$('dHelp').classList.remove('hide')};$('hpP').onclick=()=>practice();$('hpT').onclick=()=>{$('dHelp').classList.add('hide');tour('hi')};$('emT').onclick=()=>tour('hi');
 /* starts by itself only for someone who has nothing here yet */
-async function firstUse(){drawFin();await clearPractice();for(let i=0;X&&!X.up&&i<60;i++)await new Promise(r=>setTimeout(r,150));if(TR.done)return;if(!TR.s&&(scores.length||sets.length||X&&X.on||ls.get('hint3',0))){TR.done=TR.old=1;saveTR();return}if(cur)return;tour(TR.s==='home'&&homeApp?'cloud':TR.s||'hi')}
+async function firstUse(){drawFin();const hv=ls.get('heavy',null);if(hv){ls.set('heavy',null);tell('上次打開樂譜時中斷了',`打開「${hv.t}」（${mbOf(hv.n)}）的時候 App 被關掉，可能是檔案太大，裝置的記憶體不夠。可以用電腦的 Chrome 打開這個網頁，連接同一個雲端，把它「切譜」分成幾份。`)}await clearPractice();for(let i=0;X&&!X.up&&i<60;i++)await new Promise(r=>setTimeout(r,150));if(TR.done)return;if(!TR.s&&(scores.length||sets.length||X&&X.on||ls.get('hint3',0))){TR.done=TR.old=1;saveTR();return}if(cur)return;tour(TR.s==='home'&&homeApp?'cloud':TR.s||'hi')}
 
 B.classList.toggle('low',S.zone==='low');
 /* boot */
