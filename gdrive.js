@@ -33,6 +33,15 @@ async function call(method, url, o = {}) {
     throw fail(/storageQuota/i.test(why) ? 'quota_exceeded' : r.status === 404 || r.status === 410 ? 'not_found' : 'google', (j.message || 'HTTP ' + r.status) + (why ? ' ' + why : ''));
   }
 }
+/* Google lists the MD5 of every file; browsers have no call for it */
+const MK = Array.from({ length: 64 }, (_, i) => Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) | 0), MR = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21];
+function md5(u) {
+  const n = u.length, end = new Uint8Array(((n + 8 >> 6) + 1 << 6) - (n & ~63)), v = new DataView(end.buffer); end.set(u.subarray(n & ~63)); end[n & 63] = 128; v.setUint32(end.length - 8, n * 8 >>> 0, true); v.setUint32(end.length - 4, Math.floor(n / 536870912), true);
+  let a = 0x67452301, b = 0xefcdab89 | 0, c = 0x98badcfe | 0, d = 0x10325476; const w = new Int32Array(16);
+  const run = (x, len) => { const t = new DataView(x.buffer, x.byteOffset); for (let o = 0; o < len; o += 64) { for (let i = 0; i < 16; i++) w[i] = t.getInt32(o + i * 4, true); let A = a, B = b, C = c, D = d;
+    for (let i = 0; i < 64; i++) { const q = i >> 4; let f, g; if (q === 0) { f = B & C | ~B & D; g = i } else if (q === 1) { f = D & B | ~D & C; g = 5 * i + 1 & 15 } else if (q === 2) { f = B ^ C ^ D; g = 3 * i + 5 & 15 } else { f = C ^ (B | ~D); g = 7 * i & 15 } f = f + A + MK[i] + w[g] | 0; const s = MR[q * 4 + (i & 3)]; A = D; D = C; C = B; B = B + (f << s | f >>> 32 - s) | 0 }
+    a = a + A | 0; b = b + B | 0; c = c + C | 0; d = d + D | 0 } };
+  run(u, n & ~63); run(end, end.length); const o = new DataView(new ArrayBuffer(16)); [a, b, c, d].forEach((x, i) => o.setInt32(i * 4, x, true)); return [...new Uint8Array(o.buffer)].map(x => x.toString(16).padStart(2, '0')).join('') }
 const F = 'id,name,size,createdTime,md5Checksum,mimeType,trashed,appProperties', q = o => '?' + new URLSearchParams(o);
 const meta = (m, blob) => { const f = new FormData(); f.append('metadata', new Blob([JSON.stringify(m)], { type: 'application/json' })); f.append('file', blob); return f };
 
@@ -104,6 +113,7 @@ const doc = id => ({
   collection: () => ({ doc: p => page(id, p) }) });
 let use = null, useAt = 0;
 (window.SCORE_PROVIDERS = window.SCORE_PROVIDERS || {}).gdrive = {
+  hash: async b => md5(new Uint8Array(b)),
   id: 'gdrive', name: 'Google 雲端硬碟', ready: !!KEY, cap: 150, trash: '「垃圾桶」',
   db: { collection: () => ({ doc, onSnapshot(cb) { onSnap = cb; watch(++loop) } }) },
   as: {

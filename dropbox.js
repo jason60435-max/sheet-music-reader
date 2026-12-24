@@ -136,6 +136,8 @@ let use = null, useAt = 0;
     async delete(id) { await call('files/delete_v2', { path: id }).catch(e => { if (e.code !== 'not_found') throw e }); delete C.pdfs[id]; keep() },
     async list() { if (Date.now() - useAt > 60000) try { const u = await call('users/get_space_usage'); use = { bytes: u.used, maxBytes: (u.allocation || {}).allocated || 0 }; useAt = Date.now() } catch (e) {} return { assets: Object.entries(C.pdfs).map(([id, f]) => ({ id, sizeBytes: f.size })), usage: use } } },
   pdfs: () => Object.entries(C.pdfs).map(([id, f]) => ({ id, ...f })),
+  /* Dropbox's content_hash: SHA-256 of the SHA-256 of every 4 MB */
+  async hash(b) { const u = new Uint8Array(b), M = 4194304, n = Math.ceil(u.length / M), all = new Uint8Array(n * 32); for (let i = 0; i < n; i++) all.set(new Uint8Array(await crypto.subtle.digest('SHA-256', u.subarray(i * M, (i + 1) * M))), i * 32); return [...new Uint8Array(await crypto.subtle.digest('SHA-256', all))].map(x => x.toString(16).padStart(2, '0')).join('') },
   linked: () => !!lsGet('dbx_r'), again: () => false,
   async connect() { location.href = await authUrl(true) },
   /* back from the Dropbox page */

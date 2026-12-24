@@ -10,7 +10,7 @@ const go = async p => { if (!navigator.onLine) { H.say('請先連上網路'); re
 window.SCORE_CLOUD = {
   ready: ready.length > 0, up: false, list: ready.map(p => ({ id: p.id, name: p.name })), get on() { const p = now(); return p ? p.id : '' }, link: id => go(ready.find(p => p.id === id)),
   get name() { const p = now(); return p ? p.name : ready.map(p => p.name).join('或') || '雲端' },
-  get cap() { return now().cap }, get trash() { return now().trash }, get db() { return now().db }, get as() { return now().as }, pdfs: () => now().pdfs(),
+  get cap() { return now().cap }, get trash() { return now().trash }, get db() { return now().db }, get as() { return now().as }, pdfs: () => now().pdfs(), hash: b => now().hash(b),
   again: () => { const p = now(); return !!(p && p.again()) }, connect: () => go(now()),
   async start(h) { H = Object.assign(h, { draw, pick }); if (!ready.length) { this.up = true; draw(); return false }
     const q = new URLSearchParams(location.search), f = new URLSearchParams(location.hash.slice(1)), a = q.has('state') ? q : f.has('state') ? f : null;
