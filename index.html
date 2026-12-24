@@ -342,7 +342,7 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
       <label><input type="checkbox" id="kLatch"> 點一下持續發聲</label>
       <button id="kClr" class="hide">清除選取</button>
     </div>
-    <p class="note" id="kInfo" style="margin:0 0 6px">按住琴鍵發聲。沒聲音的話，請檢查 iPad 的靜音開關。</p>
+    <p class="note" id="kInfo" style="margin:0 0 6px">按住琴鍵發聲。</p>
     <div id="kbw"><div id="kb"></div></div>
   </div>
 
@@ -390,6 +390,7 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
     <div id="voices"></div>
     <p class="note">每個聲部可點一下單獨開關，方便你唱進和聲裡。括號內是跟平均律相差的音分（cent）。音高播放器一律用沒有泛音的正弦波。</p>
   </div>
+  <button id="bSnd" style="min-height:34px;font-size:14px;margin-top:4px">沒有聲音？</button>
 </section>
 
 <style>
@@ -406,7 +407,7 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
 <div id="dSet" class="dlg hide"><div>
   <h3>設定</h3>
   <div class="seg" style="margin-bottom:12px"><button id="hpB"><svg class="ic"><use href="#i-book"/></svg>使用教學</button></div>
-  <div id="verB" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="note">版本 1.6（2026-12-24）</span><button id="upB" class="hide" style="min-height:36px;font-size:14px">檢查更新</button><a id="pvA" class="hide" href="privacy.html" target="_blank" rel="noopener" style="color:var(--mut);font-size:14px">隱私權說明</a></div>
+  <div id="verB" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="note">版本 1.6.1（2026-12-25）</span><button id="upB" class="hide" style="min-height:36px;font-size:14px">檢查更新</button><a id="pvA" class="hide" href="privacy.html" target="_blank" rel="noopener" style="color:var(--mut);font-size:14px">隱私權說明</a></div>
   <div class="opt"><span>觸控筆碰到樂譜就直接開始寫（不用先按「標註」）</span><div class="seg" id="sAuto"><button data-v="1">開啟</button><button data-v="0">關閉</button></div></div>
   <div class="opt"><span>每次進入標註時的工具</span><div class="seg" id="sStart"><button data-v="pen">一律從筆開始</button><button data-v="last">沿用上次的工具</button></div></div>
   <div class="opt"><span>標註時，手指的動作</span><div class="seg" id="sFinger"><button data-v="erase">擦除</button><button data-v="scroll">翻頁和移動頁面</button><button data-v="none">不作用</button></div></div>
@@ -481,6 +482,14 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
   <div class="opt" id="jpMw"><span>或選已標記的頁面</span><div class="seg qk" id="jpM"></div></div>
   <div class="opt"><span>按鈕上的字（可不填）</span><input id="jpL" maxlength="24" placeholder="不填就顯示「第幾頁」"><div class="seg qk" id="jpQ"></div></div>
   <div class="row"><button data-x>取消</button><button class="btn" id="jpOk">確定</button></div>
+</div></div>
+<div id="dSnd" class="dlg hide"><div>
+  <h3>沒有聲音？</h3>
+  <div class="seg"><button class="btn" id="snT"><svg class="ic"><use href="#i-play"/></svg>播放測試音</button></div>
+  <p id="snR" style="margin:12px 0 0;line-height:1.6"></p>
+  <ol style="margin:8px 0;padding-inline-start:1.5em;line-height:1.6"><li>播放測試音的時候，按 iPad 側邊的音量鍵調大。</li><li>從螢幕右上角往下滑，打開控制中心，確認<b>靜音（鈴鐺圖示）</b>沒有開啟。</li><li>看看聲音是不是送到藍牙耳機或喇叭。</li><li>都沒問題還是沒聲音，把 App 完全關掉再打開。</li></ol>
+  <p class="note" id="snI" style="font-size:13px"></p>
+  <div class="row"><button data-x>關閉</button></div>
 </div></div>
 <div id="dCut" class="dlg hide"><div style="width:min(760px,100%)">
   <h3>切譜</h3>
@@ -1407,9 +1416,25 @@ addEventListener('resize',()=>{if(pe)setTimeout(()=>pe&&peLoad(),150)});
 
 /* ---------- audio ---------- */
 let ac=null,master=null;
-function A(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;ac=new C();master=ac.createGain();master.gain.value=+$('vol').value;master.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac}
+/* On an iPad a web page's sound is off in silent mode, stops when another app takes over, and sometimes stays dead after coming back while claiming to run. So: ask for a playback session, wake it on every touch, and start afresh when it was away or its clock stands still. */
+let stale=false,late=-1,hush=null,chk=0;
+/* it was only slow to start */
+const alive=()=>{if(stale&&late>=0&&ac&&ac.state==='running'&&ac.currentTime>late)stale=false;return !stale};
+function sess(){try{if(navigator.audioSession){if(navigator.audioSession.type!=='playback')navigator.audioSession.type='playback';return}}catch(e){}
+ if(!ios||hush)return;const n=4000,b=new Uint8Array(44+n).fill(128),v=new DataView(b.buffer),w=(o,t)=>{for(let k=0;k<4;k++)b[o+k]=t.charCodeAt(k)};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
+ hush=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));hush.loop=true;hush.play().catch(()=>{hush=null})}
+function hushAll(){if(metOn)metStop();if(playing())stopVoices();stopKeys()}
+function A(){sess();if(ac&&(!alive()||ac.state==='closed')){const o=ac;hushAll();ac=null;try{o.close().catch(()=>{})}catch(e){}}stale=false;late=-1;
+ if(!ac){const C=window.AudioContext||window.webkitAudioContext;ac=new C();master=ac.createGain();master.gain.value=+$('vol').value;master.connect(ac.destination)}wake();return ac}
+function wake(){if(!ac||ac.state==='running')return;try{const p=ac.resume();if(p)p.catch(()=>{})}catch(e){}}
 $('vol').oninput=e=>{if(master)master.gain.value=+e.target.value};
-const unlock=()=>{if(ac&&ac.state==='suspended')ac.resume()};addEventListener('touchend',unlock);addEventListener('click',unlock);
+const inUse=()=>!$('dr').classList.contains('hide')||!$('dSnd').classList.contains('hide')||pedOn()||metOn||playing()||held.size;
+/* let other apps have the sound back once the tools are closed and quiet */
+function rest(){if(ios)setTimeout(()=>{if(ac&&!inUse()&&ac.state==='running'){ac.suspend().catch(()=>{});try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(e){}}},900)}
+const unlock=()=>{if(!ac||!inUse())return;if(!alive()){A();return}if(ac.state!=='running'){sess();wake()}
+ clearTimeout(chk);const c=ac,t=c.currentTime;chk=setTimeout(()=>{if(ac===c&&!document.hidden&&(c.state!=='running'||c.currentTime===t)){stale=true;late=c.currentTime}},900)};
+for(const n of['touchend','pointerup','click','keydown'])addEventListener(n,unlock,true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&ios&&ac){hushAll();stale=true;late=-1}});
 function sine(f){const a=A(),o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;g.gain.value=0;o.connect(g);g.connect(master);const t=a.currentTime;g.gain.setTargetAtTime(.5,t,.015);o.start();
  return{stop(){const t2=a.currentTime;g.gain.cancelScheduledValues(t2);g.gain.setValueAtTime(g.gain.value,t2);g.gain.setTargetAtTime(0,t2,.03);o.stop(t2+.3)}}}
 const A4=()=>+$('a4').value||442;const mf=m=>A4()*Math.pow(2,(m-69)/12);
@@ -1420,13 +1445,18 @@ const nameOf=m=>NN[((m%12)+12)%12]+(Math.floor(m/12)-1);
 const SN={0:'C',3:'Ds',6:'Fs',9:'A'};const bufs=new Map();
 function nearestSample(m){let best=null;for(let s=24;s<=108;s+=3){if(s>105&&s!==108)continue;if(!best||Math.abs(s-m)<Math.abs(best-m))best=s}return best}
 function sampleName(s){return SN[s%12]+(Math.floor(s/12)-1)}
-function loadSample(s){if(bufs.has(s))return bufs.get(s);const p=fetch('piano/'+sampleName(s)+'.mp3').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(b=>new Promise((res,rej)=>A().decodeAudioData(b,res,rej)));p.catch(()=>bufs.delete(s));bufs.set(s,p);return p}
+function loadSample(s){if(bufs.has(s))return bufs.get(s);const p=fetch('piano/'+sampleName(s)+'.mp3').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(b=>new Promise((res,rej)=>{const O=window.OfflineAudioContext||window.webkitOfflineAudioContext;new O(1,1,44100).decodeAudioData(b,res,rej)}));p.catch(()=>bufs.delete(s));bufs.set(s,p);return p}
 function pianoNote(m){const a=A(),s=nearestSample(m);const g=a.createGain();g.connect(master);let src=null,stopped=false;
  loadSample(s).then(buf=>{if(stopped)return;src=a.createBufferSource();src.buffer=buf;src.playbackRate.value=Math.pow(2,(m-s)/12)*(A4()/440);src.connect(g);g.gain.value=1.4;src.start()}).catch(()=>banner('鋼琴音色載入失敗，請改用正弦波'));
  return{stop(){stopped=true;if(src){const t=a.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.setTargetAtTime(0,t,.08);src.stop(t+.6)}}}}
 const keyTone=m=>$('tim').value==='piano'?pianoNote(m):sine(mf(m));
 $('tim').value=ls.get('tim','piano');$('tim').onchange=()=>{ls.set('tim',$('tim').value);if($('tim').value==='piano')preload()};
 function preload(){for(let m=12*(oct+1);m<=12*(oct+4);m+=3)loadSample(nearestSample(m))}
+
+/* sound check */
+const sndInfo=()=>`${ac?ac.state:'none'}・${navigator.audioSession?navigator.audioSession.type:hush?'audio':'–'}・${ac?ac.sampleRate:0} Hz・${(UA.match(/Version\/[\d.]+/)||UA.match(/Chrome\/\d+/)||[''])[0]}`;
+$('bSnd').onclick=()=>{$('snR').textContent='';$('snI').textContent='';$('dSnd').classList.remove('hide')};
+$('snT').onclick=async()=>{hushAll();stale=true;late=-1;const a=A(),v=master.gain.value;if(v<.3)$('snR').textContent='';const t=sine(440),t0=a.currentTime;await wait(700);const ok=a.state==='running'&&a.currentTime>t0;$('snR').textContent=ok?(v<.05?'App 裡的音量調到最小了，請到「音高」分頁把音量調大。':'App 正在發出聲音。如果你聽不到，請照下面檢查 iPad。'):'App 沒有成功啟動聲音，請把這個畫面截圖回報。';$('snI').textContent='回報用：'+sndInfo();await wait(1300);t.stop()};
 
 /* keyboard */
 let oct=ls.get('oct',3);const held=new Map();const picked=new Set(ls.get('picked',[]));
@@ -1481,8 +1511,8 @@ let curTab='pk';
 function tab(p){curTab=p;['pk','mt','pt'].forEach(x=>$(x).classList.toggle('hide',x!==p));document.querySelectorAll('#dr .tabs [data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p));ls.set('tab',p)}
 document.querySelectorAll('#dr .tabs [data-p]').forEach(b=>b.onclick=()=>tab(b.dataset.p));tab(ls.get('tab','pk'));
 const drOpen=()=>!$('dr').classList.contains('hide');
-$('bPrac').onclick=()=>{const h=$('dr').classList.toggle('hide');$('bPrac').classList.toggle('on',!h);if(!h&&$('tim').value==='piano')preload()};
-$('bDrX').onclick=()=>{$('dr').classList.add('hide');$('bPrac').classList.remove('on')};
+$('bPrac').onclick=()=>{const h=$('dr').classList.toggle('hide');$('bPrac').classList.toggle('on',!h);if(!h)A();else rest();if(!h&&$('tim').value==='piano')preload()};
+$('bDrX').onclick=()=>{$('dr').classList.add('hide');$('bPrac').classList.remove('on');rest()};
 $('bStopAll').onclick=()=>{stopKeys();stopVoices();metStop()};
 
 /* keys: pedal */
