@@ -150,7 +150,7 @@ body.picking:not(.viewing) #banner{bottom:calc(150px + var(--fl,0px))}#selB{posi
   </div>
   <p class="note" id="libNote" style="max-width:1240px;margin:8px auto 0"></p>
   <div id="grid"></div>
-  <div id="selB" class="hide"><b id="slN"></b><button id="slAll"></button><button id="slTag"><svg class="ic"><use href="#i-tag"/></svg>標籤</button><button id="slSet"><svg class="ic"><use href="#i-list"/></svg>加入曲目單</button><button class="btn" id="slX">完成</button></div>
+  <div id="selB" class="hide"><b id="slN"></b><button id="slAll"></button><button id="slTag"><svg class="ic"><use href="#i-tag"/></svg>標籤</button><button id="slSet"><svg class="ic"><use href="#i-list"/></svg>加入曲目單</button><button id="slSp">分出筆記</button><button class="btn" id="slX">完成</button></div>
   <div id="sets" class="hide"></div>
   <div id="empty" class="hide">
     <svg viewBox="0 0 520 220" aria-hidden="true">
@@ -297,9 +297,9 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
   <p class="note" data-for="sh" style="margin:8px 0 0">選好之後，在樂譜上從頭拉到尾。</p>
   <div class="seg" id="fonts" data-for="tx"></div>
   <label class="sld"><span id="wL">粗細</span><input type="range" id="wR" min="0" max="1" step="0.01"></label>
-  <label class="sld" data-for="pen hl tx st sh jp"><span>透明度</span><input type="range" id="aR" min="0" max="90" step="5"><span id="aV" style="min-width:3em;text-align:end"></span></label>
+  <label class="sld" data-for="pen hl tx st sh jp pv"><span>透明度</span><input type="range" id="aR" min="0" max="90" step="5"><span id="aV" style="min-width:3em;text-align:end"></span></label>
   <canvas id="wprev" data-for="pen hl er"></canvas>
-  <div data-for="pen hl tx st sh jp"><div class="grid5" id="cols"></div><label id="cusL">自訂顏色 <input type="color" id="cCustom"></label></div>
+  <div data-for="pen hl tx st sh jp pv"><div class="grid5" id="cols"></div><label id="cusL">自訂顏色 <input type="color" id="cCustom"></label></div>
 </div>
 <div id="layers" class="pop hide">
   <h4>圖層</h4>
@@ -407,7 +407,7 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
 <div id="dSet" class="dlg hide"><div>
   <h3>設定</h3>
   <div class="seg" style="margin-bottom:12px"><button id="hpB"><svg class="ic"><use href="#i-book"/></svg>使用教學</button></div>
-  <div id="verB" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="note">版本 1.6.2（2026-12-25）</span><button id="upB" class="hide" style="min-height:36px;font-size:14px">檢查更新</button><a id="pvA" class="hide" href="privacy.html" target="_blank" rel="noopener" style="color:var(--mut);font-size:14px">隱私權說明</a></div>
+  <div id="verB" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="note">版本 1.7.0（2026-12-25）</span><button id="upB" class="hide" style="min-height:36px;font-size:14px">檢查更新</button><a id="pvA" class="hide" href="privacy.html" target="_blank" rel="noopener" style="color:var(--mut);font-size:14px">隱私權說明</a></div>
   <div class="opt"><span>觸控筆碰到樂譜就直接開始寫（不用先按「標註」）</span><div class="seg" id="sAuto"><button data-v="1">開啟</button><button data-v="0">關閉</button></div></div>
   <div class="opt"><span>每次進入標註時的工具</span><div class="seg" id="sStart"><button data-v="pen">一律從筆開始</button><button data-v="last">沿用上次的工具</button></div></div>
   <div class="opt"><span>標註時，手指的動作</span><div class="seg" id="sFinger"><button data-v="erase">擦除</button><button data-v="scroll">翻頁和移動頁面</button><button data-v="none">不作用</button></div></div>
@@ -424,6 +424,7 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
   <div class="opt"><span>筆觸資訊（回報筆觸問題時可以截圖這裡）</span><p class="note" id="pnI" style="margin:0">還沒有寫過字</p></div>
   <div class="opt"><span>同步</span><p class="note" id="syDet" style="margin:0;font-size:14px"></p><p class="note" id="syUse" style="margin:0"></p><div class="seg" style="margin:4px 0"><button id="bDup">檢查重複的樂譜</button></div><div id="dlBox" class="hide"><p class="note" style="margin:4px 0">存到這台裝置、可以離線看的樂譜：</p><div class="seg" id="sDl"><button data-v="all">全部</button><button data-v="used">只有打開過的，和曲目單裡的</button></div><p class="note" id="dlI" style="margin:4px 0 0"></p></div><div id="cloudBox" class="seg"></div><p class="note" id="offI" style="margin:0"></p></div>
   <div class="opt" id="shBox"><span>分享這個 App</span><p class="note" style="margin:0">分享的是「樂譜閱讀器」這個工具，不會附上你的樂譜和標註。對方打開後是空的樂譜庫，要自己匯入，資料只存在他的裝置。</p><div><claude-share style="--claude-height:44px;--claude-radius:12px"></claude-share></div></div>
+  <div class="opt"><span>從其他讀譜 App 換過來</span><p class="note" style="margin:0">在 Piascore 這類 App 寫過筆記的樂譜，匯出成含筆記的 PDF 放進來，這裡可以把筆記分出來：樂譜變乾淨，筆記變成可以隱藏、移動和擦掉的標註。</p><div class="seg"><button id="spAll">檢查全部樂譜</button></div></div>
   <div class="opt"><span>備份（所有樂譜、標註和曲目單）</span><div class="seg"><button id="bkOut">匯出備份</button><button id="bkIn">從備份還原</button><input type="file" id="fBk" accept=".zip,application/zip" class="hide"></div></div>
   <p class="note">翻頁：左右滑動、點上面設定的翻頁範圍，或用藍牙踏板（設成方向鍵或 Page Up / Page Down 模式）。點中間叫出選單，兩指放大縮小。</p>
   <div class="row"><button class="btn" data-x>完成</button></div>
@@ -526,6 +527,14 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
   <div id="hpL"></div>
   <div class="row"><button class="btn" data-x>完成</button></div>
 </div></div>
+<style>.spv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.spv figure{margin:0}.spv canvas{width:100%;display:block;background:#fff;border:1px solid var(--line);border-radius:8px}.spv figcaption{font-size:14px;margin-top:4px;color:var(--mut)}</style>
+<div id="dSp" class="dlg hide"><div>
+  <h3 id="spT"></h3><p id="spM" class="note" style="font-size:15px;margin:0"></p>
+  <div id="spV" class="spv"><figure><canvas id="spA"></canvas><figcaption>樂譜</figcaption></figure><figure><canvas id="spB"></canvas><figcaption>筆記</figcaption></figure></div>
+  <div class="opt" id="spLB"><span>筆記放在</span><div class="seg" id="spL"><button data-v="personal">個人層</button><button data-v="shared">共用層</button></div></div>
+  <p id="spN" class="note"></p>
+  <div class="row"><button id="spX">先不要</button><button class="btn" id="spOk">分出來</button></div>
+</div></div>
 <div id="tut" class="hide" role="status" aria-live="polite"></div><div id="tip" class="hide" role="status"></div><div id="hov" aria-hidden="true"></div>
 <div id="dJump" class="dlg hide"><div><h3 id="juT"></h3><div id="juL" class="lst"></div><div class="row"><button data-x>關閉</button></div></div></div>
 <div id="dTxt" class="dlg hide"><div>
@@ -551,6 +560,7 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
     <button id="mTag">標籤</button>
     <button id="mLay">調整頁面（裁邊、旋轉）</button>
     <button id="mCut">切譜（分成幾份）</button>
+    <button id="mSp">把筆記分出來</button>
     <button id="mEx">匯出含標註的 PDF</button>
     <button id="mRen">重新命名</button>
     <button id="mFn" style="white-space:normal;height:auto;overflow-wrap:anywhere"></button>
@@ -565,6 +575,7 @@ body.low:not(.ann) .edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));t
 <script src="dropbox.js"></script>
 <script src="gdrive.js"></script>
 <script src="cloud.js"></script>
+<script src="split.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -675,7 +686,7 @@ $('tmL').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;con
 /* choosing several scores at once */
 function setPick(on){pick=on?new Set():null;drawLib()}
 function drawPick(){const bar=!!pick&&libTab==='s';$('selB').classList.toggle('hide',!bar);document.body.classList.toggle('picking',bar&&!cur);$('grid').classList.toggle('pick',!!pick);$('bPick').classList.toggle('on',!!pick);if(!pick)return;for(const id of pick)if(!scoreOf(id))pick.delete(id);document.querySelectorAll('#grid .card').forEach(c=>{const v=pick.has(c.dataset.id);c.classList.toggle('sel',v);c.setAttribute('aria-pressed',v)});
- $('slN').textContent=`已選 ${pick.size} 份`;const every=libIds.length>0&&libIds.every(id=>pick.has(id));$('slAll').textContent=every?'取消全選':`全選這 ${libIds.length} 份`;$('slAll').disabled=!libIds.length;$('slTag').disabled=$('slSet').disabled=!pick.size}
+ $('slN').textContent=`已選 ${pick.size} 份`;const every=libIds.length>0&&libIds.every(id=>pick.has(id));$('slAll').textContent=every?'取消全選':`全選這 ${libIds.length} 份`;$('slAll').disabled=!libIds.length;$('slTag').disabled=$('slSet').disabled=$('slSp').disabled=!pick.size}
 $('bPick').onclick=()=>setPick(!pick);$('slX').onclick=()=>setPick(false);
 $('slAll').onclick=()=>{const every=libIds.every(id=>pick.has(id));for(const id of libIds)every?pick.delete(id):pick.add(id);drawPick()};
 $('slTag').onclick=()=>openTag([...pick]);$('slSet').onclick=()=>pickSet([...pick]);
@@ -692,7 +703,7 @@ $('q').oninput=drawLib;
 $('dirS').onchange=e=>{ls.set('dir',e.target.value);drawLib()};
 $('sortS').onchange=e=>{ls.set('sort_'+libTab,e.target.value);drawLib()};
 $('bImp').onclick=()=>$('fImp').click();
-$('fImp').onchange=async e=>{const fs=[...e.target.files];e.target.value='';let i=0,bad=0;const dup=[];for(const f of fs){if(fs.length>1)banner(`匯入中 ${++i} / ${fs.length}`);if(f.size>maxMB()*MB){bad++;await tell('檔案太大，沒有匯入',bigWhy(f.name.replace(/\.pdf$/i,''),f.size));continue}if(Sy.on&&f.size>Sy.cap*MB)await tell('這份不會同步',`「${f.name}」有 ${mbOf(f.size)}，超過同步上限 ${Sy.cap} MB，只會存在這台裝置。匯入後可以長按它，用「切譜」分成幾份，每一份就能同步。`);try{const data=await f.arrayBuffer(),was=await sameAs(data);if(was){dup.push(was.title);if(was.nd){const x=await readPdf(data);await putPdf({id:was.id,data});const t=await get('scores',was.id);if(t)await put('scores',Object.assign(t,x,{nd:0}))}continue}await importPDF(data,f.name.replace(/\.pdf$/i,''))}catch(err){bad++;banner('無法匯入「'+f.name+'」：'+err.message)}}const got=fs.length-bad-dup.length;if(dup.length&&!bad)banner(dup.length===1&&fs.length===1?`這份譜已經在樂譜庫裡：「${dup[0]}」，沒有重複匯入`:`${got?`已匯入 ${got} 份，另外 `:''}${dup.length} 份原本就有，沒有重複匯入`);else if(fs.length>1&&!bad)banner(`已匯入 ${fs.length} 份樂譜`);loadLib();syncSoon()};
+$('fImp').onchange=async e=>{const fs=[...e.target.files];e.target.value='';let i=0,bad=0;const dup=[],withN=[];for(const f of fs){if(fs.length>1)banner(`匯入中 ${++i} / ${fs.length}`);if(f.size>maxMB()*MB){bad++;await tell('檔案太大，沒有匯入',bigWhy(f.name.replace(/\.pdf$/i,''),f.size));continue}if(Sy.on&&f.size>Sy.cap*MB)await tell('這份不會同步',`「${f.name}」有 ${mbOf(f.size)}，超過同步上限 ${Sy.cap} MB，只會存在這台裝置。匯入後可以長按它，用「切譜」分成幾份，每一份就能同步。`);try{const data=await f.arrayBuffer(),was=await sameAs(data);if(was){dup.push(was.title);if(was.nd){const x=await readPdf(data);await putPdf({id:was.id,data});const t=await get('scores',was.id);if(t)await put('scores',Object.assign(t,x,{nd:0}))}continue}const nid=await importPDF(data,f.name.replace(/\.pdf$/i,''));if(f.size<80*MB&&await hasNotes(data))withN.push(nid)}catch(err){bad++;banner('無法匯入「'+f.name+'」：'+err.message)}}const got=fs.length-bad-dup.length;await loadLib();if(dup.length&&!bad)banner(dup.length===1&&fs.length===1?`這份譜已經在樂譜庫裡：「${dup[0]}」，沒有重複匯入`:`${got?`已匯入 ${got} 份，另外 `:''}${dup.length} 份原本就有，沒有重複匯入`);else if(fs.length>1&&!bad)banner(`已匯入 ${fs.length} 份樂譜`);if(withN.length===1)await askSplit(withN[0]);else if(withN.length)await splitMany(withN,`剛匯入的樂譜裡，有 ${withN.length} 份疊著其他 App 寫的筆記。`);loadLib();syncSoon()};
 /* Safari can refuse to store a picture (Blob) again once it has been read back from its database, which made every later save of that score fail. Keep thumbnails as text. */
 async function fixThumbs(){for(const s of scores)if(s.thumb&&typeof s.thumb!=='string'){let t='';try{t=await new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>j(f.error);f.readAsDataURL(s.thumb)})}catch(e){}if(!/^data:image\//.test(t)){try{const f=await getPdf(s.id);t=f?(await readPdf(f.data)).thumb:''}catch(e){t=''}}const now=await get('scores',s.id);if(now){now.thumb=t||'';await put('scores',now);s.thumb=now.thumb}}}
 async function readPdf(data){const d=await pdfjsLib.getDocument({data:data.slice(0)}).promise;let thumb=null;try{const p=await d.getPage(1);const vp=p.getViewport({scale:1});const v2=p.getViewport({scale:360/vp.width});const c=document.createElement('canvas');c.width=v2.width;c.height=v2.height;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await p.render({canvasContext:x,viewport:v2}).promise;thumb=c.toDataURL('image/jpeg',.75)}catch(e){}const pages=d.numPages;d.destroy();return{pages,thumb}}
@@ -711,7 +722,7 @@ $('mOpen').onclick=()=>{$('dMenu').classList.add('hide');curSet=null;openScore(m
 $('mDl').onclick=async()=>{$('dMenu').classList.add('hide');const s=await get('scores',menuId);if(!s)return;if(s.nd){banner('下載中…',60000);try{await fetchPdf(s);banner('「'+s.title+'」已存到這台裝置')}catch(e){$('banner').classList.add('hide');if(e.big)tell('檔案太大，打不開',e.message);else banner('下載沒有成功，請確認網路後再試一次')}}else{await del('pdfs',s.id);s.nd=1;await put('scores',s)}loadLib()};
 $('mFn').onclick=async()=>{$('dMenu').classList.add('hide');const s=await get('scores',menuId);if(!s||!s.fn)return;Object.assign(s,{title:s.fn,mt:Date.now(),dirty:1});await put('scores',s);await loadLib();syncSoon()};
 $('mRen').onclick=async()=>{$('dMenu').classList.add('hide');const s=await get('scores',menuId);const n=await confirmBox('重新命名','',true,s.title);if(n){Object.assign(s,{title:n,mt:Date.now(),dirty:1});await put('scores',s);loadLib();syncSoon()}};
-$('mDel').onclick=async()=>{$('dMenu').classList.add('hide');const id=menuId,s=scoreOf(id);if(await confirmBox('刪除樂譜？','「'+(s?s.title:'')+'」和它的標註都會刪除'+(s&&(s.synced||s.v)?'，已同步的其他裝置也會一起刪除':'')+(Sy.cloud?'。PDF 可以在 '+Sy.cloud.name+' 的'+Sy.cloud.trash+'救回，標註無法復原。':'，無法復原。'))){await bury(id,s&&(s.synced||s.v),s&&s.asset);await dropScore(id);loadLib();syncSoon()}};
+$('mDel').onclick=async()=>{$('dMenu').classList.add('hide');const id=menuId,s=scoreOf(id);if(await confirmBox('刪除樂譜？','「'+(s?s.title:'')+'」和它的標註都會刪除'+(s&&(s.synced||s.v)?'，已同步的其他裝置也會一起刪除':'')+(Sy.cloud?'。PDF 可以在 '+Sy.cloud.name+' 的'+Sy.cloud.trash+'救回，標註無法復原。':'，無法復原。'))){await bury(id,s&&(s.synced||s.v||s.bak),s&&(s.asset||s.bak));await dropScore(id);loadLib();syncSoon()}};
 async function dropScore(id){await del('scores',id);await del('pdfs',id);await del('ann',id);}
 $('mTag').onclick=()=>{$('dMenu').classList.add('hide');openTag([menuId])};
 $('mAdd').onclick=()=>{$('dMenu').classList.add('hide');pickSet([menuId])};
@@ -761,18 +772,18 @@ const blobOf=id=>Sy.as&&Sy.as.fetch?Sy.as.fetch(id):fetch('/_blob/'+id);
 const cloudHash=async b=>Sy.cloud&&Sy.cloud.hash?Sy.cloud.hash(b).catch(()=>''):'';
 const sha=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');
 /* leaving a cloud account: keep everything here, and forget what had been sent so that the next account gets it all */
-async function unlinkCloud(){Sy={on:false};R.clear();for(const s of await all('scores')){if(s.nd){await dropScore(s.id);continue}delete s.asset;delete s.synced;delete s.v;s.dirty=1;await put('scores',s)}for(const l of await all('sets')){delete l.synced;l.dirty=1;await put('sets',l)}for(const a of await all('ann')){normAnn(a);a.mts={};a.dp={};for(const L of LAYERS)for(const p in a[L])if(a[L][p].length)a.dp[p]=1;await put('ann',a)}await del('meta','dels');await loadLib();syShow('未連接雲端','已中斷連接。樂譜和標註都還在這台裝置，雲端上的檔案也沒有刪除。')}
+async function unlinkCloud(){Sy={on:false};R.clear();for(const s of await all('scores')){if(s.nd){await dropScore(s.id);continue}delete s.asset;delete s.bak;delete s.synced;delete s.v;s.dirty=1;await put('scores',s)}for(const l of await all('sets')){delete l.synced;l.dirty=1;await put('sets',l)}for(const a of await all('ann')){normAnn(a);a.mts={};a.dp={};for(const L of LAYERS)for(const p in a[L])if(a[L][p].length)a.dp[p]=1;await put('ann',a)}await del('meta','dels');await loadLib();syShow('未連接雲端','已中斷連接。樂譜和標註都還在這台裝置，雲端上的檔案也沒有刪除。')}
 /* PDFs that are in the cloud folder show up as scores at once, without fetching them. Every device gives them the same id, made from the file's own id.
    s.v marks one that has nothing of its own to sync yet: its record is written on the first mark, rename or set list change. */
 const pdfScore=id=>'s'+[...new TextEncoder().encode(id)].reduce((h,b)=>(h*33n^BigInt(b))&0xffffffffffffffffn,5381n).toString(36);
 async function syNew(){const have=await all('scores'),files=Sy.cloud.pdfs(),dels=((await get('meta','dels'))||{v:{}}).v,byA=new Map();let late=false,ch=false,n=0;
- for(const [id,d] of R)if(d.k==='s'&&!d.del&&d.pdf)byA.set(d.pdf,id);const fileOf=new Map(files.map(f=>[f.id,f]));
+ for(const [id,d] of R)if(d.k==='s'&&!d.del&&d.pdf)byA.set(d.pdf,id);for(const s of have)if(s.bak)byA.set(s.bak,s.id);const fileOf=new Map(files.map(f=>[f.id,f]));
  for(const s of have){if(s.v||!s.asset||!s.ch||fileOf.has(s.asset))continue;const g=files.find(f=>f.hash===s.ch&&!byA.has(f.id));if(!g)continue;const t=await get('scores',s.id);if(!t)continue;Object.assign(t,{asset:g.id,mt:Date.now(),dirty:1});await put('scores',t);s.asset=g.id;byA.set(g.id,s.id);if(cur&&cur.id===s.id)cur.asset=g.id;ch=true}
  for(const s of have){if(!s.asset)continue;const o=byA.get(s.asset),f=fileOf.get(s.asset);
   if(s.v&&!(cur&&cur.id===s.id)&&(!f||o&&o!==s.id)){if(o&&!s.nd){const t=await get('scores',o),p=await getPdf(s.id);if(t&&t.nd&&p){await putPdf({id:o,data:p.data});Object.assign(t,{nd:0,thumb:s.thumb,pages:s.pages});await put('scores',t)}}await dropScore(s.id);s.gone=1;ch=true;continue}
   if(!byA.has(s.asset))byA.set(s.asset,s.id);if(!f)continue;const u={};if((s.dir||'')!==f.dir)u.dir=f.dir;if(s.size!==f.size)u.size=f.size;if(f.hash&&s.ch!==f.hash)u.ch=f.hash;if(!s.v&&R.has(s.id)&&(f.hash&&R.get(s.id).ch!==f.hash||R.get(s.id).fn!==f.name))u.dirty=1;if(s.fn!==f.name){u.fn=f.name;if(s.v||s.fn&&s.fn===s.title){u.title=f.name;if(!s.v){u.mt=Date.now();u.dirty=1}}}if(Object.keys(u).length){const t=await get('scores',s.id);if(t){await put('scores',Object.assign(t,u));ch=true}}}
  const taken=new Set(files.filter(f=>byA.has(f.id)).map(f=>f.hash)),fresh=files.filter(f=>!byA.has(f.id)).sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1)),add=[];
- for(const f of fresh){if(f.hash&&taken.has(f.hash))continue;if(Date.now()-f.at<120000){late=true;continue}const id=pdfScore(f.id);if(dels[id]||R.has(id)||add.some(s=>s.id===id))continue;const ex=have.find(s=>s.id===id);if(ex){if(!ex.asset){const t=await get('scores',id);t.asset=f.id;t.dir=f.dir;t.size=f.size;if(f.hash)t.ch=f.hash;if(!(t.bm||[]).length&&!t.lay&&(!t.fn||t.fn===t.title)){t.v=1;t.dirty=0;t.title=t.fn=f.name}await put('scores',t);taken.add(f.hash);ch=true}continue}taken.add(f.hash);add.push({id,title:f.name,fn:f.name,dir:f.dir,size:f.size,pages:0,added:f.at,mt:f.at,asset:f.id,...(f.hash?{ch:f.hash}:{}),v:1,nd:1})}
+ for(const f of fresh){if(f.hash&&taken.has(f.hash))continue;if(Date.now()-f.at<120000){late=true;continue}let id=pdfScore(f.id);const rd=R.get(id);if(rd&&!rd.del&&rd.cl&&rd.pdf!==f.id)id=pdfScore(f.id+'#');if(dels[id]||R.has(id)||add.some(s=>s.id===id))continue;const ex=have.find(s=>s.id===id);if(ex){if(!ex.asset){const t=await get('scores',id);t.asset=f.id;t.dir=f.dir;t.size=f.size;if(f.hash)t.ch=f.hash;if(!(t.bm||[]).length&&!t.lay&&(!t.fn||t.fn===t.title)){t.v=1;t.dirty=0;t.title=t.fn=f.name}await put('scores',t);taken.add(f.hash);ch=true}continue}taken.add(f.hash);add.push({id,title:f.name,fn:f.name,dir:f.dir,size:f.size,pages:0,added:f.at,mt:f.at,asset:f.id,...(f.hash?{ch:f.hash}:{}),v:1,nd:1})}
  if(add.length){await tx('scores','readwrite',st=>{for(const s of add)st.put(s)});n=add.length;ch=true}
  if(late)setTimeout(()=>syncSoon(0),125000);if(ch){[scores,sets]=await Promise.all([all('scores'),all('sets')]);if(!cur)drawLib()}if(n>=5)banner(`在雲端找到 ${n} 份新的樂譜`)}
 /* give such a score its own record as soon as there is something to keep */
@@ -795,8 +806,8 @@ async function syPull(){const dels=((await get('meta','dels'))||{v:{}}).v;let ch
   if(d.k==='l'){const s=await get('sets',id);if(d.del){if(s&&!(s.dirty&&s.mt>d.mt)){await del('sets',id);ch=true}}else if(!s||d.mt>(s.mt||0)){await put('sets',{id,name:d.name,items:d.items||[],mt:d.mt,synced:1});ch=true}continue}
   if(d.k!=='s')continue;let s=await get('scores',id);
   if(d.del){if(s&&!(cur&&cur.id===id)){await dropScore(id);ch=true}continue}
-  if(!s){s={id,title:d.title,pages:d.pages,added:d.added||d.mt,mt:d.mt,asset:d.pdf,h:d.h,...(d.ch?{ch:d.ch}:{}),...(d.fn?{fn:d.fn}:{}),bm:d.bm||[],lay:d.lay||null,synced:1,nd:1};await put('scores',s);ch=true}
-  else if(d.mt>(s.mt||0)||!s.synced){if(d.mt>(s.mt||0)){s.title=d.title;const nl=JSON.stringify(s.lay||null)!==JSON.stringify(d.lay||null);s.bm=d.bm||[];s.lay=d.lay||null;s.mt=d.mt;s.dirty=0;if(d.pdf)s.asset=d.pdf;if(d.ch)s.ch=d.ch;if(d.fn)s.fn=d.fn;if(cur&&cur.id===id){cur.bm=s.bm;cur.title=s.title;if(nl){await calmDown();if(cur&&cur.id===id){cur.lay=s.lay;thB.clear();render()}}}}s.asset=s.asset||d.pdf;s.synced=1;delete s.v;await put('scores',s);ch=true}
+  if(!s){s={id,title:d.title,pages:d.pages,added:d.added||d.mt,mt:d.mt,asset:d.pdf,h:d.h,...(d.ch?{ch:d.ch}:{}),...(d.fn?{fn:d.fn}:{}),...(d.cl?{cl:d.cl}:{}),bm:d.bm||[],lay:d.lay||null,synced:1,nd:1};await put('scores',s);ch=true}
+  else if(d.mt>(s.mt||0)||!s.synced||(d.cl||0)>(s.cl||0)){const mine=(s.cl||0)>(d.cl||0);if((d.cl||0)>(s.cl||0)){s.cl=d.cl;if(d.pdf)s.asset=d.pdf;if(d.ch)s.ch=d.ch;delete s.bak}if(d.mt>(s.mt||0)){s.title=d.title;const nl=JSON.stringify(s.lay||null)!==JSON.stringify(d.lay||null);s.bm=d.bm||[];s.lay=d.lay||null;s.mt=d.mt;s.dirty=mine?1:0;if(!mine){if(d.pdf)s.asset=d.pdf;if(d.ch)s.ch=d.ch;if(d.fn)s.fn=d.fn}if(cur&&cur.id===id){cur.bm=s.bm;cur.title=s.title;if(nl){await calmDown();if(cur&&cur.id===id){cur.lay=s.lay;thB.clear();render()}}}}if(!mine)s.asset=s.asset||d.pdf;s.synced=1;delete s.v;await put('scores',s);ch=true}
   const am=d.am||{};let rec=null;for(const p in am){rec=rec||await recOf(id);if(rec.mts[p]===am[p])continue;const g=await col().doc(id).collection('p').doc(p).get();if(!g.exists)continue;let b=g.data();if(b.blob)b=await(await blobOf(b.blob)).json();
     await calmDown();rec=await recOf(id);const sh=JSON.parse(b.s||'[]'),pe=JSON.parse(b.p||'[]'),nv=JSON.parse(b.n||'[]');for(const a of[sh,pe])for(let i=a.length-1;i>=0;i--)if(a[i].t==='j')nv.push(...a.splice(i,1));if(rec.dp[p]){rec.nav[p]=union(nv,rec.nav[p]||[]);rec.shared[p]=union(sh,rec.shared[p]||[]);rec.personal[p]=union(pe,rec.personal[p]||[])}else{rec.shared[p]=sh;rec.personal[p]=pe;rec.nav[p]=nv}
     rec.mts[p]=am[p];await put('ann',rec);if(rec===ann&&paneOf(p)>=0){sel=null;placeSel();undoS=undoS.filter(u=>+u.p!==+p);redoS=[];drawLayers()}}}
@@ -811,8 +822,9 @@ async function syPush(){const c=col(),m=await get('meta','dels');
    const own=new Set([...R.values()].filter(d=>!d.del).map(d=>d.pdf)),same=fs.find(x=>x.hash===ch&&!own.has(x.id)),pid=same&&pdfScore(same.id);
    if(same&&pid!==s.id&&!R.has(pid)){if(cur&&cur.id===s.id)continue;if(!await get('scores',pid))await put('scores',{id:pid,title:same.name,fn:same.name,dir:same.dir,size:same.size,pages:s.pages,added:same.at,mt:same.at,asset:same.id,ch,v:1});await adopt(s,pid,f);syAgain=true;continue}
    if(!same&&f.data.byteLength>Sy.cap*1048576){skipped.push(s.title);continue}if(ch)s.ch=ch;
-   const aid=same&&same.id||!Sy.cloud&&await already(s,f.data.byteLength)||(await Sy.as.upload(new Blob([f.data],{type:'application/pdf'}),...(Sy.cloud?[s.title]:[]))).id,h=s.h;syStep='記錄上傳';s=(await get('scores',s.id))||s;s.h=h;s.asset=aid;if(ch)s.ch=ch;await put('scores',s)}syStep='寫入樂譜資料';
-  const t={title:s.title,mt:s.mt||Date.now(),pdf:s.asset,h:s.h||'',bm:s.bm||[],lay:s.lay||null,...(s.ch?{ch:s.ch}:{}),...(s.fn?{fn:s.fn}:{})},r=R.get(s.id);if(r&&!r.del){await c.doc(s.id).update(t);Object.assign(r,t)}else{const b={k:'s',pages:s.pages||0,added:s.added||0,am:{},...t};await c.doc(s.id).set(b);R.set(s.id,J(b))}
+   if(s.bak){if(Sy.cloud&&Sy.as.backup){syStep='保留原檔';await Sy.as.backup(s.bak);syStep='上傳'}const t=await get('scores',s.id);if(t){delete t.bak;await put('scores',t)}delete s.bak}
+   const aid=same&&same.id||!Sy.cloud&&await already(s,f.data.byteLength)||(await Sy.as.upload(new Blob([f.data],{type:'application/pdf'}),...(Sy.cloud?[s.title,s.dir]:[]))).id,h=s.h;syStep='記錄上傳';s=(await get('scores',s.id))||s;s.h=h;s.asset=aid;if(ch)s.ch=ch;await put('scores',s)}syStep='寫入樂譜資料';
+  const t={title:s.title,mt:s.mt||Date.now(),pdf:s.asset,h:s.h||'',bm:s.bm||[],lay:s.lay||null,...(s.ch?{ch:s.ch}:{}),...(s.fn?{fn:s.fn}:{}),...(s.cl?{cl:s.cl}:{})},r=R.get(s.id);if(r&&!r.del){await c.doc(s.id).update(t);Object.assign(r,t)}else{const b={k:'s',pages:s.pages||0,added:s.added||0,am:{},...t};await c.doc(s.id).set(b);R.set(s.id,J(b))}
   const now=await get('scores',s.id);if(now){delete now.v;Object.assign(now,{synced:1,h:s.h,asset:s.asset,mt:now.mt||t.mt,dirty:now.mt&&now.mt!==t.mt?1:0});await put('scores',now)}}catch(e){firstErr=firstErr||[e,syStep];if(/quota|revoked|not_granted/.test(e&&e.code||''))throw e}
  for(const id of [...dirtyA]){const r=R.get(id);if(!r||r.del){if(!await get('scores',id))dirtyA.delete(id);continue}let rec=await recOf(id);
   for(const p of Object.keys(rec.dp)){syStep='寫入標註';syShow('同步標註中…');const v=rec.dp[p],mt=Date.now();let b={mt,s:JSON.stringify(rec.shared[p]||[]),p:JSON.stringify(rec.personal[p]||[]),n:JSON.stringify(rec.nav[p]||[])};if(!Sy.cloud&&(b.s.length+b.p.length+b.n.length)*3>240e3&&new Blob([b.s,b.p,b.n]).size>240e3){const u=await Sy.as.upload(new Blob([JSON.stringify(b)],{type:'application/json'}));b={mt,blob:u.id}}
@@ -822,14 +834,16 @@ async function syPush(){const c=col(),m=await get('meta','dels');
 /* an upload can arrive while its answer gets lost: look for the same file before sending it again */
 let bad=new Set();async function already(s,size){if(!s.h)return null;const used=new Set([...R.values()].map(d=>d.pdf)),l=(await Sy.as.list().catch(()=>({assets:[]}))).assets||[];for(const a of l){if(a.sizeBytes!==size||used.has(a.id)||bad.has(a.id))continue;try{const r=await blobOf(a.id);if(!r.ok)continue;const b=await r.arrayBuffer(),x=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(v=>v.toString(16).padStart(2,'0')).join('');if(x===s.h)return a.id;bad.add(a.id)}catch(e){return null}}return null}
 /* the same PDF was already brought in on another device: fold this copy into that one */
-async function adopt(s,id,f){const d0=R.get(id)||{},t=(await get('scores',id))||{id,title:d0.title||s.title,pages:d0.pages||s.pages,added:d0.added||s.added,mt:d0.mt||1,synced:1,asset:d0.pdf,bm:d0.bm||[],lay:d0.lay||null,nd:1,...(d0.ch?{ch:d0.ch}:{}),...(d0.fn?{fn:d0.fn}:{})};if(f&&!await getPdf(id)){await putPdf({id,data:f.data});t.nd=0}t.thumb=t.thumb||s.thumb;t.pages=t.pages||s.pages;if(tagsOf(s).length){t.tg=[...new Set([...tagsOf(t),...tagsOf(s)])];t.tt=Date.now()}
+async function adopt(s,id,f){const d0=R.get(id)||{},t=(await get('scores',id))||{id,title:d0.title||s.title,pages:d0.pages||s.pages,added:d0.added||s.added,mt:d0.mt||1,synced:1,asset:d0.pdf,bm:d0.bm||[],lay:d0.lay||null,nd:1,...(d0.ch?{ch:d0.ch}:{}),...(d0.fn?{fn:d0.fn}:{}),...(d0.cl?{cl:d0.cl,pcl:d0.cl}:{})};if(f&&!await getPdf(id)){await putPdf({id,data:f.data});t.nd=0}t.thumb=t.thumb||s.thumb;t.pages=t.pages||s.pages;if(tagsOf(s).length){t.tg=[...new Set([...tagsOf(t),...tagsOf(s)])];t.tt=Date.now()}
  const a=normAnn((await get('ann',s.id))||{id:s.id}),b=await recOf(id),bare=!LAYERS.some(L=>Object.values(b[L]).some(x=>x.length))&&!Object.keys((R.get(id)||{}).am||{}).length,d=R.get(id)||{},bm=t.bm&&t.bm.length?t.bm:d.bm||[],add=(s.bm||[]).filter(m=>!bm.some(x=>x.p===m.p));let own=false;
  if(add.length){t.bm=[...bm,...add];own=true}if(s.lay&&!t.lay&&!d.lay&&bare){t.lay=s.lay;own=true}if(own){t.mt=Date.now();t.dirty=1;delete t.v}await put('scores',t);
  for(const L of LAYERS)for(const p in a[L])if(a[L][p].length){b[L][p]=union(b[L][p]||[],a[L][p]);b.dp[p]=(b.dp[p]||0)+1;dirtyA.add(id)}await put('ann',b);
  for(const l of await all('sets'))if(l.items.includes(s.id)){l.items=[...new Set(l.items.map(x=>x===s.id?id:x))];l.dirty=1;l.mt=Date.now();await put('sets',l)}dirtyA.delete(s.id);await dropScore(s.id);if(!cur)loadLib()}
-async function fetchPdf(s){if(s.size>maxMB()*MB)throw Object.assign(new Error(bigWhy(s.title,s.size)),{big:1});const r=await blobOf(s.asset);if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.arrayBuffer(),x=await readPdf(data);await putPdf({id:s.id,data});const now=await get('scores',s.id);if(now){Object.assign(now,x,{nd:0});await put('scores',now)}return{id:s.id,data}}
-let downing=false,downAgain=false;async function syDown(){if(downing){downAgain=true;return}downing=true;try{do{downAgain=false;const now=await all('scores'),inSet=new Set((await all('sets')).flatMap(l=>l.items)),every=!Sy.cloud||dlSet(now)==='all',l=now.filter(s=>s.nd&&s.asset&&!(s.size>250*1048576)&&(every||inSet.has(s.id)));let i=0,drawn=Date.now();
-  for(const s of l){if(!Sy.on||downAgain&&Sy.cloud)break;const m=syMsg;$('syTx').textContent=`下載樂譜 ${++i} / ${l.length}`;const t=await get('scores',s.id);if(t&&t.nd)await fetchPdf(t).catch(()=>{});$('syTx').textContent=m;if(!cur&&(i===l.length||Date.now()-drawn>4000)){drawn=Date.now();await loadLib()}}}while(downAgain)}finally{downing=false}}
+async function fetchPdf(s){if(s.size>maxMB()*MB)throw Object.assign(new Error(bigWhy(s.title,s.size)),{big:1});const r=await blobOf(s.asset);if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.arrayBuffer(),x=await readPdf(data);await putPdf({id:s.id,data});const now=await get('scores',s.id);if(now){Object.assign(now,x,{nd:0,size:data.byteLength});if(now.asset===s.asset)now.pcl=now.cl||0;await put('scores',now)}return{id:s.id,data}}
+/* another device has taken the notes out of this PDF: the one here is used until the new one has arrived */
+const oldPdf=s=>!s.nd&&(s.cl||0)!==(s.pcl||0);
+let downing=false,downAgain=false;async function syDown(){if(downing){downAgain=true;return}downing=true;try{do{downAgain=false;const now=await all('scores'),inSet=new Set((await all('sets')).flatMap(l=>l.items)),every=!Sy.cloud||dlSet(now)==='all',l=now.filter(s=>s.asset&&!(s.size>250*1048576)&&(s.nd&&(every||inSet.has(s.id))||oldPdf(s)));let i=0,drawn=Date.now();
+  for(const s of l){if(!Sy.on||downAgain&&Sy.cloud)break;const m=syMsg;$('syTx').textContent=`下載樂譜 ${++i} / ${l.length}`;const t=await get('scores',s.id);if(t&&(t.nd||oldPdf(t)))await fetchPdf(t).catch(()=>{});$('syTx').textContent=m;if(!cur&&(i===l.length||Date.now()-drawn>4000)){drawn=Date.now();await loadLib()}}}while(downAgain)}finally{downing=false}}
 $('syB').onclick=()=>{if(Sy.cloud&&Sy.cloud.again()){Sy.cloud.connect();return}$('dSet').classList.remove('hide');drawZones();syUsage();syncSoon(0)};
 $('sDl').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.dl=b.dataset.v;ls.set('set',S);drawDl();downAgain=true;syDown()};
 function drawDl(){$('dlBox').classList.toggle('hide',!Sy.cloud);if(!Sy.cloud)return;const m=dlMode(),here=scores.filter(s=>!s.nd),mb=l=>{const b=l.reduce((a,s)=>a+(s.size||0),0)/1048576;return b>1024?(b/1024).toFixed(1)+' GB':Math.round(b)+' MB'};document.querySelectorAll('#sDl button').forEach(b=>b.classList.toggle('on',b.dataset.v===m));$('dlI').textContent=`這台裝置已存 ${here.length} 份（${mb(here)}），全部共 ${scores.length} 份（${mb(scores)}）`}
@@ -871,7 +885,7 @@ $('exP').onclick=e=>{const v=e.target.dataset.v;if(v){exS.p=v;ls.set('ex',{p:v})
 $('pgX').onclick=()=>{$('dPages').classList.add('hide');openEx(cur.id)};$('mEx').onclick=()=>{$('dMenu').classList.add('hide');openEx(menuId)};
 $('exOk').onclick=async()=>{const b=$('exOk');b.disabled=true;try{const o=await exportPdf(exId,exS.l,exS.p==='only',(i,n)=>{b.textContent=`處理中 ${i} / ${n}`});$('dEx').classList.add('hide');const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):{save:saveFile};if(!dl)throw new Error('這裡不能下載檔案，請改用瀏覽器打開');await dl.save({...o,...(window.claude?{}:{title:'PDF 準備好了'})});banner('PDF 已交給系統儲存')}
  catch(e){if(e&&e.code!=='declined'){console.warn(e);banner(e&&e.say||'匯出沒有完成：'+(e&&e.message||e))}}b.disabled=false;b.textContent='匯出'};
-let libP=null;const pdfLib=()=>libP||(libP=new Promise((res,rej)=>{const t=document.createElement('script');t.src='pdf-lib.min.js';t.onload=()=>res(window.PDFLib);t.onerror=()=>{libP=null;t.remove();rej(new Error('匯出元件沒有載入，請連上網路再試'))};document.head.appendChild(t)}));
+let libP=null;const pdfLib=()=>libP||(libP=new Promise((res,rej)=>{const t=document.createElement('script');t.src='pdf-lib.min.js';t.onload=()=>res(window.PDFLib);t.onerror=()=>{libP=null;t.remove();rej(new Error('PDF 元件沒有載入，請連上網路再試'))};document.head.appendChild(t)}));
 const mul=(a,b)=>[a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]];
 /* fonts used in text marks must be there before drawing */
 async function fontsFor(list){const w=list.filter(i=>i.t==='x');for(const i of w)needFont(i.f,i.s);for(const i of w){const F=FONTS[i.f]||FONTS.sans,l=$('ft-'+i.f);for(let n=0;F[2]&&l&&l.isConnected&&!l.dataset.ok&&n<40;n++)await wait(100);await Promise.race([document.fonts.load(`${i.f==='ital'?'italic ':''}500 40px "${F[1]}"`,i.s).catch(()=>{}),wait(4000)])}}
@@ -886,7 +900,7 @@ async function exportPdf(id,layers,only,step){const s=await get('scores',id),f=a
   for(let n=1;n<=N;n++){const it=marks(n),g=layOf(n,lay);if(only&&!it.length){drop.push(old[n-1]);continue}kept++;if(!it.length&&!g.q&&!g.a&&isFull(g.f))continue;step(n,N);await wait(0);
    const page=await jd.getPage(n),v=turned(page,g,1),[l,t,r,b]=g.f,w=(r-l)*v.width,h=(b-t)*v.height,an=g.a*Math.PI/180,C=Math.cos(an),Z=Math.sin(an),cx=v.width/2,cy=v.height/2,M=mul([1,0,0,-1,0,h],mul([C,Z,-Z,C,cx-C*cx+Z*cy-l*v.width,cy-Z*cx-C*cy-t*v.height],v.transform)),o=old[n-1],np=D.insertPage(D.getPages().indexOf(o),[w,h]);
    if(o.node.Contents()){const q=page.view,em=await D.embedPage(o,{left:q[0],bottom:q[1],right:q[2],top:q[3]},[1,0,0,1,0,0]);np.pushOperators(L.pushGraphicsState(),L.concatTransformationMatrix(...M),L.drawObject(np.node.newXObject('Pg',em.ref)),L.popGraphicsState())}
-   for(const hl of[true,false]){const m=it.filter(i=>!!(i.t==='s'&&i.h)===hl);if(!m.length)continue;const p=markPic(m,g.f,v.width,v.height);if(!p)continue;const bl=await new Promise(k=>p.c.toBlob(k,'image/png')),im=await D.embedPng(await bl.arrayBuffer());p.c.width=0;np.drawImage(im,{x:p.x,y:h-p.y-p.h,width:p.w,height:p.h,...(hl?{blendMode:L.BlendMode.Multiply}:{})})}
+   for(const hl of[true,false]){const m=it.filter(i=>isHl(i)===hl);if(!m.length)continue;const p=markPic(m,g.f,v.width,v.height);if(!p)continue;const bl=await new Promise(k=>p.c.toBlob(k,'image/png')),im=await D.embedPng(await bl.arrayBuffer());p.c.width=0;np.drawImage(im,{x:p.x,y:h-p.y-p.h,width:p.w,height:p.h,...(hl?{blendMode:L.BlendMode.Multiply}:{})})}
    drop.push(o)}
   if(!kept)throw say('這份樂譜還沒有標註，沒有可以匯出的頁面');await D.flush();const at=D.getPages();for(const i of drop.map(o=>at.indexOf(o)).sort((x,y)=>y-x))D.removePage(i);
   const u=await D.save();return{filename:s.title.replace(/[\\/:*?"<>|]/g,'_')+(layers.length?'_標註':'')+'.pdf',data:new Blob([u],{type:'application/pdf'})}}finally{jd.destroy()}}
@@ -904,6 +918,48 @@ async function cutScore(id,parts,step){const s=await get('scores',id),f=await ge
   for(const l of LAYERS)for(const p in a[l]){const n=to(p);if(!n)continue;const it=JSON.parse(JSON.stringify(a[l][p])).filter(i=>i.t!=='j'||(i.to=to(i.to)));if(it.length){b[l][n]=it;b.dp[n]=(b.dp[n]||0)+1;any=true}}
   if(any){await put('ann',b);dirtyA.add(nid)}const ns=await get('scores',nid);ns.bm=bm.filter(m=>to(m.p)).map(m=>({...m,p:to(m.p)}));if(lay){const y={...lay,p:{}};for(const n in lay.p||{})if(to(n))y.p[to(n)]=lay.p[n];if(!Object.keys(y.p).length)delete y.p;if(q.from!==1)delete y.cv;ns.lay=Object.keys(y).length?y:null}if(tagsOf(s).length){ns.tg=tagsOf(s).slice();ns.tt=Date.now()}await put('scores',ns);out.push(nid)}
  ls.set('heavy',null);return out}
+/* ---------- notes written in another score reader: out of the PDF, and back as marks of this app ---------- */
+async function openNotes(data){const L=await pdfLib(),D=await L.PDFDocument.load(data,{updateMetadata:false});return{L,D,found:await SCORE_SPLIT.find(L,D)}}
+const hasNotes=data=>openNotes(data).then(o=>o.found.length>0,()=>false);
+const sayN=e=>/encrypt/i.test(e.message)?'這份 PDF 有加密，不能分':e.say||e.message;
+/* null when there is nothing written on it */
+async function takeNotes(data,step=()=>{}){const {L,D,found}=await openNotes(data);if(!found.length)return null;const x=await SCORE_SPLIT.split(L,D,found,()=>{}),u=await D.save(),clean=u.byteLength===u.buffer.byteLength?u.buffer:u.slice().buffer,N=await pdfjsLib.getDocument({data:x.notes}).promise,C=await pdfjsLib.getDocument({data:clean.slice(0)}).promise,ann={},k={},c=document.createElement('canvas');
+ try{for(let i=0;i<x.map.length;i++){step(i+1,x.map.length);await wait(0);const {n,h}=x.map[i],g=await N.getPage(i+1),v1=g.getViewport({scale:1}),v=g.getViewport({scale:Math.min((ios||droid?1800:2200)/v1.width,3600/v1.height)});c.width=Math.round(v.width);c.height=Math.round(v.height);const q=c.getContext('2d',{willReadFrequently:true});await g.render({canvasContext:q,viewport:v,background:'rgba(0,0,0,0)'}).promise;const it=SCORE_SPLIT.trace(q.getImageData(0,0,c.width,c.height),h);g.cleanup();k[n]=v1.height/v1.width;if(it.length)ann[n]=h?it.concat(ann[n]||[]):(ann[n]||[]).concat(it)}
+  const P=Object.keys(ann).sort((a,b)=>ann[b].length-ann[a].length);if(!P.length)return null;
+  /* what is left must still be a score: in some scans the print itself lies on top as a transparent picture */
+  let bare=0;const T3=P.slice(0,3);for(const n of T3){const g=await C.getPage(+n),v=g.getViewport({scale:500/g.getViewport({scale:1}).width});c.width=500;c.height=Math.round(v.height);const q=c.getContext('2d',{willReadFrequently:true});await g.render({canvasContext:q,viewport:v}).promise;const d=q.getImageData(0,0,c.width,c.height).data;let m=0;for(let i=0;i<d.length;i+=4)if(d[i]+d[i+1]+d[i+2]<540)m++;if(m<c.width*c.height*.002)bare++}
+  if(bare===T3.length)return null;
+  return{clean,ann,k,at:+P[0],n:P.length,doc:C}}catch(e){C.destroy();throw e}finally{N.destroy();c.width=c.height=0}}
+const cleanName=(s,all)=>{const n=(s.title||'').replace(/[\s_＿\-（(]*(含|有)?筆記[)）]?$/,'').trim();return n&&!all.some(x=>x.id!==s.id&&x.title===n)?n:s.title};
+/* the clean PDF, the score's record and its marks are changed together, or not at all */
+async function putNotes(id,o,layer){const s=await get('scores',id);if(!s)return;const a=normAnn((await get('ann',id))||{id}),was=s.asset,cl=(s.cl||0)+1;for(const p in o.ann){const g=layOf(+p,s.lay||{}),l=g.q||g.a?o.ann[p].map(i=>turnItem(i,{q:0,a:0},g,o.k[p])):o.ann[p];a[layer][p]=l.concat(a[layer][p]||[]);a.dp[p]=(a.dp[p]||0)+1}
+ const x=await readPdf(o.clean),t={...s,...x,title:cleanName(s,await all('scores')),size:o.clean.byteLength,mt:Date.now(),dirty:1,nd:0,cl,pcl:cl};for(const f of['asset','ch','h','fn','v'])delete t[f];if(was&&Sy.cloud)t.bak=was;const pdf={id,data:o.clean};
+ if(hadDB){if(!idb)await reopen();const big=!ios&&o.clean.byteLength>1e8;await new Promise((res,rej)=>{const w=idb.transaction(['pdfs','scores','ann'],'readwrite');w.objectStore('pdfs').put(big?{id,data:new Blob([o.clean])}:pdf);w.objectStore('scores').put(t);w.objectStore('ann').put(a);w.oncomplete=res;w.onerror=w.onabort=()=>rej(w.error||new Error('儲存中斷'))})}else{await put('pdfs',pdf);await put('scores',t);await put('ann',a)}
+ dirtyA.add(id);return t}
+const pdfOf=async s=>{const f=await getPdf(s.id);if(f&&!oldPdf(s))return f.data;if(!s.asset||!Sy.on)throw Object.assign(new Error(),{say:'還沒下載到這台裝置'});const r=await blobOf(s.asset);if(!r.ok)throw new Error('下載沒有成功');return r.arrayBuffer()};
+const spWhere=()=>Sy.cloud?`${Sy.cloud.name} 裡的檔案會換成乾淨版，原檔移到「原檔備份」資料夾，不會刪除。`:'還沒連接雲端，所以這裡不會另外留原檔。原本的 PDF 請自己先留一份。';
+let spL='personal',spDone=null,spStop=false;
+function spShow(t,m,o={}){$('spT').textContent=t;$('spM').textContent=m;$('spV').classList.toggle('hide',!o.pic);$('spLB').classList.toggle('hide',!o.ask||S.adm!=='1');$('spN').textContent=o.note||'';$('spN').classList.toggle('hide',!o.note);$('spOk').classList.toggle('hide',!o.ask);$('spX').textContent=o.ask?'先不要':'停止';$('spX').disabled=false;if(S.adm!=='1')spL='personal';drawSpL();$('dSp').classList.remove('hide')}
+const drawSpL=()=>document.querySelectorAll('#spL button').forEach(b=>b.classList.toggle('on',b.dataset.v===spL));
+$('spL').onclick=e=>{const v=e.target.dataset.v;if(v){spL=v;drawSpL()}};
+$('spX').onclick=()=>{if(spDone)spDone(false);else{spStop=true;$('spX').disabled=true;$('spX').textContent='停止中…'}};$('spOk').onclick=()=>spDone&&spDone(true);
+$('dSp').addEventListener('click',e=>{if(e.target===$('dSp')){e.stopImmediatePropagation();$('dSp').classList.remove('hide')}});
+const spAsk=(t,m,o)=>new Promise(res=>{spDone=v=>{spDone=null;res(v)};spShow(t,m,{...o,ask:1})});
+async function spPic(o){const g=await o.doc.getPage(o.at),v1=g.getViewport({scale:1}),v=g.getViewport({scale:700/v1.width});for(const i of['spA','spB']){const c=$(i);c.width=700;c.height=Math.round(v.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);if(i==='spA'){await g.render({canvasContext:x,viewport:v}).promise;continue}
+  const keep=[pageW,pageD,OX,OY,GW,GH],pap=S.paper;try{S.paper='#ffffff';pageW=700;pageD=1;OX=OY=0;GW=c.width;GH=c.height;for(const it of o.ann[o.at])drawItem(x,it)}finally{[pageW,pageD,OX,OY,GW,GH]=keep;S.paper=pap}}}
+const NONE='這份 PDF 裡沒有可以分開的筆記。可能本來就沒有筆記，或是匯出時整頁已經壓成一張圖。';
+async function askSplit(id,told){const s=await get('scores',id);if(!s)return;spStop=false;spShow('檢查筆記',`正在找「${s.title}」裡的筆記…`);let o=null;
+ try{o=await takeNotes(await pdfOf(s),(i,n)=>{$('spM').textContent=`正在整理「${s.title}」的筆記，${i} / ${n} 頁`;if(spStop)throw Object.assign(new Error(),{stop:1})});if(!o){$('dSp').classList.add('hide');if(told)await tell('沒有找到筆記',NONE);return}
+  await spPic(o);const n=cleanName(s,await all('scores'));if(await spAsk('把筆記分出來？',`「${s.title}」有 ${o.n} 頁寫了筆記。分開之後，樂譜是乾淨的，筆記會疊回原來的位置，可以隱藏、移動、改顏色或擦掉。`,{pic:1,note:(s.asset?spWhere():Sy.cloud?'同步到雲端的會是乾淨的樂譜。剛才匯入的那份 PDF 不會更動。':'剛才匯入的那份 PDF 不會更動。')+(n!==s.title?`曲名會改成「${n}」。`:'')})){$('spOk').disabled=true;try{await putNotes(id,o,spL)}finally{$('spOk').disabled=false}$('dSp').classList.add('hide');await loadLib();syncSoon(0);banner('筆記已經分出來了，打開樂譜就能看到')}else $('dSp').classList.add('hide')}
+ catch(e){$('dSp').classList.add('hide');if(!e.stop)await tell('沒有分成功',sayN(e)||'請再試一次')}finally{if(o&&o.doc)o.doc.destroy()}}
+async function splitMany(ids,say){ids=ids.filter(scoreOf);if(!ids.length)return;const nm=ids.slice(0,6).map(i=>'「'+scoreOf(i).title+'」').join('、')+(ids.length>6?'…':'');if(!await spAsk(`把 ${ids.length} 份的筆記分出來？`,(say||'')+nm,{note:(ids.some(i=>scoreOf(i).asset)?spWhere():'')+'檔名最後的「筆記」會拿掉。沒有筆記的樂譜不會更動。'})){$('dSp').classList.add('hide');return}
+ const layer=spL,done=[],none=[],fail=[];spStop=false;let i=0;for(const id of ids){if(spStop)break;const s=await get('scores',id);if(!s)continue;spShow(`處理中 ${++i} / ${ids.length}`,`「${s.title}」`);let o=null;try{o=await takeNotes(await pdfOf(s),(a,b)=>{$('spM').textContent=`「${s.title}」，${a} / ${b} 頁`});if(o){await putNotes(id,o,layer);done.push(s.title)}else none.push(s.title)}catch(e){console.warn(e);fail.push(s.title+(sayN(e)?`（${sayN(e)}）`:''))}finally{if(o&&o.doc)o.doc.destroy()}}
+ $('dSp').classList.add('hide');if(pick)setPick(false);await loadLib();syncSoon(0);await tell(`分好了 ${done.length} 份`,[none.length?`${none.length} 份沒有可以分開的筆記：${none.slice(0,5).join('、')}${none.length>5?'…':''}。`:'',fail.length?`${fail.length} 份沒有成功：${fail.slice(0,5).join('、')}${fail.length>5?'…':''}。`:'',spStop?'其餘的已停止，沒有更動。':''].join('')||'打開樂譜就能看到筆記，可以隱藏、移動或擦掉。')}
+$('mSp').onclick=()=>{$('dMenu').classList.add('hide');askSplit(menuId,1)};$('slSp').onclick=()=>pick&&(pick.size===1?askSplit([...pick][0],1):splitMany([...pick]));
+$('spAll').onclick=async()=>{const L=(await all('scores')).filter(s=>!s.cl&&!(s.size>Math.min(150,maxMB())*MB)),here=L.filter(s=>!s.nd),away=L.filter(s=>s.nd&&s.asset),mb=away.reduce((a,s)=>a+(s.size||0),0);let go=here;if(!L.length){await tell('沒有需要檢查的樂譜','');return}
+ if(away.length&&Sy.on){const v=await confirmBox('也檢查還在雲端的樂譜？',`另外 ${away.length} 份還沒下載到這台裝置，要先下載大約 ${mbOf(mb)} 才能檢查，檢查完不會留在這裡。份數多的時候，建議在電腦上做。按「取消」就只檢查這台裝置上的 ${here.length} 份。`);if(v)go=L}
+ $('dSet').classList.add('hide');spStop=false;const hit=[],fail=[];let i=0;for(const s of go){if(spStop)break;spShow(`檢查中 ${++i} / ${go.length}`,`「${s.title}」`+(hit.length?`，已找到 ${hit.length} 份有筆記`:''));try{if((await openNotes(await pdfOf(s))).found.length)hit.push(s.id)}catch(e){fail.push(s.title+(sayN(e)?`（${sayN(e)}）`:''))}await wait(0)}
+ $('dSp').classList.add('hide');const bad=fail.length?`有 ${fail.length} 份不能檢查：${fail.slice(0,4).join('、')}${fail.length>4?'…':''}。`:'';if(!hit.length){await tell('沒有找到筆記',bad+'匯出時整頁壓成一張圖的筆記，沒有辦法自動分開。');return}await loadLib();hit.length===1?await askSplit(hit[0],1):await splitMany(hit,`檢查了 ${i} 份，找到 ${hit.length} 份疊著其他 App 寫的筆記。`+bad)};
 let ct=null;
 const ctParts=()=>{const L=[...ct.st].sort((x,y)=>x-y);return L.map((p,i)=>({from:p,to:(L[i+1]||ct.n+1)-1,name:ct.nm.get(p)||`${ct.title} ${i+1}`,no:ct.no.has(p)}))};
 async function openCut(){if(!doc||!cur||cur.tut)return;const d=doc;if(d.numPages<2){banner('只有一頁，不用切');return}ct={id:cur.id,title:cur.title,n:d.numPages,st:new Set([1]),nm:new Map(),no:new Set(),out:[]};thumbs($('ctG'),0);drawCut();$('dCut').classList.remove('hide');$('ctG').scrollTop=0;
@@ -1068,10 +1124,10 @@ const G=window.GLYPHS||{},CATS=[['最愛',null],...(window.GLYPH_CATS||[])];
 const FONTS={sans:['黑體','Noto Sans TC'],serif:['宋體','Noto Serif TC','noto-serif-tc@5.3.2/500'],kai:['文楷','LXGW WenKai TC','lxgw-wenkai-tc@5.3.2/400'],round:['粉圓','Huninn','huninn@5.3.2/400'],hand:['芫荽','Iansui','iansui@5.3.2/400'],ital:['dolce','Crimson Pro','crimson-pro@5.3.1/500-italic']};
 const SHAPES=[['cresc','漸強'],['dim','漸弱'],['slurU','上圓滑線'],['slurD','下圓滑線'],['line','直線'],['dash','虛線'],['arrow','箭頭'],['brk','括線'],['box','方框'],['oval','圓圈']];
 /* slider per tool: label, field, min, max */
-const SPEC={pen:['粗細','w',.0008,.009],hl:['粗細','w',.006,.045],er:['大小','r',.004,.04],tx:['字級','z',.012,.08],st:['大小','z',.012,.1],sh:['粗細','w',.001,.009],jp:['大小','z',.016,.07]};
-const KIND={pen:'pen',hl:'hl',er:'er',text:'tx',stamp:'st',shape:'sh',jump:'jp'},IKIND={x:'tx',m:'st',g:'st',l:'sh',j:'jp'};
+const SPEC={pen:['粗細','w',.0008,.009],hl:['粗細','w',.006,.045],er:['大小','r',.004,.04],tx:['字級','z',.012,.08],st:['大小','z',.012,.1],sh:['粗細','w',.001,.009],jp:['大小','z',.016,.07],pv:['大小','z',.004,.3]};
+const KIND={pen:'pen',hl:'hl',er:'er',text:'tx',stamp:'st',shape:'sh',jump:'jp'},IKIND={x:'tx',m:'st',g:'st',l:'sh',j:'jp',v:'pv'};
 const old=ls.get('tool2',{}),mkc=old.mk&&old.mk.c;
-const T={prev:'pen',layer:'personal',stamp:'breath',cat:0,fav:(window.GLYPH_FAV||[]).slice(),vis:{shared:true,personal:true},tb:null,mini:false};
+const T={pv:{c:'#e5482c'},prev:'pen',layer:'personal',stamp:'breath',cat:0,fav:(window.GLYPH_FAV||[]).slice(),vis:{shared:true,personal:true},tb:null,mini:false};
 for(const k in T)if(old[k]!=null)T[k]=old[k];
 const TD={pen:{c:'#d62828',w:.0032,a:1},hl:{c:'#ffe14d',w:.02,a:.45},er:{m:'obj',r:.012},tx:{c:mkc||'#d62828',f:'sans',z:old.tz||.026},st:{c:mkc||'#d62828',z:old.stSize||.045},sh:{c:mkc||'#d62828',w:.0024,k:'cresc'},jp:{c:'#1d4ed8',z:.026}};
 for(const k in TD)T[k]=Object.assign(TD[k],old[k]);
@@ -1124,7 +1180,7 @@ function drawDots(){document.querySelectorAll('#tb [data-t]').forEach(b=>{const 
 
 /* one settings panel, filled per tool */
 const setA=st=>st.a!=null&&st.a<1?{a:st.a}:{};
-const TITLE={pen:'筆',hl:'螢光筆',er:'橡皮擦',tx:'文字',st:'符號',sh:'線條',jp:'跳頁按鈕'};
+const TITLE={pen:'筆',hl:'螢光筆',er:'橡皮擦',tx:'文字',st:'符號',sh:'線條',jp:'跳頁按鈕',pv:'筆記'};
 let favEdit=false;
 function openPanel(k){closePops();panel=k;favEdit=false;pTool.querySelectorAll('[data-for]').forEach(el=>el.classList.toggle('hide',!el.dataset.for.split(' ').includes(k)));
  $('psT').textContent=TITLE[k];pTool.classList.toggle('wide',k==='st');if(k==='tx')Object.keys(FONTS).forEach(f=>needFont(f,FONTS[f][0]));pTool.classList.remove('hide');drawPanel();showPop(pTool);pTool.scrollTop=0}
@@ -1237,8 +1293,11 @@ function raw(x,it){const W=pageW;x.fillStyle=x.strokeStyle=it.c==='#ffffff'?S.pa
  else if(it.t==='x'){needFont(it.f,it.s);x.font=fontOf(it,W);x.textAlign='left';x.textBaseline='top';it.s.split('\n').forEach((l,i)=>x.fillText(l,it.x*W,it.y*W+i*it.z*W*1.25))}
  else if(it.t==='m'){x.font=`${it.z*W}px "Noto Music","Noto Sans TC",serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(it.g,it.x*W,it.y*W)}
  else if(it.t==='g'){const g=G[it.g];if(!g)return;const k=it.z*W/1000;x.save();x.translate(it.x*W,it.y*W);x.scale(k,k);x.translate(-(g[1]+g[3])/2,-(g[2]+g[4])/2);x.fill(glyphPath(it.g));x.restore()}
+ else if(it.t==='v'){const o=vOf(it),k=it.z*W/it.u;x.save();x.translate(it.x*W,it.y*W);x.scale(k,k);x.fill(o.p,'evenodd');x.restore()}
  else if(it.t==='j'){const [w,h]=jbox(it);const X=(it.x-w/2)*W,Y=(it.y-h/2)*W,A=w*W,B2=h*W,r=B2*.3;x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+A,Y,X+A,Y+B2,r);x.arcTo(X+A,Y+B2,X,Y+B2,r);x.arcTo(X,Y+B2,X,Y,r);x.arcTo(X,Y,X+A,Y,r);x.closePath();x.fill();x.fillStyle=x.strokeStyle='#fff';x.font=jfont(it,W);x.textAlign='left';x.textBaseline='middle';x.fillText(jtext(it),X+it.z*W*1.75,it.y*W+it.z*W*.04);const a=it.z*W*.36,cx=X+it.z*W*.98;x.lineWidth=it.z*W*.13;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(cx-a,it.y*W);x.lineTo(cx+a,it.y*W);x.moveTo(cx+a*.25,it.y*W-a*.7);x.lineTo(cx+a,it.y*W);x.lineTo(cx+a*.25,it.y*W+a*.7);x.stroke()}
  else if(it.t==='l'){const g=geo(it);x.lineCap=x.lineJoin='round';x.lineWidth=it.w*W*(g.fill?.4:1);if(it.k==='dash')x.setLineDash([it.w*W*4,it.w*W*4]);for(const l of g.l){x.beginPath();l.forEach((p,i)=>i?x.lineTo(p[0]*W,p[1]*W):x.moveTo(p[0]*W,p[1]*W));if(g.fill){x.closePath();x.fill()}x.stroke()}x.setLineDash([])}}
+/* outlines: d = closed lines in whole-number steps, u of them to the item's size z */
+const vC=new WeakMap(),vOf=it=>{let o=vC.get(it.d);if(!o){const p=new Path2D(),l=[],b=[1e9,1e9,-1e9,-1e9];for(const r of it.d){let x=0,y=0;const a=[];for(let i=0;i<r.length;i+=2){x+=r[i];y+=r[i+1];i?p.lineTo(x,y):p.moveTo(x,y);a.push(x,y);b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)}p.closePath();l.push(a)}vC.set(it.d,o={p,l,b})}return o};
 const jtext=it=>it.lb||'第 '+it.to+' 頁',jfont=(it,W)=>`700 ${it.z*W}px "Noto Sans TC",sans-serif`;
 function jbox(it){tx2.save();tx2.font=jfont(it,1000);const w=tx2.measureText(jtext(it)).width/1000;tx2.restore();return[w+it.z*2.45,it.z*1.75]}
 const org=it=>it.t==='s'?[0,0,1]:it.t==='l'?[it.x1,it.y1,1]:[it.x,it.y,it.z];
@@ -1249,7 +1308,8 @@ function build(it){const W=pageW,D=pageD,b=ibox(it),bx=Math.max(0,Math.floor((b[
  tx2.setTransform(1,0,0,1,0,0);tx2.clearRect(0,0,w+2,h+2);tx2.setTransform(D,0,0,D,-bx-OX*D,-by-OY*D);tx2.save();raw(tx2,it);
  if(it.e){const [ox,oy,k]=org(it);tx2.globalCompositeOperation='destination-out';tx2.fillStyle=tx2.strokeStyle='#000';for(const e of it.e){const v=e.p.map((n,i)=>n*k+(i%2?oy:ox));ink(tx2,v,e.w*k,W)}}
  tx2.restore();return[bx,by,w,h]}
-function drawItem(x,it){const hl=it.t==='s'&&it.h,al=it.a??(hl?.45:1);if(!hl&&!it.e&&al>=1){x.save();raw(x,it);x.restore();return}
+const isHl=it=>!!(it.h&&(it.t==='s'||it.t==='v'));
+function drawItem(x,it){const hl=isHl(it),al=it.a??(hl?.45:1);if(!hl&&!it.e&&al>=1){x.save();raw(x,it);x.restore();return}
  const r=build(it);if(!r)return;x.save();x.globalAlpha=al;if(hl)x.globalCompositeOperation='multiply';x.drawImage(tmp,0,0,r[2],r[3],r[0]/pageD+OX,r[1]/pageD+OY,r[2]/pageD,r[3]/pageD);x.restore()}
 function isBlank(it){const r=build(it);if(!r)return true;const d=tx2.getImageData(0,0,r[2],r[3]).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>40&&++n>6)return false;return true}
 const wipe=x=>{x.save();x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,x.canvas.width,x.canvas.height);x.restore()};
@@ -1260,6 +1320,7 @@ function ibox(it){const W=pageW;if(it.t==='s')return sm(it).b;
  if(it.t==='m'){tx2.save();tx2.font=`${it.z*W}px "Noto Music","Noto Sans TC",serif`;const w=Math.max(tx2.measureText(it.g).width/W,it.z*.5);tx2.restore();const hw=w/2+it.z*.1,hh=it.z*.75;return[it.x-hw,it.y-hh,it.x+hw,it.y+hh]}
  if(it.t==='j'){const [w,h]=jbox(it);return[it.x-w/2,it.y-h/2,it.x+w/2,it.y+h/2]}
  if(it.t==='g'){const g=G[it.g]||[0,-300,-300,300,300],hw=(g[3]-g[1])/2000*it.z,hh=(g[4]-g[2])/2000*it.z;return[it.x-hw,it.y-hh,it.x+hw,it.y+hh]}
+ if(it.t==='v'){const b=vOf(it).b,k=it.z/it.u;return[it.x+b[0]*k,it.y+b[1]*k,it.x+b[2]*k,it.y+b[3]*k]}
  let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const l of geo(it).l)for(const p of l){a=Math.min(a,p[0]);c=Math.max(c,p[0]);b=Math.min(b,p[1]);d=Math.max(d,p[1])}const h=it.w;return[a-h,b-h,c+h,d+h]}
 function segD(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=l?((px-ax)*dx+(py-ay)*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(ax+t*dx-px,ay+t*dy-py)}
 function gone(it,u,v){if(!it.e)return false;const [ox,oy,k]=org(it),a=(u-ox)/k,b=(v-oy)/k;for(const e of it.e){const p=e.p;for(let i=0;i<p.length;i+=2)if(segD(a,b,p[i],p[i+1],p[i+2]??p[i],p[i+3]??p[i+1])<e.w/2)return true}return false}
@@ -1267,12 +1328,13 @@ function gone(it,u,v){if(!it.e)return false;const [ox,oy,k]=org(it),a=(u-ox)/k,b
 function hit(it,u,v,r,seen=true){const b=ibox(it);if(u<b[0]-r||u>b[2]+r||v<b[1]-r||v>b[3]+r)return false;
  if(it.t==='s'){const p=sm(it).v,rr=r+it.w/2;for(let i=0;i<p.length;i+=2)if(Math.hypot(p[i]-u,p[i+1]-v)<rr&&!(seen&&gone(it,p[i],p[i+1])))return true;return false}
  if(it.t==='l'){for(const l of geo(it).l)for(let i=0;i<l.length-1;i++)if(segD(u,v,l[i][0],l[i][1],l[i+1][0],l[i+1][1])<r+it.w)return!(seen&&gone(it,u,v));return false}
+ if(it.t==='v'){const k=it.u/it.z,x=(u-it.x)*k,y=(v-it.y)*k,q=r*k;let on=false,near=false;for(const a of vOf(it).l)for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){if((a[i+1]>y)!==(a[j+1]>y)&&x<(a[j]-a[i])*(y-a[i+1])/(a[j+1]-a[i+1])+a[i])on=!on;if(!near&&segD(x,y,a[j],a[j+1],a[i],a[i+1])<q)near=true}return(on||near)&&!(seen&&gone(it,u,v))}
  return!(seen&&gone(it,u,v))}
 
 /* ---------- select, move, resize ---------- */
 let sel=null;const selItem=()=>sel&&ann&&items(T.layer)[sel.i];
 function findObj(u,v,kinds){const arr=items(T.layer);for(let i=arr.length-1;i>=0;i--)if(kinds.includes(arr[i].t)&&hit(arr[i],u,v,.01))return i;return -1}
-const OBJ=['x','m','g','l'];
+const OBJ=['x','m','g','l','v'];
 function placeSel(){const el=$('sel'),it=selItem(),hs=['h1','h2','h3'].map($);if(!it||!isAnn()){el.classList.add('hide');hs.forEach(h=>h.classList.add('hide'));if(!it)sel=null;return}
  const W=pageW,b=ibox(it),bw=(b[2]-b[0])*W,bh=(b[3]-b[1])*W,px=Math.max(6,(34-bw)/2),py=Math.max(6,(34-bh)/2),X0=panes[ai].X-OX,Y0=panes[ai].Y-OY,L=b[0]*W+X0-px,Tp=b[1]*W+Y0-py;
  el.style.left=L+'px';el.style.top=Tp+'px';el.style.width=(bw+px*2)+'px';el.style.height=(bh+py*2)+'px';
@@ -1288,7 +1350,7 @@ function startDrag(e,mode){const it=selItem();if(!it)return;e.preventDefault();e
 function moveDrag(e){if(!drag||e.pointerId!==drag.id)return;const it=selItem();if(!it)return;const px=e.clientX-drag.x0,py=e.clientY-drag.y0;if(!drag.on){if(Math.hypot(px,py)<4)return;snap();drag.on=true;closePops()}
  const dx=px/pageW,dy=py/pageW,o=drag.o,m=drag.mode;
  if(m==='move'){if(it.t==='l'){it.x1=o.x1+dx;it.x2=o.x2+dx;it.y1=o.y1+dy;it.y2=o.y2+dy}else{it.x=o.x+dx;it.y=o.y+dy}}
- else if(m==='size'){const b0=it.t==='x'?o.z:o.z*.6;it.z=Math.max(.008,Math.min(.2,o.z*Math.max(.2,1+(dx+dy)/(2*Math.max(b0,.012)))))}
+ else if(m==='size'){const b0=it.t==='x'?o.z:o.z*.6;it.z=Math.max(it.t==='v'?.002:.008,Math.min(it.t==='v'?1.5:.2,o.z*Math.max(.2,1+(dx+dy)/(2*Math.max(b0,.012)))))}
  else if(m==='h3'){const X=o.x2-o.x1,Y=o.y2-o.y1,L=Math.hypot(X,Y)||1e-6,d=(-Y*dx+X*dy)/L;if(it.k==='cresc'||it.k==='dim')it.h=Math.max(.003,Math.min(.12,o.h+2*d));else{it.h=o.h+d;if(Math.abs(it.h)<.003)it.h=.003*Math.sign(o.h)}}
  else{const n=m==='h1'?'1':'2',q=n==='1'?'2':'1';it['x'+n]=o['x'+n]+dx;it['y'+n]=o['y'+n]+dy;if(!['box','oval','slurU','slurD'].includes(it.k)&&Math.abs(it.y1-it.y2)<Math.abs(it.x1-it.x2)*.06)it['y'+n]=o['y'+q]}
  redraw();placeSel()}
@@ -1395,6 +1457,7 @@ function turnPt([x,y],o,n,k){const rot=(x,y,w,h,d)=>{const a=d*Math.PI/180,C=Mat
 function turnItem(it,o,n,k){const F=(x,y)=>turnPt([x,y],o,n,k),s=(o.q%2?k:1)/(n.q%2?k:1),r={...it},pts=p=>{const a=[];for(let i=0;i<p.length;i+=2)a.push(...F(p[i],p[i+1]).map(rnd));return a};
  if(it.t==='s'){r.p=pts(it.p);r.w=rnd6(it.w*s);if(it.q)r.q=rnd6(it.q*s);if(it.e)r.e=it.e.map(e=>({w:rnd6(e.w*s),p:pts(e.p)}))}
  else if(it.t==='l'){[r.x1,r.y1]=F(it.x1,it.y1).map(rnd);[r.x2,r.y2]=F(it.x2,it.y2).map(rnd);r.w=rnd6(it.w*s);if(it.h)r.h=rnd6(it.h*s);if(it.k==='box'||it.k==='oval'){const{x1,x2,y1,y2}=r;r.x1=Math.min(x1,x2);r.x2=Math.max(x1,x2);r.y1=Math.min(y1,y2);r.y2=Math.max(y1,y2)}if(it.e)r.e=it.e.map(e=>{const p=[];for(let i=0;i<e.p.length;i+=2){const[a,b]=F(it.x1+e.p[i],it.y1+e.p[i+1]);p.push(rnd(a-r.x1),rnd(b-r.y1))}return{w:rnd6(e.w*s),p}})}
+ else if(it.t==='v'){const n=SCORE_SPLIT.item(SCORE_SPLIT.points(it).map(c=>c.map(([x,y])=>F(x,y))),it.c,1);if(it.e)n.e=it.e.map(e=>{const q=[];for(let i=0;i<e.p.length;i+=2){const[a,b]=F(it.x+e.p[i]*it.z,it.y+e.p[i+1]*it.z);q.push(rnd((a-n.x)/n.z),rnd((b-n.y)/n.z))}return{w:rnd6(e.w*it.z*s/n.z),p:q}});for(const f of['a','h'])if(it[f]!=null)n[f]=it[f];return n}
  else{const b=ibox(it),c=[(b[0]+b[2])/2,(b[1]+b[3])/2],m=F(...c);r.z=rnd(it.z*s);r.x=rnd(m[0]-(c[0]-it.x)*s);r.y=rnd(m[1]-(c[1]-it.y)*s)}return r}
 
 let pe=null;
@@ -1548,7 +1611,7 @@ addEventListener('blur',pedalEnd);
 const TR=Object.assign({s:'',done:0,seen:{}},ls.get('tour',{})),saveTR=()=>ls.set('tour',TR),UA=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),pad=ios&&!/iPhone|iPod/.test(UA),droid=/Android/.test(UA),inApp=/\bLine\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(UA),homeApp=matchMedia('(display-mode:standalone)').matches||matchMedia('(display-mode:fullscreen)').matches||navigator.standalone===true,X=window.SCORE_CLOUD;
 let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
 const ic=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
-const DBXHOW=`<ol><li>在電腦或 iPad 打開 <b>Dropbox</b>，找到你放樂譜的資料夾。</li><li>選取裡面的 PDF，或整個資料夾，按「<b>複製</b>」或「<b>移動</b>」。</li><li>目的地選 <b>應用程式 → 樂譜閱讀器 → 樂譜</b>（英文介面是 Apps）。</li><li>回到這裡等大約 2 分鐘，樂譜會自動出現。</li></ol><p class="why">「複製」會保留原本的檔案，但占兩份空間；「移動」不會多占空間。子資料夾會變成 App 裡的分類。樂譜很多時會先列出清單，點開哪一份才下載哪一份。</p>`;
+const DBXHOW=`<ol><li>在電腦或 iPad 打開 <b>Dropbox</b>，找到你放樂譜的資料夾。</li><li>選取裡面的 PDF，或整個資料夾，按「<b>複製</b>」或「<b>移動</b>」。</li><li>目的地選 <b>應用程式 → 樂譜閱讀器 → 樂譜</b>（英文介面是 Apps）。</li><li>回到這裡等大約 2 分鐘，樂譜會自動出現。</li></ol><p class="why">從 Piascore 等 App 換過來的人，請匯出<b>含筆記</b>的 PDF，放好之後到「設定」按「檢查全部樂譜」，就能把舊筆記分出來。</p><p class="why">「複製」會保留原本的檔案，但占兩份空間；「移動」不會多占空間。子資料夾會變成 App 裡的分類。樂譜很多時會先列出清單，點開哪一份才下載哪一份。</p>`;
 const PDFHOW='按下面的按鈕，從「檔案」一次勾選多份 PDF。LINE 傳來的樂譜，先在 LINE 按分享，存到「檔案」。';
 const flow=()=>['hi',...(!window.claude&&inApp?['ext']:[]),...(!window.claude&&!homeApp&&(ios||droid)&&!inApp?['home']:[]),...(X&&X.ready?['cloud']:[]),'pdf','try'];
 function tour(st){TR.s=st;saveTR();const L=flow();if(!L.includes(st)){tour(L[1]||'try');return}const nx=L[L.indexOf(st)+1],on=X&&X.on,url=location.origin+location.pathname;let h='',foot='';
@@ -1594,7 +1657,8 @@ $('tip').onclick=e=>{if(e.target.closest('button'))$('tip').classList.add('hide'
 setInterval(()=>{if(!TR.done||TR.old||pt)return;if(cur&&doc&&!isAnn()){if(twoUp())tip('two');else if(doc.numPages>=8&&!(cur.bm||[]).length)tip('mark')}else if(!cur){if(libTab==='l')tip('set');else if(scores.length>=10&&!allTags().length&&!pick)tip('tag')}},4000);
 /* ---------- help */
 const QA=[
- ['一次放進很多樂譜（Dropbox）',DBXHOW+'<p>原本用其他看譜 App 的人，先從那個 App 把樂譜匯出成 PDF，存到 Dropbox 或「檔案」。</p>'],
+ ['一次放進很多樂譜（Dropbox）',DBXHOW],
+ ['從 Piascore 等 App 換過來','<ol><li>在原本的 App 把樂譜匯出成 PDF，選「包含筆記」（書寫、註記）的那一種。</li><li>存到「檔案」再匯入這裡；份數多的話，放進 Dropbox 的樂譜資料夾。</li><li>匯入時如果找到筆記，會問你要不要分出來。放進 Dropbox 的，到「設定 → 從其他讀譜 App 換過來」按「檢查全部樂譜」。</li></ol><p>分出來之後，樂譜是乾淨的，以前的筆記可以隱藏、移動、改顏色或擦掉。匯出時整頁壓成一張圖的 PDF 分不開，但仍然可以照常看譜和寫標註。</p>'],
  ['選單不見了','<p>點一下樂譜中間就會出現。5 秒沒有動作會自動收起來。</p>'],
  ['檔案太大，或整本譜想分開','<p>長按樂譜，選「切譜」，點選每一首開始的頁面，就會分成幾份，標註也會跟著。PDF 有目錄的話，可以一鍵照目錄切。</p><p>超過 250 MB 的檔案 iPad 打不開。請用電腦的 Chrome 打開這個網頁，連接同一個雲端，在電腦上切好，iPad 就會收到。</p>'],
  ['從圖示打開是空的','<p>主畫面的圖示和 Safari 各自存資料。請從圖示打開，再連接同一個雲端帳號，樂譜和標註就會下載回來。如果之前只存在 Safari 裡，先在 Safari 到設定「匯出備份」，再到圖示裡「從備份還原」。</p>'],

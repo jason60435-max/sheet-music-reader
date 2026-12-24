@@ -1,13 +1,14 @@
 /* Dropbox as the place where scores live.
    Everything stays inside the app's own folder:
      /樂譜/曲名.pdf               the PDFs, readable and movable (they are followed by file id)
+     /原檔備份/曲名.pdf           PDFs as they were before notes were taken out of them; never listed in the app
      /同步資料/<score>.json        title, bookmarks, page adjustments, which pages have marks
      /同步資料/<score>/<page>.json marks of one page
    Gives index.html the same small set of calls as the store it uses on claude.ai. */
 (() => {
 if (window.claude) return;
 const KEY = (window.SCORE_CONFIG || {}).dropboxKey || '';
-const DATA = '/同步資料', PDFS = '/樂譜';
+const DATA = '/同步資料', PDFS = '/樂譜', BACK = '/原檔備份';
 const $ = id => document.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms));
 const HOST = Object.assign({ api: 'https://api.dropboxapi.com', content: 'https://content.dropboxapi.com', notify: 'https://notify.dropboxapi.com', www: 'https://www.dropbox.com' }, window.SCORE_TEST_HOSTS);
 const lsGet = k => { try { return localStorage.getItem('sp_' + k) } catch (e) { return null } };
@@ -79,6 +80,7 @@ async function refresh() {
     if (e['.tag'] !== 'file') continue;
     seenAll.add(id ? 'd' + id : 'f' + e.id);
     if (id) { if (!C.docs[id] || C.docs[id].rev !== e.rev) need.set(id, e); else need.delete(id) }
+    else if (p.startsWith(BACK + '/')) { if (C.pdfs[e.id]) { delete C.pdfs[e.id]; changed = true } }
     else if (/\.pdf$/.test(p) && !p.startsWith(DATA + '/')) { const f = { path: p, name: e.name.replace(/\.pdf$/i, '').normalize('NFC'), dir: dirOf(e), size: e.size, at: Date.parse(e.server_modified), hash: e.content_hash || '' }; if (JSON.stringify(C.pdfs[e.id]) !== JSON.stringify(f)) changed = true; C.pdfs[e.id] = f }
   }
   if (full) { for (const id in C.docs) if (!seenAll.has('d' + id)) { delete C.docs[id]; changed = true } for (const id in C.pdfs) if (!seenAll.has('f' + id)) delete C.pdfs[id] }
@@ -130,8 +132,10 @@ let use = null, useAt = 0;
   id: 'dropbox', name: 'Dropbox', ready: !!KEY, cap: 150, trash: '「已刪除的檔案」',
   db: { collection: () => ({ doc, onSnapshot(cb, err) { onSnap = cb; onErr = err; watch(++loop) } }) },
   as: {
-    async upload(blob, title) { if (!title) throw fail('dropbox', '沒有檔名'); const n = title.replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_').replace(/[. ]+$/, '').slice(0, 120) || '樂譜';
-      const r = await call('files/upload', { path: `${PDFS}/${n}.pdf`, mode: 'add', autorename: true, mute: true, strict_conflict: true }, blob); C.pdfs[r.id] = { path: r.path_lower.normalize('NFC'), name: r.name.replace(/\.pdf$/i, '').normalize('NFC'), dir: '', size: r.size, at: Date.now(), hash: r.content_hash || '' }; keep(); return { id: r.id } },
+    async upload(blob, title, dir) { if (!title) throw fail('dropbox', '沒有檔名'); const n = title.replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_').replace(/[. ]+$/, '').slice(0, 120) || '樂譜';
+      const r = await call('files/upload', { path: `${PDFS}/${dir ? dir + '/' : ''}${n}.pdf`, mode: 'add', autorename: true, mute: true, strict_conflict: true }, blob); C.pdfs[r.id] = { path: r.path_lower.normalize('NFC'), name: r.name.replace(/\.pdf$/i, '').normalize('NFC'), dir: dir || '', size: r.size, at: Date.now(), hash: r.content_hash || '' }; keep(); return { id: r.id } },
+    /* keeps a PDF that is about to be replaced */
+    async backup(id) { let m; try { m = await call('files/get_metadata', { path: id }) } catch (e) { if (e.code !== 'not_found') throw e; return } if (!(m.path_lower || '').normalize('NFC').startsWith(BACK + '/')) await call('files/move_v2', { from_path: id, to_path: `${BACK}/${m.name}`, autorename: true }); delete C.pdfs[id]; keep() },
     fetch: id => call('files/download', { path: id }),
     async delete(id) { await call('files/delete_v2', { path: id }).catch(e => { if (e.code !== 'not_found') throw e }); delete C.pdfs[id]; keep() },
     async list() { if (Date.now() - useAt > 60000) try { const u = await call('users/get_space_usage'); use = { bytes: u.used, maxBytes: (u.allocation || {}).allocated || 0 }; useAt = Date.now() } catch (e) {} return { assets: Object.entries(C.pdfs).map(([id, f]) => ({ id, sizeBytes: f.size })), usage: use } } },
@@ -146,6 +150,7 @@ let use = null, useAt = 0;
   async code(h) { const u = await authUrl(false), a = await h.ask('用授權碼連接', '按「確定」會打開 Dropbox。同意之後會看到一串授權碼，複製它，再回到這裡貼上。'); if (!a) return; window.open(u, '_blank');
     const c = await h.ask('貼上授權碼', '把 Dropbox 顯示的授權碼貼在這裡：', true); if (!c) return; try { await finish(c.trim(), false); h.pick('dropbox'); location.reload() } catch (e) { h.say('授權碼不正確或過期了，請再試一次（' + e.message + '）') } },
   async open(h) { H = h; C = Object.assign({ cursor: '', docs: {}, pdfs: {}, seen: {} }, await h.get('dbx')); if (C.ver !== 2) { C.ver = 2; C.cursor = '' }
+    for (const id in C.pdfs) if (C.pdfs[id].path.startsWith(BACK + '/')) delete C.pdfs[id];
     /* the folder people drop their own PDFs into should be there from the start */
     if (!C.mk) { const c = C, ok = () => { c.mk = 1 }; call('files/create_folder_v2', { path: '/樂譜' }).then(ok, e => { if (e.code === 'conflict') ok() }) } },
   async close(h) { H = h; loop++; onSnap = null; call('auth/token/revoke').catch(() => {}); await wait(50); lsSet('dbx_r', null); access = null; C = null; clearTimeout(saveT); await h.set('dbx', null) } };

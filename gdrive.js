@@ -65,7 +65,7 @@ function merge(mine, got) {
 }
 const body = v => new Blob([JSON.stringify({ d: v.d, p: v.p })], { type: 'application/json' });
 async function readDoc(id, f) { const got = await call('GET', `${API}/files/${f.id}${q({ alt: 'media' })}`), m = merge(C.docs[id], got); C.docs[id] = m.v; C.files[id] = { id: f.id, md5: f.md5Checksum, at: f.createdTime }; if (m.fix) await write(id, true); keep() }
-async function dir(name) { if (C.dirs[name]) return C.dirs[name]; const parent = name === 'root' ? null : await dir('root'); const r = await call('POST', `${API}/files${q({ fields: 'id' })}`, { json: { name: { root: '樂譜閱讀器', pdf: '樂譜', data: '同步資料（請勿更動）' }[name], mimeType: FOLDER, appProperties: { sr: 'dir', dir: name }, ...(parent ? { parents: [parent] } : {}) } }); keep(); return C.dirs[name] = r.id }
+async function dir(name) { if (C.dirs[name]) return C.dirs[name]; const parent = name === 'root' ? null : await dir('root'); const r = await call('POST', `${API}/files${q({ fields: 'id' })}`, { json: { name: { root: '樂譜閱讀器', pdf: '樂譜', data: '同步資料（請勿更動）', back: '原檔備份' }[name], mimeType: FOLDER, appProperties: { sr: 'dir', dir: name }, ...(parent ? { parents: [parent] } : {}) } }); keep(); return C.dirs[name] = r.id }
 /* make sure the copy here is the newest before changing it */
 async function latest(id) { const f = C.files[id]; if (!f) return; let m; try { m = await call('GET', `${API}/files/${f.id}${q({ fields: 'id,md5Checksum,createdTime,trashed' })}`) } catch (e) { if (e.code !== 'not_found') throw e; m = { trashed: true } } if (m.trashed) { delete C.files[id]; return } if (m.md5Checksum !== f.md5) await readDoc(id, m) }
 async function write(id, fresh) { if (!fresh) await latest(id); const v = C.docs[id], f = C.files[id], n = JSON.stringify(v); let r;
@@ -75,6 +75,7 @@ async function write(id, fresh) { if (!fresh) await latest(id); const v = C.docs
 async function take(f, need) { const a = f.appProperties || {};
   if (a.sr === 'dir') { if (f.trashed) { if (C.dirs[a.dir] === f.id) delete C.dirs[a.dir] } else C.dirs[a.dir] = C.dirs[a.dir] || f.id; return false }
   if (a.sr === 'pdf') { const had = JSON.stringify(C.pdfs[f.id]); if (f.trashed) delete C.pdfs[f.id]; else C.pdfs[f.id] = { name: f.name.replace(/\.pdf$/i, '').normalize('NFC'), dir: '', size: +f.size, at: Date.parse(f.createdTime), hash: f.md5Checksum || '' }; return had !== JSON.stringify(C.pdfs[f.id]) }
+  if (a.sr === 'bak') { const had = !!C.pdfs[f.id]; delete C.pdfs[f.id]; return had }
   if (a.sr !== 'doc') return false; const k = C.files[a.doc];
   if (f.trashed) { if (k && k.id === f.id) { delete C.files[a.doc]; delete C.docs[a.doc]; return true } return false }
   if (k && k.id !== f.id) need.push([a.doc, f, 'twin']); else if (!k || k.md5 !== f.md5Checksum) need.push([a.doc, f]); else if (C.docs[a.doc]) { C.docs[a.doc].own = {}; delete C.docs[a.doc].ownD } return false }
@@ -121,6 +122,7 @@ let use = null, useAt = 0;
       const r = await call('POST', `${UP}/files${q({ uploadType: 'resumable', fields: F })}`, { raw: true, json: { name, mimeType: 'application/pdf', parents: [await dir('pdf')], appProperties: { sr: 'pdf' } }, headers: { 'X-Upload-Content-Type': 'application/pdf', 'X-Upload-Content-Length': String(blob.size) } });
       const at = r.headers.get('Location'); if (!at) throw fail('google', '沒有拿到上傳位置'); let u; try { u = await fetch(at, { method: 'PUT', body: blob }) } catch (e) { throw fail('offline', '上傳中斷了') } if (!u.ok) throw fail('google', '上傳失敗 HTTP ' + u.status); const f = await u.json(); await take(f, []); keep(); return { id: f.id } },
     fetch: id => call('GET', `${API}/files/${id}${q({ alt: 'media' })}`, { raw: true }),
+    async backup(id) { let m; try { m = await call('GET', `${API}/files/${id}${q({ fields: 'id,parents' })}`) } catch (e) { if (e.code !== 'not_found') throw e; return } const to = await dir('back'), from = (m.parents || []).filter(p => p !== to); await call('PATCH', `${API}/files/${id}${q({ addParents: to, ...(from.length ? { removeParents: from.join(',') } : {}), fields: 'id' })}`, { json: { appProperties: { sr: 'bak' } } }); delete C.pdfs[id]; keep() },
     async delete(id) { await call('PATCH', `${API}/files/${id}`, { json: { trashed: true } }).catch(e => { if (e.code !== 'not_found') throw e }); delete C.pdfs[id]; keep() },
     async list() { if (pass() && Date.now() - useAt > 60000) try { const s = (await call('GET', `${API}/about${q({ fields: 'storageQuota' })}`)).storageQuota || {}; use = { bytes: +s.usage || 0, maxBytes: +s.limit || 0 }; useAt = Date.now() } catch (e) {} return { assets: Object.entries(C.pdfs).map(([id, f]) => ({ id, sizeBytes: f.size })), usage: use } } },
   pdfs: () => Object.entries(C.pdfs).map(([id, f]) => ({ id, ...f })),
@@ -129,6 +131,6 @@ let use = null, useAt = 0;
   async callback(a) { const s = lsGet('gd_s'); lsSet('gd_s', null); if (a.has('error')) { if (a.get('error') === 'access_denied') return false; throw fail('auth', a.get('error')) } if (!s || a.get('state') !== s || !a.get('access_token')) throw fail('auth', '請再按一次連接'); if (a.get('scope') && !a.get('scope').includes(SCOPE)) throw fail('auth', '需要同意讓 App 存取它自己建立的檔案');
     lsSet('gd_t', JSON.stringify({ a: a.get('access_token'), end: Date.now() + (+a.get('expires_in') || 3600) * 1000 })); const was = lsGet('gd_on'); let me = '';
     try { me = (await call('GET', `${API}/about${q({ fields: 'user(emailAddress)' })}`)).user.emailAddress } catch (e) {} if (was && was !== '1' && me && me !== was) { lsSet('gd_t', null); throw fail('auth', '這次登入的是 ' + me + '，原本連接的是 ' + was + '。要換帳號，請先中斷連接') } lsSet('gd_on', me || was || '1'); return true },
-  async open(h) { H = h; C = Object.assign({ page: '', files: {}, docs: {}, pdfs: {}, dirs: {}, seen: {} }, await h.get('gd')) },
+  async open(h) { H = h; C = Object.assign({ page: '', files: {}, docs: {}, pdfs: {}, dirs: {}, seen: {} }, await h.get('gd')); if (C.ver !== 2) { C.ver = 2; C.page = '' } },
   async close(h) { H = null; loop++; onSnap = null; const a = pass(); if (a) fetch(HOST.oauth + '/revoke' + q({ token: a }), { method: 'POST', mode: 'no-cors' }).catch(() => {}); C = null; clearTimeout(saveT); lsSet('gd_t', null); lsSet('gd_on', null); await h.set('gd', null) } };
 })();
